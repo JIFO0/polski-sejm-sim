@@ -14,7 +14,7 @@ import {
   electoralThreshold,
   formatPolishDate,
   pollsVisibleAt,
-  LAST_POLLS_UPDATE,
+  usePollsState,
   type Poll,
 } from "@/lib/poll-average";
 import { useLanguage } from "@/lib/i18n";
@@ -45,18 +45,27 @@ function methodText(poll: Poll) {
 export function PollSourcesPanel() {
   const lang = useLanguage();
   const en = lang === "en";
+  const { polls: activePolls, lastPollsUpdate } = usePollsState();
   const [search, setSearch] = useState("");
-  const available = [
-    ...new Set(pollsVisibleAt(new Date()).flatMap((poll) => Object.keys(poll.results ?? {}))),
-  ].filter((id) => id !== "inne");
+  const moment = useMemo(() => new Date(), []);
+  const polls = useMemo(
+    () =>
+      pollsVisibleAt(moment, activePolls).filter(
+        (poll) => poll.results && Object.keys(poll.results).length > 0,
+      ),
+    [activePolls, moment],
+  );
+  const available = useMemo(
+    () =>
+      [...new Set(polls.flatMap((poll) => Object.keys(poll.results ?? {})))].filter(
+        (id) => id !== "inne",
+      ),
+    [polls],
+  );
   const [selected, setSelected] = useState<string[]>(available);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const moment = new Date();
-  const average = currentPollAverage(moment);
+  const average = currentPollAverage(moment, activePolls);
   const silence = activeSilence(moment);
-  const polls = pollsVisibleAt(moment).filter(
-    (poll) => poll.results && Object.keys(poll.results).length > 0,
-  );
   const filtered = polls.filter((poll) =>
     `${poll.institute ?? ""} ${poll.commissioner ?? ""} ${poll.publicationTitle ?? ""}`
       .toLowerCase()
@@ -112,14 +121,14 @@ export function PollSourcesPanel() {
               <Clock className="mt-0.5 h-4 w-4 shrink-0" />
               <div>
                 {en ? "Last polling update" : "Ostatnia aktualizacja sondaży"}
-                <time dateTime={LAST_POLLS_UPDATE} className="mt-1 block font-semibold text-ink">
+                <time dateTime={lastPollsUpdate} className="mt-1 block font-semibold text-ink">
                   {en
-                    ? new Date(`${LAST_POLLS_UPDATE}T12:00:00Z`).toLocaleDateString("en-GB", {
+                    ? new Date(`${lastPollsUpdate}T12:00:00Z`).toLocaleDateString("en-GB", {
                         day: "numeric",
                         month: "long",
                         year: "numeric",
                       })
-                    : formatPolishDate(LAST_POLLS_UPDATE)}
+                    : formatPolishDate(lastPollsUpdate)}
                 </time>
               </div>
             </div>
@@ -464,8 +473,14 @@ export function PollSourcesPanel() {
               </div>
             </TabsContent>
           </Tabs>
-          <div className="mt-5 border-t border-border pt-3">
+          <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border pt-3">
             <Button asChild variant="link" className="h-auto px-0 text-xs">
+              <Link to="/sondaze">
+                {en ? "Full polling archive & charts" : "Pełne archiwum, wykresy i historia sondaży"}
+                <ExternalLink className="ml-1 h-3 w-3" />
+              </Link>
+            </Button>
+            <Button asChild variant="link" className="h-auto px-0 text-xs text-muted-foreground">
               <Link to="/zrodla">
                 {en ? "Sources and methodology" : "Źródła i metodologia"}
                 <ExternalLink className="ml-1 h-3 w-3" />

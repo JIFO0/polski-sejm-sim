@@ -57,6 +57,7 @@ import { HistoricalDistrictResults } from "@/components/HistoricalDistrictResult
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
 import { PollSourcesPanel } from "@/components/PollSourcesPanel";
+import { usePollsState } from "@/lib/poll-average";
 import { PartyLogo } from "@/components/PartyLogo";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { Button } from "@/components/ui/button";
@@ -128,6 +129,22 @@ function Index() {
   useEffect(() => {
     trackPageViewOncePerSession();
   }, []);
+
+  const { polls: runtimePolls, lastPollsUpdate: runtimeLastUpdate } = usePollsState();
+  const prevPollsSigRef = useRef("");
+  useEffect(() => {
+    const sig = `${runtimeLastUpdate}:${runtimePolls.map((p) => p.id).join(",")}`;
+    if (!prevPollsSigRef.current) {
+      prevPollsSigRef.current = sig;
+      return;
+    }
+    if (prevPollsSigRef.current !== sig) {
+      prevPollsSigRef.current = sig;
+      if (!scenarioChanged) {
+        setScenario(defaultScenario());
+      }
+    }
+  }, [runtimePolls, runtimeLastUpdate, scenarioChanged]);
 
   const [logoVersion, setLogoVersion] = useState(0);
   const registryVersion = useMemo(() => {
@@ -496,6 +513,21 @@ function Index() {
             <LanguageToggle />
             <ThemeToggle />
             <SfxToggle />
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="h-9 px-2.5 sm:px-3"
+            >
+              <Link
+                to="/sondaze"
+                title={tr("Sondaże i wykresy")}
+                aria-label={tr("Sondaże i wykresy")}
+              >
+                <Scale className="h-4 w-4 sm:mr-1.5 shrink-0" />
+                <span className="hidden sm:inline">{tr("Sondaże")}</span>
+              </Link>
+            </Button>
             <Button
               variant="ghost"
               size="sm"
@@ -1310,6 +1342,15 @@ function Index() {
               className="inline-flex items-center text-primary hover:underline"
             >
               {tr("Korekta okręgów (wniosek PKW)")}
+            </Link>
+            <span className="text-border" aria-hidden="true">
+              •
+            </span>
+            <Link
+              to="/sondaze"
+              className="inline-flex items-center text-primary hover:underline"
+            >
+              {tr("Sondaże i historia badań")}
             </Link>
             <span className="text-border" aria-hidden="true">
               •

@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { z } from "zod";
 
 import { DISTRICTS } from "@/data/districts";
@@ -43,7 +44,7 @@ export const POLL_MAX_COUNT = 12;
 export const POLL_HALF_LIFE_DAYS = 14;
 export const POLL_SAMPLE_REFERENCE = 1000;
 export const RECENT_POLLS_LIMIT = 5;
-export const LAST_POLLS_UPDATE = "2026-11-25";
+export const LAST_POLLS_UPDATE = "2026-12-01";
 
 export type PollMethod = "CATI" | "CAWI" | "mix";
 
@@ -155,6 +156,58 @@ const MS_DAY = 86_400_000;
 export const POLLS: Poll[] = parsePollDataset(pollsJson);
 export const SILENCE_PERIODS: SilencePeriod[] = electionSilenceJson as SilencePeriod[];
 
+export interface RuntimePollsState {
+  polls: Poll[];
+  lastPollsUpdate: string;
+}
+
+let runtimePollsState: RuntimePollsState = {
+  polls: POLLS,
+  lastPollsUpdate: LAST_POLLS_UPDATE,
+};
+const pollsListeners = new Set<() => void>();
+
+export function getActivePolls(): Poll[] {
+  return runtimePollsState.polls;
+}
+
+export function getLastPollsUpdate(): string {
+  return runtimePollsState.lastPollsUpdate;
+}
+
+export function setRuntimePollsState(
+  polls: Poll[],
+  lastPollsUpdate?: string | null,
+  silent = false,
+): void {
+  const nextPolls = parsePollDataset(polls);
+  const nextDate =
+    lastPollsUpdate && /^\d{4}-\d{2}-\d{2}$/.test(lastPollsUpdate)
+      ? lastPollsUpdate
+      : runtimePollsState.lastPollsUpdate;
+  runtimePollsState = {
+    polls: nextPolls,
+    lastPollsUpdate: nextDate,
+  };
+  cachedBaselines = null;
+  if (!silent) {
+    for (const listener of pollsListeners) listener();
+  }
+}
+
+function subscribePollsState(listener: () => void) {
+  pollsListeners.add(listener);
+  return () => pollsListeners.delete(listener);
+}
+
+export function usePollsState(): RuntimePollsState {
+  return useSyncExternalStore(
+    subscribePollsState,
+    () => runtimePollsState,
+    () => runtimePollsState,
+  );
+}
+
 export function parseDay(value: string | null): Date | null {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(`${value}T12:00:00.000Z`);
@@ -202,7 +255,7 @@ export function isPollComplete(poll: Poll): boolean {
 
 export function pollsVisibleAt(
   now: Date,
-  polls: Poll[] = POLLS,
+  polls: Poll[] = getActivePolls(),
   periods: SilencePeriod[] = SILENCE_PERIODS,
 ): Poll[] {
   const asOf = referenceDate(now, periods);
@@ -215,7 +268,7 @@ export function pollsVisibleAt(
 
 export function computePollAverage(
   now: Date,
-  polls: Poll[] = POLLS,
+  polls: Poll[] = getActivePolls(),
   periods: SilencePeriod[] = SILENCE_PERIODS,
 ): PollAverage | null {
   const asOf = referenceDate(now, periods);
@@ -306,13 +359,139 @@ export function computePollAverage(
 
 export function recentPolls(
   now: Date,
-  polls: Poll[] = POLLS,
+  polls: Poll[] = getActivePolls(),
   periods: SilencePeriod[] = SILENCE_PERIODS,
 ): Poll[] {
   return pollsVisibleAt(now, polls, periods)
     .filter((poll) => poll.results != null && Object.keys(poll.results).length > 0)
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""))
     .slice(0, RECENT_POLLS_LIMIT);
+}
+
+export interface PeriodAverageOptions {
+  fromDay: string;
+  toDay: string;
+  weighted?: boolean;
+  institutes?: string[];
+  methods?: string[];
+}
+
+export interface PeriodPollAverage extends PollAverage {
+  weightsByPollId: Record<string, number>;
+  weightShareByPollId: Record<string, number>;
+}
+
+/**
+ * Liczy średnią SejmSim dla dowolnego przedziału [fromDay, toDay] (po dacie publikacji),
+ * z opcją ważenia (świeżość względem toDay × próba) lub średniej prostej.
+ */
+export function computePollAverageForPeriod(
+  options: PeriodAverageOptions,
+  polls: Poll[] = getActivePolls(),
+  now = new Date(),
+  periods: SilencePeriod[] = SILENCE_PERIODS,
+): PeriodPollAverage | null {
+  const { fromDay, toDay, weighted = true, institutes, methods } = options;
+  const maxAllowed = referenceDate(now, periods);
+  const toDateParsed = parseDay(toDay);
+  const asOf =
+    toDateParsed && toDateParsed.getTime() < maxAllowed.getTime() ? toDateParsed : maxAllowed;
+  const fromDateParsed = parseDay(fromDay);
+  const silence = activeSilence(now, periods);
+
+  const used = polls
+    .filter(isPollComplete)
+    .filter((poll) => {
+      const pub = parseDay(poll.publishedAt);
+      if (!pub || pub.getTime() > asOf.getTime()) return false;
+      if (fromDateParsed && pub.getTime() < fromDateParsed.getTime()) return false;
+      if (institutes && institutes.length > 0) {
+        const inst = poll.institute ?? "";
+        if (!institutes.includes(inst)) return false;
+      }
+      if (methods && methods.length > 0) {
+        const m = poll.method ?? "unknown";
+        if (!methods.includes(m)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+
+  if (used.length === 0) return null;
+
+  const weights = new Map<string, number>();
+  let totalWeight = 0;
+  for (const poll of used) {
+    const published = parseDay(poll.publishedAt)!;
+    const wt = weighted ? freshness(published, asOf) * sampleWeight(poll.sampleSize) : 1;
+    weights.set(poll.id, wt);
+    totalWeight += wt;
+  }
+
+  const partyWeight = new Map<string, number>();
+  const partySum = new Map<string, number>();
+  const partyVariance = new Map<string, number>();
+  const partyMarginBlocked = new Set<string>();
+  for (const poll of used) {
+    const weight = weights.get(poll.id) ?? 0;
+    for (const [partyId, value] of Object.entries(poll.results ?? {})) {
+      if (typeof value !== "number" || !Number.isFinite(value)) continue;
+      partyWeight.set(partyId, (partyWeight.get(partyId) ?? 0) + weight);
+      partySum.set(partyId, (partySum.get(partyId) ?? 0) + value * weight);
+      const sample = poll.sampleSize;
+      if (sample == null || sample <= 0) {
+        partyMarginBlocked.add(partyId);
+        continue;
+      }
+      const variance = (value * (100 - value)) / sample;
+      partyVariance.set(partyId, (partyVariance.get(partyId) ?? 0) + weight * weight * variance);
+    }
+  }
+
+  const results: Record<string, number> = {};
+  const margins: Record<string, number | null> = {};
+  for (const [partyId, weight] of partyWeight) {
+    if (weight <= 0) continue;
+    results[partyId] = Math.round(((partySum.get(partyId) ?? 0) / weight) * 10) / 10;
+    if (partyMarginBlocked.has(partyId)) {
+      margins[partyId] = null;
+      continue;
+    }
+    const variance = partyVariance.get(partyId) ?? 0;
+    margins[partyId] = Math.round(((1.96 * Math.sqrt(variance)) / weight) * 10) / 10;
+  }
+
+  let dateWeight = 0;
+  let dateSum = 0;
+  for (const poll of used) {
+    const published = parseDay(poll.publishedAt)!;
+    const weight = weights.get(poll.id) ?? 0;
+    dateWeight += weight;
+    dateSum += published.getTime() * weight;
+  }
+  const asOfDate = new Date(dateWeight > 0 ? dateSum / dateWeight : asOf.getTime())
+    .toISOString()
+    .slice(0, 10);
+
+  const weightsByPollId: Record<string, number> = {};
+  const weightShareByPollId: Record<string, number> = {};
+  for (const poll of used) {
+    const wt = weights.get(poll.id) ?? 0;
+    weightsByPollId[poll.id] = wt;
+    weightShareByPollId[poll.id] = totalWeight > 0 ? (wt / totalWeight) * 100 : 0;
+  }
+
+  return {
+    asOfDate,
+    referenceIso: asOf.toISOString(),
+    results,
+    margins,
+    polls: used,
+    extendedBeyondWindow: false,
+    silence,
+    weightsByPollId,
+    weightShareByPollId,
+  };
 }
 
 function round1(value: number): number {

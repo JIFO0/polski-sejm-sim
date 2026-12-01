@@ -17,6 +17,7 @@ import { Route as OProjekcieRouteImport } from './routes/o-projekcie'
 import { Route as PolitykaPrywatnosciRouteImport } from './routes/polityka-prywatnosci'
 import { Route as PreviewRouteImport } from './routes/preview'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SondazeRouteImport } from './routes/sondaze'
 import { Route as StatystykiRouteImport } from './routes/statystyki'
 import { Route as ZrodlaRouteImport } from './routes/zrodla'
 
@@ -60,6 +61,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SondazeRoute = SondazeRouteImport.update({
+  id: '/sondaze',
+  path: '/sondaze',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatystykiRoute = StatystykiRouteImport.update({
   id: '/statystyki',
   path: '/statystyki',
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/preview': typeof PreviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sondaze': typeof SondazeRoute
   '/statystyki': typeof StatystykiRoute
   '/zrodla': typeof ZrodlaRoute
 }
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/preview': typeof PreviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sondaze': typeof SondazeRoute
   '/statystyki': typeof StatystykiRoute
   '/zrodla': typeof ZrodlaRoute
 }
@@ -105,6 +113,7 @@ export interface FileRoutesById {
   '/polityka-prywatnosci': typeof PolitykaPrywatnosciRoute
   '/preview': typeof PreviewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sondaze': typeof SondazeRoute
   '/statystyki': typeof StatystykiRoute
   '/zrodla': typeof ZrodlaRoute
 }
@@ -119,6 +128,7 @@ export interface FileRouteTypes {
     | '/polityka-prywatnosci'
     | '/preview'
     | '/sitemap.xml'
+    | '/sondaze'
     | '/statystyki'
     | '/zrodla'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/polityka-prywatnosci'
     | '/preview'
     | '/sitemap.xml'
+    | '/sondaze'
     | '/statystyki'
     | '/zrodla'
   id:
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/polityka-prywatnosci'
     | '/preview'
     | '/sitemap.xml'
+    | '/sondaze'
     | '/statystyki'
     | '/zrodla'
   fileRoutesById: FileRoutesById
@@ -156,6 +168,7 @@ export interface RootRouteChildren {
   PolitykaPrywatnosciRoute: typeof PolitykaPrywatnosciRoute
   PreviewRoute: typeof PreviewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SondazeRoute: typeof SondazeRoute
   StatystykiRoute: typeof StatystykiRoute
   ZrodlaRoute: typeof ZrodlaRoute
 }
@@ -218,6 +231,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sondaze': {
+      id: '/sondaze'
+      path: '/sondaze'
+      fullPath: '/sondaze'
+      preLoaderRoute: typeof SondazeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/statystyki': {
       id: '/statystyki'
       path: '/statystyki'
@@ -244,6 +264,7 @@ const rootRouteChildren: RootRouteChildren = {
   PolitykaPrywatnosciRoute: PolitykaPrywatnosciRoute,
   PreviewRoute: PreviewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SondazeRoute: SondazeRoute,
   StatystykiRoute: StatystykiRoute,
   ZrodlaRoute: ZrodlaRoute,
 }

@@ -58,12 +58,17 @@ function SourcesPage() {
           className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-3.5"
           aria-label="Nawigacja źródeł"
         >
-          <Button variant="ghost" size="sm" asChild className="h-9 px-2.5 sm:px-3">
-            <Link to="/" title={tr("Wróć do symulatora")} aria-label={tr("Wróć do symulatora")}>
-              <ArrowLeft className="h-4 w-4 sm:mr-1.5 shrink-0" />
-              <span className="hidden sm:inline">{tr("Wróć do symulatora")}</span>
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" asChild className="h-9 px-2.5 sm:px-3">
+              <Link to="/" title={tr("Wróć do symulatora")} aria-label={tr("Wróć do symulatora")}>
+                <ArrowLeft className="h-4 w-4 sm:mr-1.5 shrink-0" />
+                <span className="hidden sm:inline">{tr("Wróć do symulatora")}</span>
+              </Link>
+            </Button>
+            <Button variant="outline" size="sm" asChild className="h-8 text-xs">
+              <Link to="/sondaze">{tr("Archiwum i wykresy sondaży")}</Link>
+            </Button>
+          </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <LanguageToggle />
             <ThemeToggle />

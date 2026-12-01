@@ -139,6 +139,19 @@ export function getDb(): DatabaseSync {
       used_at TEXT,
       revoked_at TEXT
     );
+
+    CREATE TABLE IF NOT EXISTS polls_store (
+      id TEXT PRIMARY KEY,
+      data TEXT NOT NULL,
+      deleted INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS site_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 
   const shareCols = db.prepare("PRAGMA table_info(shared_scenarios)").all() as { name: string }[];
@@ -982,4 +995,78 @@ export function revokeSecurityOverrideKey(id: number, password: string): { ok: b
     return { ok: false, error: "Klucz nie istnieje lub nie jest aktywny." };
   }
   return { ok: true };
+}
+
+export interface StoredPollOverrideRow {
+  id: string;
+  data: string;
+  deleted: boolean;
+  updated_at: string;
+}
+
+export function getSiteSetting(key: string): string | null {
+  const row = getDb()
+    .prepare("SELECT value FROM site_settings WHERE key = ?")
+    .get(key) as { value: string } | undefined;
+  return row?.value ?? null;
+}
+
+export function setSiteSetting(key: string, value: string): void {
+  const now = new Date().toISOString();
+  getDb()
+    .prepare(
+      `INSERT INTO site_settings (key, value, updated_at)
+       VALUES (?, ?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`,
+    )
+    .run(key, value, now);
+}
+
+export function listPollOverrides(): StoredPollOverrideRow[] {
+  const rows = getDb()
+    .prepare("SELECT id, data, deleted, updated_at FROM polls_store ORDER BY updated_at DESC")
+    .all() as Array<{ id: string; data: string; deleted: number; updated_at: string }>;
+  return rows.map((r) => ({
+    id: r.id,
+    data: r.data,
+    deleted: Boolean(r.deleted),
+    updated_at: r.updated_at,
+  }));
+}
+
+export function upsertPollOverrides(entries: Array<{ id: string; data: string }>): void {
+  const db = getDb();
+  const now = new Date().toISOString();
+  const stmt = db.prepare(
+    `INSERT INTO polls_store (id, data, deleted, updated_at)
+     VALUES (?, ?, 0, ?)
+     ON CONFLICT(id) DO UPDATE SET data = excluded.data, deleted = 0, updated_at = excluded.updated_at`,
+  );
+  db.exec("BEGIN");
+  try {
+    for (const entry of entries) {
+      stmt.run(entry.id, entry.data, now);
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    throw err;
+  }
+}
+
+export function markPollDeleted(id: string): void {
+  const now = new Date().toISOString();
+  getDb()
+    .prepare(
+      `INSERT INTO polls_store (id, data, deleted, updated_at)
+       VALUES (?, '{}', 1, ?)
+       ON CONFLICT(id) DO UPDATE SET deleted = 1, updated_at = excluded.updated_at`,
+    )
+    .run(id, now);
+}
+
+export function clearPollOverrides(): number {
+  const res = getDb().prepare("DELETE FROM polls_store").run();
+  getDb().prepare("DELETE FROM site_settings WHERE key = 'last_polls_update'").run();
+  return Number(res.changes);
 }

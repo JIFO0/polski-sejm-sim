@@ -10,7 +10,9 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { trackPageView } from "@/lib/analytics";
-import { useEffect, type ReactNode } from "react";
+import { getRuntimePollsFn } from "@/lib/polls.functions";
+import { setRuntimePollsState } from "@/lib/poll-average";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { useDarkTheme } from "@/components/ThemeToggle";
@@ -87,6 +89,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
+  loader: async () => await getRuntimePollsFn(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -177,8 +180,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const runtimePolls = Route.useLoaderData();
+  const hydratedKeyRef = useRef<string>("");
+  const nextKey = runtimePolls
+    ? `${runtimePolls.lastPollsUpdate}:${runtimePolls.polls.map((p) => p.id).join(",")}`
+    : "";
+  if (runtimePolls && hydratedKeyRef.current !== nextKey) {
+    hydratedKeyRef.current = nextKey;
+    setRuntimePollsState(runtimePolls.polls, runtimePolls.lastPollsUpdate, true);
+  }
   const dark = useDarkTheme();
   const location = useLocation();
+
+  useEffect(() => {
+    if (runtimePolls) {
+      setRuntimePollsState(runtimePolls.polls, runtimePolls.lastPollsUpdate, false);
+    }
+  }, [runtimePolls]);
 
   useEffect(() => {
     trackPageView(location.pathname);

@@ -214,6 +214,9 @@ function PrivacyPolicyPage() {
             <Link to="/o-projekcie" className="text-primary hover:underline">
               O projekcie
             </Link>
+            <Link to="/sondaze" className="text-primary hover:underline">
+              Sondaże i wykresy
+            </Link>
             <Link to="/zrodla" className="text-primary hover:underline">
               Źródła i sondaże
             </Link>

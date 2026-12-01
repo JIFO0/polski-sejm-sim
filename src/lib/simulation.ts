@@ -6,7 +6,7 @@ import {
   type MergerDef,
   type ThresholdKind,
 } from "@/data/parties";
-import { baselineSharesFor, currentPollAverage } from "@/lib/poll-average";
+import { baselineSharesFor, currentPollAverage, scaleDistrictsToNational } from "@/lib/poll-average";
 import {
   getAdjustedSeats,
   type DemographicAdjustmentMode,
@@ -358,4 +358,38 @@ export function partyLabel(id: string) {
 
 export function partyColor(id: string) {
   return PARTY_MAP[id]?.color ?? "#94A3B8";
+}
+
+/** Tworzy pełny scenariusz na podstawie krajowego poparcia partii (np. z pojedynczego sondażu lub okresu). */
+export function scenarioFromNationalShares(
+  name: string,
+  nationalShares: Record<string, number>,
+  description?: string,
+): Scenario {
+  const base = defaultScenario();
+  const scaled = scaleDistrictsToNational(nationalShares);
+  const districts: Record<number, DistrictState> = {};
+  for (const d of DISTRICTS) {
+    districts[d.id] = {
+      shares: scaled[d.id] ?? { ...d.base },
+      turnout: BASE_TURNOUT,
+      electorate: d.electorate,
+    };
+  }
+  return {
+    ...base,
+    name,
+    ...(description ? { description } : {}),
+    createdAt: new Date().toISOString(),
+    districts,
+  };
+}
+
+/** Koduje scenariusz do formatu URL hash kompatybilnego z `#scenario=` w ScenarioShelf. */
+export function encodeScenarioToHash(scenario: Scenario): string {
+  const json = JSON.stringify(scenario);
+  const bytes = new TextEncoder().encode(json);
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 }

@@ -61,6 +61,8 @@ import { EVENT_LABELS } from "@/lib/analytics-events";
 import { PARTIES } from "@/data/parties";
 import { recentVisitDays, analyticsPartyName } from "@/lib/analytics-display";
 import { VisitBarChart } from "@/components/VisitBarChart";
+import { PollsAdminPanel } from "@/components/PollsAdminPanel";
+import { getAdminPollsFn, type MergedPollsPayload } from "@/lib/polls.functions";
 
 
 const TITLE = "Statystyki SejmSim 2027";
@@ -422,7 +424,9 @@ function StatsPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [summary, setSummary] = useState<Summary | null>(null);
+  const [adminPolls, setAdminPolls] = useState<MergedPollsPayload | null>(null);
   const fetchSummary = useServerFn(getAnalyticsSummary);
+  const fetchAdminPolls = useServerFn(getAdminPollsFn);
   const clearDataFn = useServerFn(clearAllAnalyticsData);
   const testWebhookFn = useServerFn(testFeedbackWebhook);
   const [testingWebhook, setTestingWebhook] = useState(false);
@@ -457,15 +461,25 @@ function StatsPage() {
     try {
       const effectiveKey = key.trim() || securityKey.trim();
       const creds = { login: login.trim(), key: effectiveKey, securityKey: securityKey.trim() || undefined };
-      const [res, sh, priv, gr] = await Promise.all([
+      const [res, sh, priv, gr, pl] = await Promise.all([
         fetchSummary({ data: creds }),
         fetchShares({ data: creds }),
         fetchPrivate({ data: creds }),
         fetchGraphics({ data: creds }),
+        fetchAdminPolls({ data: creds }),
       ]);
       if (sh.ok) setShares(sh.shares);
       if (priv.ok) setPrivateScenarios(priv.items);
       if (gr.ok) setGraphics(gr.items);
+      if (pl.ok) {
+        setAdminPolls({
+          polls: pl.polls,
+          lastPollsUpdate: pl.lastPollsUpdate,
+          repoLastUpdate: pl.repoLastUpdate,
+          customIds: pl.customIds,
+          deletedIds: pl.deletedIds,
+        });
+      }
       if (!res.ok) {
         setError(res.error);
         setSummary(null);
@@ -1124,6 +1138,18 @@ function StatsPage() {
                 </div>
               </div>
             </section>
+
+            {adminPolls ? (
+              <PollsAdminPanel
+                creds={{
+                  login: login.trim(),
+                  key: key.trim() || securityKey.trim(),
+                  ...(securityKey.trim() ? { securityKey: securityKey.trim() } : {}),
+                }}
+                state={adminPolls}
+                onStateChange={setAdminPolls}
+              />
+            ) : null}
 
             {/* Stan magazynu i limit 4GB */}
             <section className="panel p-5 bg-surface/90 border-border">
