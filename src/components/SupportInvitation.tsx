@@ -242,8 +242,8 @@ export function SupportInvitation() {
                   </p>
                   <p className="text-[12px] leading-relaxed text-muted-foreground">
                     {en
-                      ? "Share your feedback — I read every message and reply if you leave your email."
-                      : "Napisz opinię lub zgłoś błąd — czytam każdą wiadomość."}
+                      ? "Share your feedback — I read every message and reply within 24 hours if you leave your email."
+                      : "Napisz opinię lub zgłoś błąd — czytam każdą wiadomość i odpowiadam w ciągu 24 godzin."}
                   </p>
                   <Button
                     type="button"

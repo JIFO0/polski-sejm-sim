@@ -125,8 +125,8 @@ export const UI_TRANSLATIONS: Record<string, string> = {
   "Dodaj opinię": "Share feedback",
   "Wesprzyj projekt": "Support the project",
   "Twoja opinia o SejmSim": "Your feedback on SejmSim",
-  "Uwagi, błędy, pomysły na sejmsim.pl. Jedna opinia na 12 godzin.":
-    "Comments, bugs and ideas for sejmsim.pl. One submission every 12 hours.",
+  "Uwagi, błędy, pomysły na sejmsim.pl. Odpowiadam w ciągu 24 godzin.":
+    "Comments, bugs and ideas for sejmsim.pl. I reply within 24 hours.",
   Podpis: "Name",
   "(opcjonalnie)": "(optional)",
   "E-mail kontaktowy": "Contact email",

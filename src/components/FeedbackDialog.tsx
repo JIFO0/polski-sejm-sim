@@ -113,7 +113,7 @@ export function FeedbackDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{tr("Twoja opinia o SejmSim")}</DialogTitle>
-          <DialogDescription>{tr("Uwagi, błędy, pomysły na sejmsim.pl. Jedna opinia na 12 godzin.")}</DialogDescription>
+          <DialogDescription>{tr("Uwagi, błędy, pomysły na sejmsim.pl. Odpowiadam w ciągu 24 godzin.")}</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-3">
           <div className="space-y-1.5">
