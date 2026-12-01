@@ -9,6 +9,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { ParticleField } from "@/components/ParticleField";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
+import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { track, trackPageViewOncePerSession } from "@/lib/analytics";
 import {
@@ -214,6 +215,7 @@ function SourcesPage() {
           </p>
         </section>
       </main>
+      <SiteFooter className="relative z-10" />
     </div>
   );
 }

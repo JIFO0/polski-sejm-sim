@@ -65,6 +65,7 @@ import { HistoricalResults } from "@/components/HistoricalResults";
 import { HistoricalDistrictResults } from "@/components/HistoricalDistrictResults";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
 import { PollSourcesPanel } from "@/components/PollSourcesPanel";
+import { SiteFooter } from "@/components/SiteFooter";
 import { PartyLogo } from "@/components/PartyLogo";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { Button } from "@/components/ui/button";
@@ -1017,17 +1018,7 @@ function PreviewIndex() {
         </section>
 
         {/* STOPKA INFORMACYJNA */}
-        <footer className="border-t border-border pt-6 text-xs text-muted-foreground">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p>{tr("SejmSim jest niekomercyjnym serwisem obywatelskim. Mandaty liczone są metodą D'Hondta w 41 okręgach wyborczych.")}</p>
-            <div className="flex flex-wrap gap-4 font-medium">
-              <Link to="/metoda-dhondta" className="text-primary hover:underline">Metoda D'Hondta</Link>
-              <Link to="/korekta-okregow" className="text-primary hover:underline">Korekta okręgów</Link>
-              <Link to="/zrodla" className="text-primary hover:underline">Zasady i źródła</Link>
-              <Link to="/o-projekcie" className="text-primary hover:underline">O projekcie</Link>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter className="mt-4" />
       </main>
 
       {/* FLOATING ACTION BAR (Dok na dole ekranu zoptymalizowany pod kciuk na telefonie) */}

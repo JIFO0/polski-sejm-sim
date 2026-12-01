@@ -45,6 +45,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
 import { ParticleField } from "@/components/ParticleField";
 import { PartyLogo } from "@/components/PartyLogo";
+import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1609,6 +1610,7 @@ function PollsArchivePage() {
           )}
         </section>
       </main>
+      <SiteFooter className="relative z-10 mt-8" />
     </div>
   );
 }

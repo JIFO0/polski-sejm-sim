@@ -262,7 +262,7 @@ export const UI_TRANSLATIONS: Record<string, string> = {
   Baza: "Baseline",
   baza: "baseline",
   głosów: "votes",
-  "• szac.": "estimated",
+  "szac.": "estimated",
   "%. Wyższa frekwencja zwiększa liczbę głosów. Mandaty zmieniają się tylko wtedy, gdy któraś partia jest wrażliwa na frekwencję.":
     "%. Higher turnout increases the vote count. Seats change only when a party is sensitive to turnout.",
   "Prawo i dane": "Law and data",

@@ -15,6 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { SiteFooter } from "@/components/SiteFooter";
 import { useTranslation } from "@/lib/i18n";
 import { useEffect } from "react";
 import { trackPageView } from "@/lib/analytics";
@@ -204,28 +205,8 @@ function PrivacyPolicyPage() {
           </div>
         </section>
 
-        {/* Dolna nawigacja */}
-        <footer className="border-t border-border pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} SejmSim.pl · Obywatelski symulator parlamentarny</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link to="/" className="text-primary hover:underline">
-              Symulator
-            </Link>
-            <Link to="/o-projekcie" className="text-primary hover:underline">
-              O projekcie
-            </Link>
-            <Link to="/sondaze" className="text-primary hover:underline">
-              Sondaże i wykresy
-            </Link>
-            <Link to="/zrodla" className="text-primary hover:underline">
-              Źródła i sondaże
-            </Link>
-            <Link to="/metoda-dhondta" className="text-primary hover:underline">
-              Metoda D'Hondta
-            </Link>
-          </div>
-        </footer>
       </main>
+      <SiteFooter />
     </div>
   );
 }

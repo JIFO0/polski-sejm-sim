@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Info, UserRound } from "lucide-react";
+import { ArrowLeft, BarChart3, Info, UserRound } from "lucide-react";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { SupportButton } from "@/components/SupportButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -126,6 +126,18 @@ export function FloatingNav({
         <LanguageToggle className="h-8 px-2 text-[11px]" />
         <ThemeToggle className="scale-90" />
         <SfxToggle className="h-8 w-8" />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8 rounded-full text-muted-foreground hover:bg-foreground/5 hover:text-foreground transition-all duration-200 active:scale-95 hidden sm:inline-flex"
+          asChild
+          title="Centrum sondaży i wykresy"
+          aria-label="Centrum sondaży i wykresy"
+        >
+          <Link to="/sondaze">
+            <BarChart3 className="h-4 w-4" />
+          </Link>
+        </Button>
         {mode === "about" ? (
           <Button
             variant="ghost"

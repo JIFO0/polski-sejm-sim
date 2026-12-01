@@ -164,7 +164,7 @@ export function CoalitionBuilder({
                   }`}
                 >
                   {constitutional
-                    ? (lang === "en" ? `Constitutional majority (307+) • +${seats - 307}` : `Większość konstytucyjna (307+) • +${seats - 307}`)
+                    ? (lang === "en" ? `Constitutional majority (307+) (+${seats - 307})` : `Większość konstytucyjna (307+) (+${seats - 307})`)
                     : majority
                       ? (lang === "en" ? `majority +${seats - MAJORITY + 1}` : `większość +${seats - MAJORITY + 1}`)
                       : (lang === "en" ? `needs ${MAJORITY - seats}` : `brakuje ${MAJORITY - seats}`)}

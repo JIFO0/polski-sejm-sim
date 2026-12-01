@@ -20,6 +20,7 @@ import {
 import { useTranslation } from "@/lib/i18n";
 import { ParticleField } from "@/components/ParticleField";
 import { FloatingNav } from "@/components/FloatingNav";
+import { SiteFooter } from "@/components/SiteFooter";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
@@ -522,16 +523,20 @@ function KorektaOkregowPage() {
             Włącz jednym kliknięciem przełącznik korekty demograficznej na mapie 41 okręgów i zobacz,
             jak zmienią się mandaty partii i koalicji przy Twoich własnych ustawieniach poparcia.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild className="gap-2 font-semibold">
               <Link to="/">
                 <span>Otwórz kalkulator mandatów</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/sondaze">Przelicz mandaty z sondaży</Link>
+            </Button>
           </div>
         </section>
       </main>
+      <SiteFooter className="relative z-10" />
     </div>
   );
 }

@@ -16,6 +16,7 @@ import {
 import { FeedbackDialog } from "@/components/FeedbackDialog";
 import { FloatingNav } from "@/components/FloatingNav";
 import { ParticleField } from "@/components/ParticleField";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SupportButton } from "@/components/SupportButton";
 import { Button } from "@/components/ui/button";
 import { AccessibilityMenu } from "@/components/AccessibilityMenu";
@@ -231,6 +232,9 @@ function AboutProject() {
                       <Play className="mr-1.5 h-4 w-4 fill-current" /> {tr("Uruchom SejmSim")}</Link>
                   </Button>
                   <Button variant="outline" asChild>
+                    <Link to="/sondaze">{tr("Sondaże i wykresy")}</Link>
+                  </Button>
+                  <Button variant="outline" asChild>
                     <Link to="/zrodla">{tr("Źródła i metodologia")}</Link>
                   </Button>
                   <SupportButton size="default" />
@@ -240,6 +244,7 @@ function AboutProject() {
           </section>
         </article>
       </main>
+      <SiteFooter className="relative z-10" />
     </div>
   );
 }

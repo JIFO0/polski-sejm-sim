@@ -1,7 +1,7 @@
 import { useTranslation, useLanguage } from "@/lib/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, Calculator, ChevronDown, Download, FileJson, ImageDown, Info, Loader2, RotateCcw, Scale, Upload, Users } from "lucide-react";
+import { ArrowRight, BarChart3, Calculator, ChevronDown, Download, FileJson, ImageDown, Info, Loader2, RotateCcw, Scale, Upload, Users } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { downloadSocialImage } from "@/lib/social-export";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -57,6 +57,7 @@ import { HistoricalDistrictResults } from "@/components/HistoricalDistrictResult
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
 import { PollSourcesPanel } from "@/components/PollSourcesPanel";
+import { SiteFooter } from "@/components/SiteFooter";
 import { usePollsState } from "@/lib/poll-average";
 import { PartyLogo } from "@/components/PartyLogo";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
@@ -687,14 +688,24 @@ function Index() {
                         </span>
                       ) : null}
                     </p>
-                    <Link
-                      to="/metoda-dhondta"
-                      className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
-                      title="Zobacz, jak metoda D'Hondta przelicza głosy na mandaty w 41 okręgach"
-                    >
-                      <Calculator className="h-3 w-3" />
-                      <span>{tr("Metoda D'Hondta")}</span>
-                    </Link>
+                    <div className="mt-1 flex flex-wrap items-center justify-end gap-3">
+                      <Link
+                        to="/sondaze"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+                        title="Zobacz wszystkie sondaże, wykresy i suwak okresu"
+                      >
+                        <BarChart3 className="h-3 w-3" />
+                        <span>{tr("Sondaże")}</span>
+                      </Link>
+                      <Link
+                        to="/metoda-dhondta"
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+                        title="Zobacz, jak metoda D'Hondta przelicza głosy na mandaty w 41 okręgach"
+                      >
+                        <Calculator className="h-3 w-3" />
+                        <span>{tr("Metoda D'Hondta")}</span>
+                      </Link>
+                    </div>
                   </div>
                 </div>
                 {!scenarioChanged && <OwnWorkNotice className="mt-4" />}
@@ -922,6 +933,14 @@ function Index() {
                           <Calculator className="h-3 w-3" />
                           <span>{tr("Metoda D'Hondta")}</span>
                         </Link>
+                        <Link
+                          to="/sondaze"
+                          className="inline-flex items-center gap-1 rounded bg-muted px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors shrink-0"
+                          title="Zobacz wykresy i wszystkie opublikowane sondaże"
+                        >
+                          <BarChart3 className="h-3 w-3" />
+                          <span>{tr("Sondaże")}</span>
+                        </Link>
                       </div>
                       <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                         {tr("Suwak i pole procentowe zmieniają poparcie z zachowaniem regionalnych różnic.")}
@@ -1009,7 +1028,7 @@ function Index() {
                                   ? `wspólna lista (${mergerDef.members.map((m) => PARTY_MAP[m]?.short ?? m).join(" + ")})`
                                   : `próg ${settings.threshold}%${inSejm ? "" : ", poniżej progu"}`}
                                 {showVotes
-                                  ? ` • szac. ${votes.toLocaleString("pl-PL")} głosów`
+                                  ? `, szac. ${votes.toLocaleString("pl-PL")} głosów`
                                   : ""}
                               </p>
                             </div>
@@ -1322,65 +1341,7 @@ function Index() {
           </div>
         </section>
 
-        <footer className="border-t border-border bg-background/90 px-5 py-6 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            {tr("SejmSim jest niekomercyjnym serwisem obywatelskim. Średnią sondażową liczy sam z badań wpisanych w zbiorze, z podaniem źródła. Mandaty liczone są metodą D'Hondta osobno w każdym z 41 okręgów, z progami od głosów w skali kraju. Liczba uprawnionych w okręgu jest przybliżana proporcjonalnie do liczby mandatów. To symulacja scenariuszy, nie sondaż i nie prognoza. W ciszy wyborczej nie publikujemy nowych wyników.")} </p>
-          <p className="mt-2">
-            {tr("Logotypy partii pochodzą z Wikimedia Commons i należą do ich właścicieli.")}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-medium">
-            <Link
-              to="/metoda-dhondta"
-              className="inline-flex items-center text-primary hover:underline"
-            >
-              {tr("Kalkulator i metoda D'Hondta")}
-            </Link>
-            <span className="text-border" aria-hidden="true">
-              •
-            </span>
-            <Link
-              to="/korekta-okregow"
-              className="inline-flex items-center text-primary hover:underline"
-            >
-              {tr("Korekta okręgów (wniosek PKW)")}
-            </Link>
-            <span className="text-border" aria-hidden="true">
-              •
-            </span>
-            <Link
-              to="/sondaze"
-              className="inline-flex items-center text-primary hover:underline"
-            >
-              {tr("Sondaże i historia badań")}
-            </Link>
-            <span className="text-border" aria-hidden="true">
-              •
-            </span>
-            <Link
-              to="/zrodla"
-              className="inline-flex items-center text-primary hover:underline"
-            >
-              {tr("Źródła i metodologia")}
-            </Link>
-            <span className="text-border" aria-hidden="true">
-              •
-            </span>
-            <Link
-              to="/o-projekcie"
-              className="inline-flex items-center text-primary hover:underline"
-            >
-              {tr("O projekcie")}
-            </Link>
-            <span className="text-border" aria-hidden="true">
-              •
-            </span>
-            <Link
-              to="/polityka-prywatnosci"
-              className="inline-flex items-center text-primary hover:underline"
-            >
-              {tr("Polityka prywatności")}
-            </Link>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
     </div>
   );

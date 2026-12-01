@@ -36,7 +36,7 @@ function MapaTestPage() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-              Wersja testowa (ukryta) • MapLibre GL (WebGL)
+              Wersja testowa (ukryta) — MapLibre GL (WebGL)
             </div>
             <h1 className="mt-1 text-2xl font-bold tracking-tight">
               Test płynnego przybliżania mapy okręgów (efekt CNN)

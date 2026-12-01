@@ -20,6 +20,7 @@ import { useTranslation } from "@/lib/i18n";
 import { track, trackPageViewOncePerSession } from "@/lib/analytics";
 import { ParticleField } from "@/components/ParticleField";
 import { FloatingNav } from "@/components/FloatingNav";
+import { SiteFooter } from "@/components/SiteFooter";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
@@ -496,12 +497,16 @@ function DhondtMethodPage() {
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
+                <Link to="/sondaze">Zobacz aktualne sondaże</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
                 <Link to="/o-projekcie">Dowiedz się więcej o projekcie</Link>
               </Button>
             </div>
           </section>
         </article>
       </main>
+      <SiteFooter className="relative z-10" />
     </div>
   );
 }

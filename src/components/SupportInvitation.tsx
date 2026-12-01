@@ -197,7 +197,7 @@ export function SupportInvitation() {
                     </a>
                   </div>
                   <p className="text-[11px] text-muted-foreground truncate">
-                    {en ? "Creator of SejmSim • Gdynia" : "Twórca SejmSim z Gdyni • jifo.dev"}
+                    {en ? "Creator of SejmSim (Gdynia)" : "Twórca SejmSim z Gdyni, jifo.dev"}
                   </p>
                 </div>
               </div>

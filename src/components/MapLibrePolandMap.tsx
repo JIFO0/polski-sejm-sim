@@ -340,14 +340,14 @@ export function MapLibrePolandMap({
 
       {/* Bottom-left zoom badge */}
       <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-md border border-slate-200/80 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-300">
-        Zoom: {zoomLevel}x • Kliknij okręg, aby przybliżyć
+        Zoom: {zoomLevel}x — Kliknij okręg, aby przybliżyć
       </div>
 
       {/* Hover tooltip */}
       {hoveredDistrict && hoveredMeta && (
         <div className="pointer-events-none absolute left-3 top-3 z-10 max-w-xs rounded-lg border border-slate-200 bg-white/95 p-3 shadow-md backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Okręg nr {hoveredMeta.id} • {hoveredDistrict.seats} mandatów
+            Okręg nr {hoveredMeta.id} — {hoveredDistrict.seats} mandatów
           </div>
           <div className="mt-0.5 text-sm font-bold text-slate-900 dark:text-slate-100">
             {hoveredMeta.name}
