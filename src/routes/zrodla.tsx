@@ -148,7 +148,7 @@ function SourcesPage() {
           </p>
           <p>
             {tr(
-              "Dane sondażowe pochodzą z publicznie opublikowanych badań. Każde badanie jest cytowane z podaniem źródła (ośrodek, zleceniodawca, daty, próba, metoda i link — o ile te informacje zostały opublikowane). Brakujących pól nie uzupełniamy domysłami. Serwis nie kopiuje gotowych średnich innych redakcji ani baz zestawień. Średnią, od której startuje symulator, liczy sam SejmSim.",
+              "Dane sondażowe pochodzą z publicznie opublikowanych badań. Każde badanie jest cytowane z podaniem źródła (ośrodek, zleceniodawca, daty, próba, metoda i link, o ile te informacje zostały opublikowane). Brakujących pól nie uzupełniamy domysłami. Serwis nie kopiuje gotowych średnich innych redakcji ani baz zestawień. Średnią, od której startuje symulator, liczy sam SejmSim.",
             )}{" "}
           </p>
           <p>
@@ -171,7 +171,7 @@ function SourcesPage() {
           <p>
             Waga zależy od świeżości i próby. Świeżość spada o połowę co {POLL_HALF_LIFE_DAYS} dni.
             Liczebność próby porównujemy do {POLL_SAMPLE_REFERENCE} respondentów. Gdy próba nie
-            została podana, waga próby wynosi 1 — nie wpisujemy wymyślonej liczby wywiadów. Wynik
+            została podana, waga próby wynosi 1 (nie wpisujemy wymyślonej liczby wywiadów). Wynik
             partii to średnia tylko z tych sondaży, które tę partię opublikowały. Data średniej jest
             ważoną średnią dat publikacji użytych badań.
           </p>
@@ -198,7 +198,7 @@ function SourcesPage() {
             W czasie ciszy wyborczej SejmSim nie publikuje nowych wyników sondaży i nie przesuwa
             średniej o badania, które ukazałyby się w trakcie ciszy. Cisza zaczyna się na 24 godziny
             przed dniem głosowania i trwa do zakończenia głosowania (art. 107 ustawy z dnia 5
-            stycznia 2011 r. — Kodeks wyborczy). Okresy ciszy wpisuje się w{" "}
+            stycznia 2011 r., Kodeks wyborczy). Okresy ciszy wpisuje się w{" "}
             <code className="text-foreground">src/data/election-silence.json</code>. Poza tymi
             okresami strona pokazuje średnią i listę badań jak zwykle.
           </p>

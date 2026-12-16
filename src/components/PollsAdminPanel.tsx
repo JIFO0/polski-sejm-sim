@@ -220,7 +220,7 @@ export function PollsAdminPanel({
             <FileSpreadsheet className="h-5 w-5 text-primary" /> Zarządzanie sondażami (CSV / JSON)
           </h2>
           <p className="mt-1 text-xs text-muted-foreground">
-            Wgrywaj nowe badania bez przebudowywania serwera — zmiany zapisują się w bazie SQLite i od razu aktualizują średnią na stronie głównej oraz na <code>/sondaze</code>.
+            Wgrywaj nowe badania bez przebudowywania serwera. Zmiany zapisują się w bazie SQLite i od razu aktualizują średnią na stronie głównej oraz na <code>/sondaze</code>.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -19,6 +19,7 @@ import {
 import { useTranslation } from "@/lib/i18n";
 import { track, trackPageViewOncePerSession } from "@/lib/analytics";
 import { ParticleField } from "@/components/ParticleField";
+import { DhondtVisualizer } from "@/components/DhondtVisualizer";
 import { FloatingNav } from "@/components/FloatingNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -254,78 +255,16 @@ function DhondtMethodPage() {
               </p>
             </div>
 
-            {/* Przykład tabelaryczny */}
+            {/* Interaktywny kalkulator i symulator krok po kroku */}
             <div className="space-y-3">
               <h3 className="font-display text-base font-semibold text-ink">
-                Przykład: Podział 5 mandatów w hipotetycznym okręgu
+                Interaktywny przykład: Prześledź podział mandatów krok po kroku
               </h3>
               <p className="text-xs text-muted-foreground">
-                Trzy komitety przekroczyły próg wyborczy i uzyskały w okręgu odpowiednio: Komitet A – 120 000 głosów,
-                Komitet B – 80 000 głosów, Komitet C – 40 000 głosów.
+                Zmieniaj głosy komitetów, liczbę mandatów w okręgu lub przełącz gotowy scenariusz (w tym rozstrzyganie
+                remisu ilorazów z art. 232 § 2 Kodeksu wyborczego).
               </p>
-
-              <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-                <table className="w-full text-left text-xs md:text-sm">
-                  <thead className="border-b border-border bg-muted/60 text-muted-foreground font-semibold">
-                    <tr>
-                      <th className="p-3">Dzielnik</th>
-                      <th className="p-3">Komitet A (120 000 głosów)</th>
-                      <th className="p-3">Komitet B (80 000 głosów)</th>
-                      <th className="p-3">Komitet C (40 000 głosów)</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-mono font-bold text-muted-foreground">÷ 1</td>
-                      <td className="p-3 font-semibold text-primary">
-                        120 000{" "}
-                        <span className="ml-1 inline-block rounded bg-primary/20 px-1.5 py-0.5 text-[10px] text-primary">
-                          1. mandat
-                        </span>
-                      </td>
-                      <td className="p-3 font-semibold text-primary">
-                        80 000{" "}
-                        <span className="ml-1 inline-block rounded bg-primary/20 px-1.5 py-0.5 text-[10px] text-primary">
-                          2. mandat
-                        </span>
-                      </td>
-                      <td className="p-3 font-semibold text-primary">
-                        40 000{" "}
-                        <span className="ml-1 inline-block rounded bg-primary/20 px-1.5 py-0.5 text-[10px] text-primary">
-                          4. mandat
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-mono font-bold text-muted-foreground">÷ 2</td>
-                      <td className="p-3 font-semibold text-primary">
-                        60 000{" "}
-                        <span className="ml-1 inline-block rounded bg-primary/20 px-1.5 py-0.5 text-[10px] text-primary">
-                          3. mandat
-                        </span>
-                      </td>
-                      <td className="p-3 font-semibold text-primary">
-                        40 000{" "}
-                        <span className="ml-1 inline-block rounded bg-primary/20 px-1.5 py-0.5 text-[10px] text-primary">
-                          5. mandat
-                        </span>
-                      </td>
-                      <td className="p-3 text-muted-foreground">20 000</td>
-                    </tr>
-                    <tr className="hover:bg-muted/30">
-                      <td className="p-3 font-mono font-bold text-muted-foreground">÷ 3</td>
-                      <td className="p-3 text-muted-foreground">40 000</td>
-                      <td className="p-3 text-muted-foreground">26 666</td>
-                      <td className="p-3 text-muted-foreground">13 333</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-xs text-muted-foreground italic">
-                Wynik podziału: <strong>Komitet A</strong> zdobywa 2 mandaty (ilorazy 120k i 60k),{" "}
-                <strong>Komitet B</strong> zdobywa 2 mandaty (80k i 40k*), a <strong>Komitet C</strong> zdobywa 1 mandat
-                (40k*). W przypadku równych ilorazów pierwszeństwo mają komitety z wyższą łączną liczbą głosów w okręgu.
-              </p>
+              <DhondtVisualizer />
             </div>
           </section>
 
@@ -398,6 +337,33 @@ function DhondtMethodPage() {
                 ani jednego mandatu, a wszystkie miejsca w okręgu zgarną dwa najsilniejsze komitety.
               </p>
 
+              <div className="grid gap-3 pt-1 sm:grid-cols-2">
+                <div className="rounded-lg border border-border bg-background/60 p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-ink">
+                    <span>Duży okręg (np. Warszawa: 20 mandatów)</span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400">~4–5%</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-emerald-500" style={{ width: "25%" }} />
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Niski próg naturalny: partia przekraczająca 5% w kraju niemal zawsze zdobywa tu mandat.
+                  </p>
+                </div>
+                <div className="rounded-lg border border-border bg-background/60 p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-ink">
+                    <span>Mały okręg (np. Częstochowa: 7 mandatów)</span>
+                    <span className="font-mono text-amber-600 dark:text-amber-400">~11–13%</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-amber-500" style={{ width: "65%" }} />
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    Wysoki próg naturalny: komitet z 7–8% poparcia może nie zdobyć ani jednego miejsca.
+                  </p>
+                </div>
+              </div>
+
               <div className="mt-3 rounded-lg border border-primary/20 bg-primary/5 p-3.5 text-xs leading-relaxed text-muted-foreground">
                 <p className="font-semibold text-ink flex items-center gap-1.5 mb-1">
                   <span>Aktualizacja okręgów wyborczych (korekta demograficzna PKW)</span>
@@ -418,9 +384,10 @@ function DhondtMethodPage() {
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
-              W historii Polski stosowano również metodę Sainte-Laguë (np. w wyborach w 2001 r.). Różnica tkwi w
-              dzielnikach: Sainte-Laguë dzieli głosy przez liczby nieparzyste (1.4, 3, 5, 7...), co niemal idealnie
-              odzwierciedla proporcje poparcia i pomaga mniejszym partiom.
+              W historii Polski stosowano również zmodyfikowaną metodę Sainte-Laguë (w wyborach w 2001 r.). Różnica tkwi
+              w dzielnikach: klasyczna metoda Sainte-Laguë dzieli głosy przez kolejne liczby nieparzyste (1, 3, 5, 7...),
+              a jej zmodyfikowany wariant z 2001 r. przez ciąg <strong className="text-foreground">1,4; 3; 5; 7...</strong>,
+              co znacznie wierniej odzwierciedla proporcje poparcia i pomaga mniejszym partiom.
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
               Dlaczego więc w Polsce powrócono do D'Hondta? Ponieważ D'Hondt celowo{" "}
@@ -455,7 +422,6 @@ function DhondtMethodPage() {
               <details className="group rounded-xl border border-border bg-surface p-4 transition-colors open:bg-surface/90">
                 <summary className="flex cursor-pointer list-none items-center justify-between font-semibold text-ink">
                   <span>Czy małym partiom opłaca się startować w koalicji?</span>
-                  <summary className="hidden" />
                   <span className="transition-transform group-open:rotate-180">↓</span>
                 </summary>
                 <div className="mt-3 text-sm leading-relaxed text-muted-foreground border-t border-border/60 pt-3">

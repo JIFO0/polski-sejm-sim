@@ -218,13 +218,13 @@ export function SupportInvitation() {
                 <div className="text-sm leading-relaxed text-muted-foreground space-y-2">
                   <p>
                     {en
-                      ? "SejmSim is an independent, free and ad-free civic tool. Maintaining the server and updating polls takes daily work."
-                      : "SejmSim to niezależne, darmowe i wolne od reklam narzędzie. Utrzymanie serwera i codzienne aktualizowanie sondaży wymaga stałej pracy."}
+                      ? "SejmSim is a free project without ads. Keeping the server running and updating polls takes daily work."
+                      : "SejmSim jest darmowy i bez reklam. Utrzymanie serwera i bieżące dodawanie sondaży wymagają jednak regularnej pracy."}
                   </p>
                   <p>
                     {en
-                      ? "If you find it useful, consider buying me a cup of tea — every contribution helps keep the project running."
-                      : "Jeśli symulator Ci się przydaje, możesz postawić mi herbatę — każde wsparcie pomaga rozwijać projekt."}
+                      ? "If you use the simulator often, you can buy me a tea. Every bit helps keep it going."
+                      : "Jeśli często korzystasz z symulatora, możesz postawić mi herbatę. Każde wsparcie pomaga utrzymać projekt."}
                   </p>
                 </div>
               </DialogDescription>
@@ -242,8 +242,8 @@ export function SupportInvitation() {
                   </p>
                   <p className="text-[12px] leading-relaxed text-muted-foreground">
                     {en
-                      ? "Share your feedback — I read every message and reply within 24 hours if you leave your email."
-                      : "Napisz opinię lub zgłoś błąd — czytam każdą wiadomość i odpowiadam w ciągu 24 godzin."}
+                      ? "Send a quick note or bug report. I read every message and reply within 24 hours if you leave your email."
+                      : "Napisz opinię lub zgłoś błąd. Czytam każdą wiadomość i odpowiadam w ciągu 24 godzin."}
                   </p>
                   <Button
                     type="button"

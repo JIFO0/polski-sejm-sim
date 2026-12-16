@@ -99,7 +99,7 @@ function PrivacyPolicyPage() {
             </h2>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Serwis nie wymaga logowania, zakładania konta ani podawania jakichkolwiek danych osobowych (imienia, nazwiska, numeru telefonu czy adresu).
-              Nigdy nie łączymy preferencji politycznych ani wprowadzonych liczb z konkretną osobą. Autor serwisu nie wie, kto stworzył dany scenariusz — wiemy jedynie, że jakaś symulacja została przeprowadzona lub zapisana.
+              Nigdy nie łączymy preferencji politycznych ani wprowadzonych liczb z konkretną osobą. Autor serwisu nie wie, kto stworzył dany scenariusz; wiemy jedynie, że jakaś symulacja została przeprowadzona lub zapisana.
             </p>
           </section>
 
