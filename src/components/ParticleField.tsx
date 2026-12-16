@@ -130,7 +130,7 @@ export function ParticleField({ className }: { className?: string }) {
       ctx.fill();
     };
 
-    const radius = 105;
+    const radius = 130;
     const radiusSq = radius * radius;
 
     const draw = () => {
@@ -187,6 +187,8 @@ export function ParticleField({ className }: { className?: string }) {
         if (p.t < 1) {
           p.t = Math.min(1, p.t + 0.045);
           moving = true;
+        } else if (p.to === -1 && p.from !== -1) {
+          p.from = -1;
         }
         if (p.colorHold > 0) {
           p.colorHold -= 1;
