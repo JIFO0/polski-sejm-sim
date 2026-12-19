@@ -31,9 +31,10 @@ import pollsJson from "@/data/polls.json";
  * - waga sondażu = świeżość × waga próby.
  *
  * Wynik partii to ważona średnia tylko z tych sondaży, które tę partię podały.
- * Brak partii w badaniu nie jest zerem. Średnie zaokrąglamy do 0,1 pkt proc.
- * i nie dociągamy ich sztucznie do 100% — suma może być inna, bo ośrodki
- * różnie grupują „inne”.
+ * Brak partii w badaniu nie jest zerem. Domyślnie udziały partii z każdego
+ * sondażu przeliczamy proporcjonalnie do 100% (bez niezdecydowanych), żeby
+ * badania surowe i już znormalizowane były porównywalne. Tryb surowy zostawia
+ * opublikowane procenty. Średnie zaokrąglamy do 0,1 pkt proc.
  *
  * Data średniej to ważona średnia dat publikacji sondaży użytych w obliczeniu.
  */
@@ -44,9 +45,20 @@ export const POLL_MAX_COUNT = 12;
 export const POLL_HALF_LIFE_DAYS = 14;
 export const POLL_SAMPLE_REFERENCE = 1000;
 export const RECENT_POLLS_LIMIT = 5;
-export const LAST_POLLS_UPDATE = "2026-12-01";
+export const LAST_POLLS_UPDATE = "2026-12-19";
 
 export type PollMethod = "CATI" | "CAWI" | "mix";
+export type PollNormalizationMode = "normalized" | "raw";
+
+export interface PollAverageOptions {
+  /** Domyślnie `normalized`: udziały zdecydowanych wyborców skalowane do 100%. */
+  mode?: PollNormalizationMode;
+  /**
+   * Gdy podane, średnia obejmuje wyłącznie te kompletne sondaże.
+   * Pusta tablica oznacza brak badań do policzenia.
+   */
+  pollIds?: readonly string[] | null;
+}
 
 export interface Poll {
   id: string;
@@ -71,6 +83,13 @@ export interface Poll {
   publicationTitle?: string | null | undefined;
   /** Poparcie partii w procentach. Klucze jak w `src/data/parties.ts`. */
   results: Record<string, number> | null;
+  /**
+   * Odsetek niezdecydowanych respondentów (np. „Trudno powiedzieć”), gdy ośrodek
+   * podał go wprost. Nie wchodzi do `results` ani do `inne`.
+   */
+  undecided?: number | null | undefined;
+  /** Deklarowana frekwencja w procentach, gdy ośrodek ją opublikował. */
+  turnout?: number | null | undefined;
   /** Link do pierwotnej publikacji. */
   sourceUrl: string | null;
 }
@@ -129,6 +148,8 @@ export const pollSchema = z.object({
   methodDetail: z.string().min(1).nullable().optional(),
   publicationTitle: z.string().min(1).nullable().optional(),
   results: z.record(z.string(), z.number().min(0).max(100)).nullable(),
+  undecided: z.number().min(0).max(100).nullable().optional(),
+  turnout: z.number().min(0).max(100).nullable().optional(),
   sourceUrl: z.string().url().nullable(),
 });
 
@@ -148,6 +169,8 @@ export function parsePollDataset(data: unknown): Poll[] {
   return parsed.map((item) => ({
     ...item,
     commissioner: item.commissioner ?? item.client ?? null,
+    undecided: item.undecided ?? undefined,
+    turnout: item.turnout ?? undefined,
   }));
 }
 
@@ -266,49 +289,59 @@ export function pollsVisibleAt(
   });
 }
 
-export function computePollAverage(
-  now: Date,
-  polls: Poll[] = getActivePolls(),
-  periods: SilencePeriod[] = SILENCE_PERIODS,
-): PollAverage | null {
-  const asOf = referenceDate(now, periods);
-  const silence = activeSilence(now, periods);
-  const eligible = polls
-    .filter(isPollComplete)
-    .filter((poll) => {
-      const published = parseDay(poll.publishedAt);
-      return published != null && published.getTime() <= asOf.getTime();
-    })
-    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+export function decidedShareSum(results: Record<string, number> | null | undefined): number {
+  if (!results) return 0;
+  return Object.values(results).reduce(
+    (sum, value) => sum + (typeof value === "number" && Number.isFinite(value) ? value : 0),
+    0,
+  );
+}
 
-  if (eligible.length === 0) return null;
-
-  const inWindow = eligible.filter((poll) => {
-    const published = parseDay(poll.publishedAt)!;
-    return asOf.getTime() - published.getTime() <= POLL_WINDOW_DAYS * MS_DAY;
-  });
-
-  let used = inWindow.slice(0, POLL_MAX_COUNT);
-  let extendedBeyondWindow = false;
-  if (used.length < POLL_MIN_COUNT) {
-    used = eligible.slice(0, Math.min(POLL_MAX_COUNT, Math.max(POLL_MIN_COUNT, used.length)));
-    extendedBeyondWindow = used.some((poll) => !inWindow.includes(poll));
+/** Udziały używane w średniej. Tryb znormalizowany skaluje zgłoszone partie do 100%. */
+export function resultsForAverage(
+  poll: Poll,
+  mode: PollNormalizationMode = "normalized",
+): Record<string, number> {
+  const clean: Record<string, number> = {};
+  for (const [partyId, value] of Object.entries(poll.results ?? {})) {
+    if (typeof value === "number" && Number.isFinite(value)) clean[partyId] = value;
   }
-
-  const weights = new Map<string, number>();
-  for (const poll of used) {
-    const published = parseDay(poll.publishedAt)!;
-    weights.set(poll.id, freshness(published, asOf) * sampleWeight(poll.sampleSize));
+  if (mode === "raw") return clean;
+  const sum = decidedShareSum(clean);
+  if (sum <= 0) return clean;
+  const scaled: Record<string, number> = {};
+  for (const [partyId, value] of Object.entries(clean)) {
+    scaled[partyId] = (value / sum) * 100;
   }
+  return scaled;
+}
 
+/**
+ * Niezdecydowani do pokazania przy sondażu.
+ * `explicit` oznacza pole `undecided` z publikacji; inaczej to reszta do 100%.
+ */
+export function undecidedDisplay(poll: Poll): { percent: number; explicit: boolean } | null {
+  if (typeof poll.undecided === "number" && Number.isFinite(poll.undecided)) {
+    return { percent: poll.undecided, explicit: true };
+  }
+  const remainder = Math.round((100 - decidedShareSum(poll.results)) * 10) / 10;
+  if (remainder > 0.05) return { percent: remainder, explicit: false };
+  return null;
+}
+
+function aggregateWeightedResults(
+  used: Poll[],
+  weights: Map<string, number>,
+  mode: PollNormalizationMode,
+): { results: Record<string, number>; margins: Record<string, number | null> } {
   const partyWeight = new Map<string, number>();
   const partySum = new Map<string, number>();
   const partyVariance = new Map<string, number>();
   const partyMarginBlocked = new Set<string>();
   for (const poll of used) {
     const weight = weights.get(poll.id) ?? 0;
-    for (const [partyId, value] of Object.entries(poll.results ?? {})) {
-      if (typeof value !== "number" || !Number.isFinite(value)) continue;
+    const shares = resultsForAverage(poll, mode);
+    for (const [partyId, value] of Object.entries(shares)) {
       partyWeight.set(partyId, (partyWeight.get(partyId) ?? 0) + weight);
       partySum.set(partyId, (partySum.get(partyId) ?? 0) + value * weight);
       const sample = poll.sampleSize;
@@ -333,6 +366,54 @@ export function computePollAverage(
     const variance = partyVariance.get(partyId) ?? 0;
     margins[partyId] = Math.round(((1.96 * Math.sqrt(variance)) / weight) * 10) / 10;
   }
+  return { results, margins };
+}
+
+export function computePollAverage(
+  now: Date,
+  polls: Poll[] = getActivePolls(),
+  periods: SilencePeriod[] = SILENCE_PERIODS,
+  options: PollAverageOptions = {},
+): PollAverage | null {
+  const asOf = referenceDate(now, periods);
+  const silence = activeSilence(now, periods);
+  const eligible = polls
+    .filter(isPollComplete)
+    .filter((poll) => {
+      const published = parseDay(poll.publishedAt);
+      return published != null && published.getTime() <= asOf.getTime();
+    })
+    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+
+  if (eligible.length === 0) return null;
+
+  const mode = options.mode ?? "normalized";
+  let used: Poll[];
+  let extendedBeyondWindow = false;
+  if (options.pollIds) {
+    const allowed = new Set(options.pollIds);
+    used = eligible.filter((poll) => allowed.has(poll.id));
+    if (used.length === 0) return null;
+  } else {
+    const inWindow = eligible.filter((poll) => {
+      const published = parseDay(poll.publishedAt)!;
+      return asOf.getTime() - published.getTime() <= POLL_WINDOW_DAYS * MS_DAY;
+    });
+
+    used = inWindow.slice(0, POLL_MAX_COUNT);
+    if (used.length < POLL_MIN_COUNT) {
+      used = eligible.slice(0, Math.min(POLL_MAX_COUNT, Math.max(POLL_MIN_COUNT, used.length)));
+      extendedBeyondWindow = used.some((poll) => !inWindow.includes(poll));
+    }
+  }
+
+  const weights = new Map<string, number>();
+  for (const poll of used) {
+    const published = parseDay(poll.publishedAt)!;
+    weights.set(poll.id, freshness(published, asOf) * sampleWeight(poll.sampleSize));
+  }
+
+  const { results, margins } = aggregateWeightedResults(used, weights, mode);
 
   let dateWeight = 0;
   let dateSum = 0;
@@ -374,6 +455,8 @@ export interface PeriodAverageOptions {
   weighted?: boolean;
   institutes?: string[];
   methods?: string[];
+  mode?: PollNormalizationMode;
+  pollIds?: readonly string[] | null;
 }
 
 export interface PeriodPollAverage extends PollAverage {
@@ -391,7 +474,15 @@ export function computePollAverageForPeriod(
   now = new Date(),
   periods: SilencePeriod[] = SILENCE_PERIODS,
 ): PeriodPollAverage | null {
-  const { fromDay, toDay, weighted = true, institutes, methods } = options;
+  const {
+    fromDay,
+    toDay,
+    weighted = true,
+    institutes,
+    methods,
+    mode = "normalized",
+    pollIds,
+  } = options;
   const maxAllowed = referenceDate(now, periods);
   const toDateParsed = parseDay(toDay);
   const asOf =
@@ -413,6 +504,7 @@ export function computePollAverageForPeriod(
         const m = poll.method ?? "unknown";
         if (!methods.includes(m)) return false;
       }
+      if (pollIds && !pollIds.includes(poll.id)) return false;
       return true;
     })
     .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
@@ -428,38 +520,7 @@ export function computePollAverageForPeriod(
     totalWeight += wt;
   }
 
-  const partyWeight = new Map<string, number>();
-  const partySum = new Map<string, number>();
-  const partyVariance = new Map<string, number>();
-  const partyMarginBlocked = new Set<string>();
-  for (const poll of used) {
-    const weight = weights.get(poll.id) ?? 0;
-    for (const [partyId, value] of Object.entries(poll.results ?? {})) {
-      if (typeof value !== "number" || !Number.isFinite(value)) continue;
-      partyWeight.set(partyId, (partyWeight.get(partyId) ?? 0) + weight);
-      partySum.set(partyId, (partySum.get(partyId) ?? 0) + value * weight);
-      const sample = poll.sampleSize;
-      if (sample == null || sample <= 0) {
-        partyMarginBlocked.add(partyId);
-        continue;
-      }
-      const variance = (value * (100 - value)) / sample;
-      partyVariance.set(partyId, (partyVariance.get(partyId) ?? 0) + weight * weight * variance);
-    }
-  }
-
-  const results: Record<string, number> = {};
-  const margins: Record<string, number | null> = {};
-  for (const [partyId, weight] of partyWeight) {
-    if (weight <= 0) continue;
-    results[partyId] = Math.round(((partySum.get(partyId) ?? 0) / weight) * 10) / 10;
-    if (partyMarginBlocked.has(partyId)) {
-      margins[partyId] = null;
-      continue;
-    }
-    const variance = partyVariance.get(partyId) ?? 0;
-    margins[partyId] = Math.round(((1.96 * Math.sqrt(variance)) / weight) * 10) / 10;
-  }
+  const { results, margins } = aggregateWeightedResults(used, weights, mode);
 
   let dateWeight = 0;
   let dateSum = 0;
@@ -561,6 +622,50 @@ export function baselineSharesFor(districtId: number, now = new Date()): Record<
 
 export function currentPollAverage(now = new Date()): PollAverage | null {
   return computePollAverage(now);
+}
+
+export interface PollAverageTrendPoint {
+  /** Dzień, względem którego policzono średnią (data publikacji). */
+  date: string;
+  results: Record<string, number>;
+  pollCount: number;
+}
+
+/** Średnia SejmSim na każdą datę publikacji, z uwzględnieniem trybu i doboru sondaży. */
+export function computePollAverageTrend(
+  now: Date,
+  polls: Poll[] = getActivePolls(),
+  periods: SilencePeriod[] = SILENCE_PERIODS,
+  options: PollAverageOptions = {},
+): PollAverageTrendPoint[] {
+  const asOf = referenceDate(now, periods);
+  const dates = [
+    ...new Set(
+      polls
+        .filter(isPollComplete)
+        .filter((poll) => {
+          const published = parseDay(poll.publishedAt);
+          if (!published || published.getTime() > asOf.getTime()) return false;
+          if (options.pollIds && !options.pollIds.includes(poll.id)) return false;
+          return true;
+        })
+        .map((poll) => poll.publishedAt!),
+    ),
+  ].sort();
+
+  const points: PollAverageTrendPoint[] = [];
+  for (const date of dates) {
+    const at = parseDay(date);
+    if (!at) continue;
+    const average = computePollAverage(at, polls, periods, options);
+    if (!average) continue;
+    points.push({
+      date,
+      results: average.results,
+      pollCount: average.polls.length,
+    });
+  }
+  return points;
 }
 
 const MONTHS_PL = [

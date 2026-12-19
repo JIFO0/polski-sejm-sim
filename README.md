@@ -52,6 +52,7 @@ Methodology summary (full details are available in the source code and on `/zrod
 - Weight = recency (halves every 14 days) x (sample size / 1000).
 - Missing sample size defaults to a sample weight of 1 without fabricating respondent counts.
 - A party omitted from a poll is not treated as 0%.
+- By default, decided party shares in each poll are scaled proportionally to 100% before averaging, so raw polls and already normalised polls use the same basis. Optional `undecided` and `turnout` fields are shown on each poll and are not folded into `inne`.
 - During election silence (`src/data/election-silence.json`), new poll results are not published or included in the average.
 
 District profiles in `src/data/districts.ts` distribute the national average across the 41 constituencies.
@@ -73,12 +74,15 @@ Append an object to the array in `src/data/polls.json`. Leave unknown fields as 
   "methodDetail": null,
   "publicationTitle": null,
   "results": { "ko": 32.0, "pis": 28.0, "konf": 12.0 },
+  "undecided": 11.5,
+  "turnout": null,
   "sourceUrl": "https://example.com/poll-publication"
 }
 ```
 
 - `method`: `CATI`, `CAWI`, `mix`, or `null`. Optional `methodDetail` and `publicationTitle` fields may be omitted.
 - `results`: Keys are party IDs from `src/data/parties.ts` (`ko`, `pis`, `konf`, `kkp`, `nl`, `razem`, `rp`, `psl`, `pl2050`, `inne`) with percentage values.
+- Optional `undecided` is the published share of undecided respondents. Optional `turnout` is declared turnout. Omit either field when the source did not publish it.
 - `sourceUrl`: Must link to the original source publication, not a third-party aggregator.
 - `id`: Must be unique and stable.
 

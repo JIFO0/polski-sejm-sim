@@ -121,9 +121,33 @@ function SourcesPage() {
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-          <h2 className="font-display text-xl font-bold text-ink">
-            {tr("Opinia24")}
-          </h2>
+          <h2 className="font-display text-xl font-bold text-ink">{tr("Research Partner")}</h2>
+          <p>
+            {tr(
+              "sejmsim.pl korzysta z sondaży Research Partner za zgodą Tomasza Sieniutycza. Każde badanie jest przeprowadzane na Panelu Badawczym ARIADNA. Przy publikacji podajemy ośrodek, termin, próbę, metodę CAWI i link do oryginalnego wpisu.",
+            )}{" "}
+            <a
+              href="https://www.researchpartner.pl/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              https://www.researchpartner.pl/
+            </a>
+            {" · "}
+            <a
+              href="https://x.com/sieniutycz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              https://x.com/sieniutycz
+            </a>
+          </p>
+        </section>
+
+        <section className="space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+          <h2 className="font-display text-xl font-bold text-ink">{tr("Opinia24")}</h2>
           <p>
             {tr(
               "sejmsim.pl korzysta z publikacji i danych sondażowych pracowni Opinia24 publikowanych w serwisie Puls Opinii (puls.opinia24.pl) za zgodą ośrodka.",
@@ -169,6 +193,15 @@ function SourcesPage() {
             średniej nie wchodzi wpis bez daty publikacji albo bez wyników.
           </p>
           <p>
+            Domyślnie każdy sondaż przeliczamy tak, żeby udziały partii wśród zdecydowanych wyborców
+            sumowały się do 100%. Niezdecydowanych rozdzielamy proporcjonalnie między partie, które
+            dostały głos. Dzięki temu badania surowe (np. Research Partner, CBOS, Opinia24) i
+            badania już podane w skali 100% (np. Pollster, OGB, Ipsos) wchodzą do średniej na tej
+            samej podstawie. Przy każdym badaniu nadal pokazujemy oryginalny odsetek
+            niezdecydowanych oraz deklarowaną frekwencję, jeśli ośrodek je opublikował. Można też
+            przełączyć średnią na surowe wyniki.
+          </p>
+          <p>
             Waga zależy od świeżości i próby. Świeżość spada o połowę co {POLL_HALF_LIFE_DAYS} dni.
             Liczebność próby porównujemy do {POLL_SAMPLE_REFERENCE} respondentów. Gdy próba nie
             została podana, waga próby wynosi 1 — nie wpisujemy wymyślonej liczby wywiadów. Wynik
@@ -177,7 +210,7 @@ function SourcesPage() {
           </p>
           <p>
             {tr(
-              "Przy średniej pokazujemy przybliżony błąd 95% tak, jak przy losowaniu prostym. To komunikat o niepewności statystycznej, a nie przedział podany przez ośrodek. Odpowiedzi „nie wiem” nie wchodzą do wyników, bo nie są komitetem. Unia Centrum nie ma osobnej pozycji w symulatorze, więc jej ułamka procenta nie dopisujemy do „innych”.",
+              "Przy średniej pokazujemy przybliżony błąd 95% tak, jak przy losowaniu prostym. To komunikat o niepewności statystycznej, a nie przedział podany przez ośrodek. Odpowiedzi „nie wiem” nie są komitetem: pokazujemy je osobno, a w domyślnej średniej rozdzielamy proporcjonalnie między zdecydowanych wyborców. Unia Centrum nie ma osobnej pozycji w symulatorze, więc jej ułamka procenta nie dopisujemy do „innych”.",
             )}{" "}
           </p>
           <p>

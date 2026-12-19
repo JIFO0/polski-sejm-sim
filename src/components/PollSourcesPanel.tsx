@@ -5,13 +5,13 @@ import { track } from "@/lib/analytics";
 import { PARTIES } from "@/data/parties";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
+import { PollAverageWorkbench } from "@/components/PollAverageWorkbench";
+import { PollMetaNotes } from "@/components/PollMetaNotes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   activeSilence,
-  currentPollAverage,
-  electoralThreshold,
   formatPolishDate,
   pollsVisibleAt,
   usePollsState,
@@ -35,6 +35,8 @@ function isCbos(poll: Poll) {
 function sourceLabel(poll: Poll, en: boolean) {
   if (isCbos(poll)) return "cbos.pl";
   if ((poll.sourceUrl ?? "").includes("stan360.pl")) return "stan360.pl";
+  if ((poll.institute ?? "").includes("Research Partner")) return "x.com/sieniutycz";
+  if ((poll.sourceUrl ?? "").includes("puls.opinia24.pl")) return "puls.opinia24.pl";
   return en ? "Source publication" : "Publikacja źródłowa";
 }
 
@@ -42,7 +44,11 @@ function methodText(poll: Poll) {
   return poll.methodDetail || poll.method || "";
 }
 
-export function PollSourcesPanel() {
+export function PollSourcesPanel({
+  onApplyAverage,
+}: {
+  onApplyAverage?: (results: Record<string, number>, label: string) => void;
+} = {}) {
   const lang = useLanguage();
   const en = lang === "en";
   const { polls: activePolls, lastPollsUpdate } = usePollsState();
@@ -64,7 +70,6 @@ export function PollSourcesPanel() {
   );
   const [selected, setSelected] = useState<string[]>(available);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const average = currentPollAverage(moment, activePolls);
   const silence = activeSilence(moment);
   const filtered = polls.filter((poll) =>
     `${poll.institute ?? ""} ${poll.commissioner ?? ""} ${poll.publicationTitle ?? ""}`
@@ -75,9 +80,6 @@ export function PollSourcesPanel() {
     () => [...polls].sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? "")),
     [polls],
   );
-  const entries = Object.entries(average?.results ?? {})
-    .filter(([id]) => id !== "inne")
-    .sort((a, b) => b[1] - a[1]);
   const toggle = (id: string) =>
     setSelected((current) =>
       current.includes(id) ? current.filter((value) => value !== id) : [...current, id],
@@ -154,72 +156,12 @@ export function PollSourcesPanel() {
             </TabsList>
             <TabsContent value="average" className="mt-5">
               <OwnWorkNotice className="mb-4" />
-              {average ? (
-                <>
-                  <div className="mb-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
-                    <span>
-                      {en ? "Polls included" : "Uwzględnione badania"}:{" "}
-                      <strong className="text-ink">{average.polls.length}</strong>
-                    </span>
-                    <span>
-                      {en ? "Average reference date" : "Data średniej"}:{" "}
-                      <strong className="text-ink">{formatPolishDate(average.asOfDate)}</strong>
-                    </span>
-                    <span>
-                      {en ? "Window: 30 days" : "Okno: 30 dni"}
-                      {average.extendedBeyondWindow ? (en ? " (extended)" : " (rozszerzone)") : ""}
-                    </span>
-                  </div>
-                  <div className="grid gap-x-10 md:grid-cols-2">
-                    {entries.map(([id, value]) => {
-                      const threshold = electoralThreshold(id);
-                      const margin = average.margins[id];
-                      return (
-                        <div key={id} className="border-b border-border/70 py-3">
-                          <div className="flex items-center justify-between gap-3 text-sm">
-                            <span className="flex items-center gap-2 font-semibold text-ink">
-                              <span
-                                className="h-2.5 w-2.5 rounded-full"
-                                style={{ background: color(id) }}
-                              />
-                              {label(id)}
-                            </span>
-                            <span className="num font-bold text-ink">
-                              {pct(value)}{" "}
-                              {margin != null && (
-                                <span className="font-normal text-xs text-muted-foreground">
-                                  ±{margin.toFixed(1)}
-                                </span>
-                              )}
-                            </span>
-                          </div>
-                          <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-                            <div
-                              className="h-full rounded-full"
-                              style={{ width: `${value}%`, background: color(id) }}
-                            />
-                          </div>
-                          {threshold != null && value < threshold && (
-                            <p className="mt-1.5 text-[11px] text-muted-foreground">
-                              {en ? "Below electoral threshold" : "Poniżej progu wyborczego"}{" "}
-                              {threshold}%
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-                    {en
-                      ? "± is an approximate 95% statistical margin, assuming independent simple random samples. It does not cover weighting or undecided voters. A missing sample size means no margin is shown."
-                      : "± to przybliżony błąd statystyczny 95% dla niezależnych prób losowych. Nie uwzględnia ważenia ani niezdecydowanych. Bez liczebności próby nie pokazujemy przedziału."}
-                  </p>
-                </>
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  {en ? "No complete polls are available." : "Brak kompletnych sondaży w zbiorze."}
-                </p>
-              )}
+              <PollAverageWorkbench polls={polls} now={moment} en={en} onApply={onApplyAverage} />
+              <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+                {en
+                  ? "± is an approximate 95% statistical margin, assuming independent simple random samples. It does not cover weighting or undecided voters. A missing sample size means no margin is shown."
+                  : "± to przybliżony błąd statystyczny 95% dla niezależnych prób losowych. Nie uwzględnia ważenia ani niezdecydowanych. Bez liczebności próby nie pokazujemy przedziału."}
+              </p>
             </TabsContent>
             <TabsContent value="trend" className="mt-5">
               <div className="flex flex-wrap gap-2">
@@ -359,7 +301,12 @@ export function PollSourcesPanel() {
                                   href={poll.sourceUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  onClick={() => track({ event: "poll_source_click", meta: poll.institute ?? "nieznany" })}
+                                  onClick={() =>
+                                    track({
+                                      event: "poll_source_click",
+                                      meta: poll.institute ?? "nieznany",
+                                    })
+                                  }
                                   className="inline-flex items-center gap-1 whitespace-nowrap text-primary hover:underline"
                                   aria-label={`${en ? "Source" : "Źródło"}: ${poll.institute}, ${formatPolishDate(poll.publishedAt)}`}
                                 >
@@ -431,7 +378,12 @@ export function PollSourcesPanel() {
                           href={poll.sourceUrl}
                           target="_blank"
                           rel="noreferrer"
-                          onClick={() => track({ event: "poll_source_click", meta: poll.institute ?? "nieznany" })}
+                          onClick={() =>
+                            track({
+                              event: "poll_source_click",
+                              meta: poll.institute ?? "nieznany",
+                            })
+                          }
                           className="inline-flex items-center gap-1 text-primary hover:underline"
                         >
                           {sourceLabel(poll, en)}
@@ -445,6 +397,7 @@ export function PollSourcesPanel() {
                             : "Wyniki wykorzystane i przetworzone przez sejmsim.pl"}
                         </p>
                       )}
+                      <PollMetaNotes poll={poll} en={en} />
                     </div>
                     {expanded === poll.id && (
                       <div className="pt-3">
@@ -476,7 +429,9 @@ export function PollSourcesPanel() {
           <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border pt-3">
             <Button asChild variant="link" className="h-auto px-0 text-xs">
               <Link to="/sondaze">
-                {en ? "Full polling archive & charts" : "Pełne archiwum, wykresy i historia sondaży"}
+                {en
+                  ? "Full polling archive & charts"
+                  : "Pełne archiwum, wykresy i historia sondaży"}
                 <ExternalLink className="ml-1 h-3 w-3" />
               </Link>
             </Button>

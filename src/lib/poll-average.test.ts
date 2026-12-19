@@ -3,10 +3,13 @@ import assert from "node:assert/strict";
 import {
   POLLS,
   computePollAverage,
+  computePollAverageTrend,
   parsePollDataset,
   pollSchema,
   proportionMargin,
+  resultsForAverage,
   scaleDistrictsToNational,
+  undecidedDisplay,
   type Poll,
   type SilencePeriod,
 } from "./poll-average.ts";
@@ -42,8 +45,12 @@ const newer = poll({
 const average = computePollAverage(now, [older, newer], []);
 assert.ok(average);
 assert.equal(average.polls.length, 2);
-assert.equal(average.results["ko"], 26.7);
-assert.equal(average.results["pis"], 26.7);
+assert.equal(average.results["ko"], 48.9);
+assert.equal(average.results["pis"], 51.1);
+
+const rawAverage = computePollAverage(now, [older, newer], [], { mode: "raw" });
+assert.equal(rawAverage?.results["ko"], 26.7);
+assert.equal(rawAverage?.results["pis"], 26.7);
 
 const missingParty = computePollAverage(
   now,
@@ -53,8 +60,39 @@ const missingParty = computePollAverage(
   ],
   [],
 );
-assert.equal(missingParty?.results["ko"], 40);
-assert.equal(missingParty?.results["pis"], 30);
+assert.equal(missingParty?.results["ko"], 100);
+assert.equal(missingParty?.results["pis"], 100);
+
+const rawPoll = poll({
+  id: "raw-rp",
+  publishedAt: "2026-10-15",
+  results: { ko: 28.8, pis: 19.2, inne: 1.7 },
+  undecided: 11.5,
+  turnout: 62,
+});
+const normalizedShares = resultsForAverage(rawPoll, "normalized");
+assert.ok(
+  Math.abs(
+    (normalizedShares["ko"] ?? 0) +
+      (normalizedShares["pis"] ?? 0) +
+      (normalizedShares["inne"] ?? 0) -
+      100,
+  ) < 1e-9,
+);
+assert.equal(resultsForAverage(rawPoll, "raw")["ko"], 28.8);
+assert.deepEqual(undecidedDisplay(rawPoll), { percent: 11.5, explicit: true });
+assert.deepEqual(undecidedDisplay(older), { percent: 40, explicit: false });
+
+const custom = computePollAverage(now, [older, newer], [], { pollIds: ["newer"] });
+assert.equal(custom?.polls.length, 1);
+assert.equal(custom?.results["ko"], 40);
+assert.equal(custom?.results["pis"], 60);
+assert.equal(computePollAverage(now, [older, newer], [], { pollIds: [] }), null);
+
+const trend = computePollAverageTrend(now, [older, newer], [], { mode: "normalized" });
+assert.equal(trend.length, 2);
+assert.equal(trend[0]?.date, "2026-10-01");
+assert.equal(trend[1]?.results["ko"], 48.9);
 
 const incomplete = poll({
   id: "brak",
@@ -90,7 +128,36 @@ assert.equal(proportionMargin(50, null), null);
 
 const dataset = parsePollDataset(POLLS);
 assert.equal(dataset.length, POLLS.length);
-assert.ok(dataset.length >= 13);
+assert.ok(dataset.length >= 16);
+
+const rpSep = dataset.find((item) => item.id === "research-partner-2026-09-18");
+assert.equal(rpSep?.institute, "Research Partner");
+assert.equal(rpSep?.commissioner, null);
+assert.equal(rpSep?.sampleSize, 1040);
+assert.equal(rpSep?.method, "CAWI");
+assert.equal(rpSep?.methodDetail?.includes("Panelu Badawczym ARIADNA"), true);
+assert.equal(rpSep?.undecided, 11.5);
+assert.equal(rpSep?.turnout, undefined);
+assert.equal(rpSep?.results?.["ko"], 28.8);
+assert.equal(rpSep?.results?.["pis"], 19.2);
+assert.equal(rpSep?.results?.["kkp"], 8.8);
+assert.equal(rpSep?.results?.["rp"], 4.1);
+assert.equal(rpSep?.results?.["inne"], 1.7);
+assert.equal(rpSep?.sourceUrl, "https://x.com/sieniutycz/status/2102760257416011906");
+
+const rpNov = dataset.find((item) => item.id === "research-partner-2026-11-13");
+assert.equal(rpNov?.undecided, 9.5);
+assert.equal(rpNov?.results?.["pis"], 23.1);
+assert.equal(rpNov?.results?.["nl"], 6.8);
+assert.equal(rpNov?.publishedAt, "2026-11-18");
+
+const rpDec = dataset.find((item) => item.id === "research-partner-2026-12-04");
+assert.equal(rpDec?.undecided, 10);
+assert.equal(rpDec?.results?.["ko"], 27.8);
+assert.equal(rpDec?.results?.["psl"], 2.4);
+assert.equal(rpDec?.fieldworkFrom, "2026-12-04");
+assert.equal(rpDec?.fieldworkTo, "2026-12-07");
+assert.equal(rpDec?.publishedAt, "2026-12-09");
 
 const pollsterLatest = dataset.find((item) => item.id === "pollster-se-2026-10-26");
 assert.equal(pollsterLatest?.results?.["ko"], 33.44);
@@ -148,6 +215,14 @@ for (const p of pollsterPolls) {
     `Link Pollstera prowadzi do agregatora rp.pl: ${p.sourceUrl}`,
   );
 }
+
+const withOptional = pollSchema.parse({
+  ...dataset[0],
+  undecided: 8.4,
+  turnout: 55.2,
+});
+assert.equal(withOptional.undecided, 8.4);
+assert.equal(withOptional.turnout, 55.2);
 
 const withClient = pollSchema.parse({
   ...dataset[0],

@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 
 import { computePollAverageForPeriod } from "./poll-average.ts";
-import { POLLS_CSV_TEMPLATE, POLLS_JSON_TEMPLATE, parsePollsImportText, pollsToCsv } from "./poll-import.ts";
+import {
+  POLLS_CSV_TEMPLATE,
+  POLLS_JSON_TEMPLATE,
+  parsePollsImportText,
+  pollsToCsv,
+} from "./poll-import.ts";
 
 const csvParsed = parsePollsImportText(POLLS_CSV_TEMPLATE);
 assert.equal(csvParsed.ok, true);
@@ -27,6 +32,38 @@ assert.equal(jsonParsed.ok, true);
 assert.equal(jsonParsed.format, "json");
 assert.equal(jsonParsed.lastPollsUpdate, "2026-12-01");
 assert.equal(jsonParsed.polls.length, 1);
+
+const withMeta = parsePollsImportText(
+  JSON.stringify([
+    {
+      id: "rp-meta",
+      institute: "Research Partner",
+      commissioner: null,
+      fieldworkFrom: "2026-09-18",
+      fieldworkTo: "2026-09-21",
+      publishedAt: "2026-09-23",
+      sampleSize: 1040,
+      method: "CAWI",
+      results: { ko: 28.8, pis: 19.2 },
+      undecided: 11.5,
+      turnout: 61.2,
+      sourceUrl: "https://x.com/sieniutycz/status/2102760257416011906",
+    },
+  ]),
+);
+assert.equal(withMeta.ok, true);
+assert.equal(withMeta.polls[0]?.undecided, 11.5);
+assert.equal(withMeta.polls[0]?.turnout, 61.2);
+
+const csvMeta = parsePollsImportText(
+  [
+    "id;institute;publishedAt;undecided;turnout;ko;pis",
+    "csv-meta;Ośrodek;2026-12-03;9,5;58;30;20",
+  ].join("\n"),
+);
+assert.equal(csvMeta.ok, true);
+assert.equal(csvMeta.polls[0]?.undecided, 9.5);
+assert.equal(csvMeta.polls[0]?.turnout, 58);
 
 const roundtripCsv = pollsToCsv(jsonParsed.polls);
 const reparsed = parsePollsImportText(roundtripCsv);

@@ -8,7 +8,7 @@ export const UI_TRANSLATIONS: Record<string, string> = {
   Źródła: "Sources",
   Kontakt: "Contact",
   "Pobierz scenariusz": "Download scenario",
-  "Pobierz": "Download",
+  Pobierz: "Download",
   "Grafikę do posta (PNG)": "Post image (PNG)",
   "Scenariusz do wczytania (JSON)": "Scenario file (JSON)",
   "Wczytaj plik": "Load file",
@@ -305,7 +305,12 @@ export const UI_TRANSLATIONS: Record<string, string> = {
   "Ogólnopolska Grupa Badawcza (OGB)": "Ogólnopolska Grupa Badawcza (OGB)",
   "Sondaże Ogólnopolskiej Grupy Badawczej publikowane są za zgodą ośrodka z oznaczeniem „OGB dla Stan360” i linkiem do serwisu stan360.pl.":
     "Polls by Ogólnopolska Grupa Badawcza are published with the institute's consent labelled as 'OGB for Stan360' and linking to the stan360.pl website.",
-  "Opinia24": "Opinia24",
+  "Research Partner": "Research Partner",
+  "sejmsim.pl korzysta z sondaży Research Partner za zgodą Tomasza Sieniutycza. Każde badanie jest przeprowadzane na Panelu Badawczym ARIADNA. Przy publikacji podajemy ośrodek, termin, próbę, metodę CAWI i link do oryginalnego wpisu.":
+    "sejmsim.pl uses Research Partner polls with the consent of Tomasz Sieniutycz. Every poll is conducted on the ARIADNA research panel. Each citation gives the institute, fieldwork dates, sample, CAWI method and a link to the original post.",
+  "Przy średniej pokazujemy przybliżony błąd 95% tak, jak przy losowaniu prostym. To komunikat o niepewności statystycznej, a nie przedział podany przez ośrodek. Odpowiedzi „nie wiem” nie są komitetem: pokazujemy je osobno, a w domyślnej średniej rozdzielamy proporcjonalnie między zdecydowanych wyborców. Unia Centrum nie ma osobnej pozycji w symulatorze, więc jej ułamka procenta nie dopisujemy do „innych”.":
+    "The average includes an approximate 95% margin under simple random sampling, not an interval supplied by the pollster. Undecided answers are not electoral committees: we show them separately and, in the default average, redistribute them proportionally among decided voters. Unia Centrum is not separately modelled, so its share is not added to “others”.",
+  Opinia24: "Opinia24",
   "sejmsim.pl korzysta z publikacji i danych sondażowych pracowni Opinia24 publikowanych w serwisie Puls Opinii (puls.opinia24.pl) za zgodą ośrodka.":
     "sejmsim.pl uses publications and polling data from Opinia24 published on Puls Opinii (puls.opinia24.pl) with the institute's consent.",
 };

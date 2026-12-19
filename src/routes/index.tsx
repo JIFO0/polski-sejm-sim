@@ -29,6 +29,7 @@ import {
   BASE_TURNOUT,
   MAJORITY,
   defaultScenario,
+  scenarioFromNationalShares,
   simulate,
   turnoutChangesSeats,
   type Coalition,
@@ -727,7 +728,18 @@ function Index() {
           <p className="mt-2 max-w-5xl text-sm leading-relaxed text-muted-foreground">
             {tr("Aby stworzyć scenariusz składu Sejmu 2027 należy ustawić poparcie dla każdej partii, a opcjonalnie także frekwencję i jej wpływ na rozkład głosów. Następnie połącz partie w koalicje, aby sprawdzić, które bloki mogą utworzyć rząd i osiągnąć większość 231 mandatów.")}</p>
         </section>
-        <PollSourcesPanel />
+        <PollSourcesPanel
+          onApplyAverage={(results, label) => {
+            loadScenario(
+              scenarioFromNationalShares(
+                label,
+                results,
+                "Średnia policzona w panelu sondaży SejmSim.",
+              ),
+            );
+            toast.success("Wczytano średnią do symulatora");
+          }}
+        />
         <CollapsibleSection title={tr("Własne partie i wspólne listy")} defaultOpen={false}>
           <CustomPartiesPanel
             scenario={scenario}

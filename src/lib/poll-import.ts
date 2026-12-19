@@ -75,6 +75,14 @@ const CSV_HEADER_ALIASES: Record<string, string> = {
   pl2050: "pl2050",
   polska2050: "pl2050",
   inne: "inne",
+  undecided: "undecided",
+  niezdecydowani: "undecided",
+  niezdecydowanych: "undecided",
+  trudno_powiedziec: "undecided",
+  trudno_powiedzieć: "undecided",
+  turnout: "turnout",
+  frekwencja: "turnout",
+  deklarowana_frekwencja: "turnout",
 };
 
 function slugify(value: string): string {
@@ -130,12 +138,15 @@ function normalizeText(raw: unknown): string | null {
   return s;
 }
 
-function autoId(item: {
-  id?: string | null;
-  institute?: string | null;
-  fieldworkFrom?: string | null;
-  publishedAt?: string | null;
-}, idx: number): string {
+function autoId(
+  item: {
+    id?: string | null | undefined;
+    institute?: string | null | undefined;
+    fieldworkFrom?: string | null | undefined;
+    publishedAt?: string | null | undefined;
+  },
+  idx: number,
+): string {
   const explicit = normalizeText(item.id);
   if (explicit) return explicit;
   const instPart = slugify(item.institute || "poll") || "poll";
@@ -212,6 +223,8 @@ function coercePollCandidate(raw: Record<string, unknown>, idx: number): Poll {
   const methodDetail = normalizeText(raw["methodDetail"]);
   const publicationTitle = normalizeText(raw["publicationTitle"]);
   const sourceUrl = normalizeText(raw["sourceUrl"]);
+  const undecided = normalizeNumber(raw["undecided"]);
+  const turnout = normalizeNumber(raw["turnout"]);
 
   const rawResults =
     raw["results"] && typeof raw["results"] === "object" && !Array.isArray(raw["results"])
@@ -236,6 +249,8 @@ function coercePollCandidate(raw: Record<string, unknown>, idx: number): Poll {
     ...(methodDetail ? { methodDetail } : {}),
     ...(publicationTitle ? { publicationTitle } : {}),
     results: Object.keys(results).length > 0 ? results : null,
+    ...(undecided != null ? { undecided } : {}),
+    ...(turnout != null ? { turnout } : {}),
     sourceUrl,
   };
 }
@@ -243,7 +258,14 @@ function coercePollCandidate(raw: Record<string, unknown>, idx: number): Poll {
 export function parsePollsImportText(rawText: string): PollImportResult {
   const text = rawText.replace(/^\uFEFF/, "").trim();
   if (!text) {
-    return { ok: false, format: "json", polls: [], lastPollsUpdate: null, errors: ["Pusty plik lub tekst."], warnings: [] };
+    return {
+      ok: false,
+      format: "json",
+      polls: [],
+      lastPollsUpdate: null,
+      errors: ["Pusty plik lub tekst."],
+      warnings: [],
+    };
   }
 
   const warnings: string[] = [];
@@ -258,7 +280,9 @@ export function parsePollsImportText(rawText: string): PollImportResult {
         items = parsed;
       } else if (parsed && typeof parsed === "object") {
         const obj = parsed as Record<string, unknown>;
-        lastPollsUpdate = normalizeDate(obj["lastPollsUpdate"] ?? obj["lastCheckDate"] ?? obj["updatedAt"]);
+        lastPollsUpdate = normalizeDate(
+          obj["lastPollsUpdate"] ?? obj["lastCheckDate"] ?? obj["updatedAt"],
+        );
         if (Array.isArray(obj["polls"])) {
           items = obj["polls"];
         } else {
@@ -283,7 +307,8 @@ export function parsePollsImportText(rawText: string): PollImportResult {
       });
       const validated = parsePollDataset(candidates);
       for (const p of validated) {
-        if (!p.publishedAt) warnings.push(`Sondaż ${p.id} nie ma daty publikacji — nie wejdzie do średniej.`);
+        if (!p.publishedAt)
+          warnings.push(`Sondaż ${p.id} nie ma daty publikacji — nie wejdzie do średniej.`);
         if (!p.sourceUrl) warnings.push(`Sondaż ${p.id} nie ma linku źródłowego (sourceUrl).`);
       }
       return {
@@ -332,7 +357,9 @@ export function parsePollsImportText(rawText: string): PollImportResult {
       format: "csv",
       polls: [],
       lastPollsUpdate: null,
-      errors: ["Brak kolumn z wynikami partii (np. ko, pis, konf, kkp, nl, razem, rp, psl, pl2050)."],
+      errors: [
+        "Brak kolumn z wynikami partii (np. ko, pis, konf, kkp, nl, razem, rp, psl, pl2050).",
+      ],
       warnings: [],
     };
   }
@@ -349,7 +376,8 @@ export function parsePollsImportText(rawText: string): PollImportResult {
     }
     const validated = parsePollDataset(candidates);
     for (const p of validated) {
-      if (!p.publishedAt) warnings.push(`Sondaż ${p.id} nie ma daty publikacji — nie wejdzie do średniej.`);
+      if (!p.publishedAt)
+        warnings.push(`Sondaż ${p.id} nie ma daty publikacji — nie wejdzie do średniej.`);
       if (!p.sourceUrl) warnings.push(`Sondaż ${p.id} nie ma linku źródłowego (sourceUrl).`);
     }
     return {
@@ -394,6 +422,8 @@ export function pollsToCsv(polls: Poll[]): string {
     "methodDetail",
     "publicationTitle",
     "sourceUrl",
+    "undecided",
+    "turnout",
   ] as const;
   const header = [...metaCols, ...KNOWN_RESULT_KEYS].join(";");
   const lines = polls.map((p) => {
@@ -409,6 +439,8 @@ export function pollsToCsv(polls: Poll[]): string {
       p.methodDetail ?? "",
       p.publicationTitle ?? "",
       p.sourceUrl,
+      p.undecided ?? "",
+      p.turnout ?? "",
     ].map(escapeCsvCell);
     const partyVals = KNOWN_RESULT_KEYS.map((k) =>
       p.results && p.results[k] != null ? String(p.results[k]) : "",
@@ -419,8 +451,8 @@ export function pollsToCsv(polls: Poll[]): string {
 }
 
 export const POLLS_CSV_TEMPLATE =
-  "id;institute;commissioner;fieldworkFrom;fieldworkTo;publishedAt;sampleSize;method;methodDetail;publicationTitle;sourceUrl;ko;pis;konf;kkp;nl;razem;rp;psl;pl2050;inne\r\n" +
-  "pollster-se-2026-12-01;Instytut Badań Pollster dla Super Expressu;Super Express;2026-12-01;2026-12-02;2026-12-03;1020;CAWI;badanie metodą CAWI na próbie 1020 dorosłych Polaków;Sondaż Pollster dla Super Expressu;https://polityka.se.pl/przyklad.html;32.1;22.4;13.5;7.2;7.8;4.1;4.8;3.6;1.8;0.7\r\n";
+  "id;institute;commissioner;fieldworkFrom;fieldworkTo;publishedAt;sampleSize;method;methodDetail;publicationTitle;sourceUrl;undecided;turnout;ko;pis;konf;kkp;nl;razem;rp;psl;pl2050;inne\r\n" +
+  "pollster-se-2026-12-01;Instytut Badań Pollster dla Super Expressu;Super Express;2026-12-01;2026-12-02;2026-12-03;1020;CAWI;badanie metodą CAWI na próbie 1020 dorosłych Polaków;Sondaż Pollster dla Super Expressu;https://polityka.se.pl/przyklad.html;;;32.1;22.4;13.5;7.2;7.8;4.1;4.8;3.6;1.8;0.7\r\n";
 
 export const POLLS_JSON_TEMPLATE = JSON.stringify(
   {
@@ -450,6 +482,8 @@ export const POLLS_JSON_TEMPLATE = JSON.stringify(
           inne: 0.7,
         },
         sourceUrl: "https://polityka.se.pl/przyklad.html",
+        undecided: null,
+        turnout: null,
       },
     ],
   },

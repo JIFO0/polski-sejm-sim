@@ -43,6 +43,8 @@ import { FloatingNav } from "@/components/FloatingNav";
 import { Hemicycle } from "@/components/Hemicycle";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
+import { PollAverageWorkbench } from "@/components/PollAverageWorkbench";
+import { PollMetaNotes } from "@/components/PollMetaNotes";
 import { ParticleField } from "@/components/ParticleField";
 import { PartyLogo } from "@/components/PartyLogo";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -63,8 +65,11 @@ import {
   parseDay,
   pollsVisibleAt,
   proportionMargin,
+  resultsForAverage,
+  undecidedDisplay,
   usePollsState,
   type Poll,
+  type PollNormalizationMode,
 } from "@/lib/poll-average";
 import { pollsToCsv } from "@/lib/poll-import";
 import {
@@ -111,6 +116,7 @@ function shortInstitute(inst: string | null): string {
   if (inst.includes("OGB")) return "OGB";
   if (inst.includes("Opinia24")) return "Opinia24";
   if (inst.includes("Ipsos")) return "Ipsos";
+  if (inst.includes("Research Partner")) return "Research Partner";
   return inst;
 }
 
@@ -171,7 +177,8 @@ function PollsArchivePage() {
   );
 
   const chronologicalPolls = useMemo(
-    () => [...visiblePolls].sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? "")),
+    () =>
+      [...visiblePolls].sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? "")),
     [visiblePolls],
   );
 
@@ -180,7 +187,11 @@ function PollsArchivePage() {
     chronologicalPolls[chronologicalPolls.length - 1]?.publishedAt ?? lastPollsUpdate;
 
   const calendarDays = useMemo(
-    () => buildCalendarRange(minPublishedDay, maxPublishedDay >= lastPollsUpdate ? maxPublishedDay : lastPollsUpdate),
+    () =>
+      buildCalendarRange(
+        minPublishedDay,
+        maxPublishedDay >= lastPollsUpdate ? maxPublishedDay : lastPollsUpdate,
+      ),
     [minPublishedDay, maxPublishedDay, lastPollsUpdate],
   );
 
@@ -197,6 +208,7 @@ function PollsArchivePage() {
   const endDay = calendarDays[rangeIndices[1]] ?? maxPublishedDay;
 
   const [weightedMode, setWeightedMode] = useState(true);
+  const [normalizationMode, setNormalizationMode] = useState<PollNormalizationMode>("normalized");
   const allInstituteNames = useMemo(
     () => [...new Set(visiblePolls.map((p) => shortInstitute(p.institute)))],
     [visiblePolls],
@@ -222,13 +234,23 @@ function PollsArchivePage() {
           fromDay: startDay,
           toDay: endDay,
           weighted: weightedMode,
-          institutes: matchingFullInstitutes,
-          methods: selectedMethods.length > 0 ? selectedMethods : undefined,
+          ...(matchingFullInstitutes ? { institutes: matchingFullInstitutes } : {}),
+          ...(selectedMethods.length > 0 ? { methods: selectedMethods } : {}),
+          mode: normalizationMode,
         },
         visiblePolls,
         now,
       ),
-    [startDay, endDay, weightedMode, matchingFullInstitutes, selectedMethods, visiblePolls, now],
+    [
+      startDay,
+      endDay,
+      weightedMode,
+      matchingFullInstitutes,
+      selectedMethods,
+      visiblePolls,
+      now,
+      normalizationMode,
+    ],
   );
 
   const currentBaseline = useMemo(() => computePollAverage(now, visiblePolls), [now, visiblePolls]);
@@ -273,7 +295,10 @@ function PollsArchivePage() {
 
   const chartSeries = useMemo(() => {
     const filteredChrono = chronologicalPolls.filter((p) => {
-      if (selectedInstitutes.length > 0 && !selectedInstitutes.includes(shortInstitute(p.institute))) {
+      if (
+        selectedInstitutes.length > 0 &&
+        !selectedInstitutes.includes(shortInstitute(p.institute))
+      ) {
         return false;
       }
       if (selectedMethods.length > 0 && !selectedMethods.includes(p.method ?? "unknown")) {
@@ -298,9 +323,8 @@ function PollsArchivePage() {
       }
       // Suma bloków
       row["bloc15x"] =
-        Math.round(
-          COALITION_15X.reduce((sum, pid) => sum + (poll.results?.[pid] ?? 0), 0) * 10,
-        ) / 10;
+        Math.round(COALITION_15X.reduce((sum, pid) => sum + (poll.results?.[pid] ?? 0), 0) * 10) /
+        10;
       row["blocRight"] =
         Math.round(RIGHT_BLOC.reduce((sum, pid) => sum + (poll.results?.[pid] ?? 0), 0) * 10) / 10;
       const totalListed = Object.values(poll.results ?? {}).reduce((a, b) => a + b, 0);
@@ -311,7 +335,7 @@ function PollsArchivePage() {
         const dt = parseDay(pub)!;
         const from14 = new Date(dt.getTime() - 21 * MS_DAY).toISOString().slice(0, 10);
         const ma = computePollAverageForPeriod(
-          { fromDay: from14, toDay: pub, weighted: true },
+          { fromDay: from14, toDay: pub, weighted: true, mode: normalizationMode },
           filteredChrono,
           now,
         );
@@ -321,7 +345,14 @@ function PollsArchivePage() {
       }
       return row;
     });
-  }, [chronologicalPolls, selectedInstitutes, selectedMethods, showMovingAvg, now]);
+  }, [
+    chronologicalPolls,
+    selectedInstitutes,
+    selectedMethods,
+    showMovingAvg,
+    now,
+    normalizationMode,
+  ]);
 
   // Efekt ośrodka (House effect) w wybranym oknie
   const houseEffectData = useMemo(() => {
@@ -337,7 +368,9 @@ function PollsArchivePage() {
     if (baseline == null) return [];
     return [...byInst.entries()]
       .map(([inst, list]) => {
-        const vals = list.map((p) => p.results?.[houseParty]).filter((v): v is number => v != null);
+        const vals = list
+          .map((p) => resultsForAverage(p, normalizationMode)[houseParty])
+          .filter((v): v is number => v != null);
         if (vals.length === 0) return null;
         const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
         const diff = Math.round((mean - baseline) * 100) / 100;
@@ -348,9 +381,11 @@ function PollsArchivePage() {
           diff,
         };
       })
-      .filter((x): x is { institute: string; count: number; mean: number; diff: number } => x !== null)
+      .filter(
+        (x): x is { institute: string; count: number; mean: number; diff: number } => x !== null,
+      )
       .sort((a, b) => b.diff - a.diff);
-  }, [periodAverage, houseParty]);
+  }, [periodAverage, houseParty, normalizationMode]);
 
   // Lista i tabela wszystkich sondaży
   const [searchQuery, setSearchQuery] = useState("");
@@ -386,14 +421,18 @@ function PollsArchivePage() {
         const pub = p.publishedAt ?? "";
         if (pub < startDay || pub > endDay) return false;
       }
-      if (selectedInstitutes.length > 0 && !selectedInstitutes.includes(shortInstitute(p.institute))) {
+      if (
+        selectedInstitutes.length > 0 &&
+        !selectedInstitutes.includes(shortInstitute(p.institute))
+      ) {
         return false;
       }
       if (selectedMethods.length > 0 && !selectedMethods.includes(p.method ?? "unknown")) {
         return false;
       }
       if (q) {
-        const hay = `${p.id} ${p.institute ?? ""} ${p.commissioner ?? ""} ${p.publicationTitle ?? ""} ${p.methodDetail ?? ""}`.toLowerCase();
+        const hay =
+          `${p.id} ${p.institute ?? ""} ${p.commissioner ?? ""} ${p.publicationTitle ?? ""} ${p.methodDetail ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -458,7 +497,12 @@ function PollsArchivePage() {
                 </span>
               </Link>
             </Button>
-            <Button variant="ghost" size="sm" asChild className="h-9 px-2.5 text-xs text-muted-foreground">
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="h-9 px-2.5 text-xs text-muted-foreground"
+            >
               <Link to="/zrodla">{en ? "Methodology" : "Źródła i metodologia"}</Link>
             </Button>
           </div>
@@ -512,10 +556,11 @@ function PollsArchivePage() {
               <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <p>
                 <strong className="text-ink">Zgody i prawa do danych:</strong> Serwis{" "}
-                <strong className="text-ink">sejmsim.pl</strong> publikuje poniższe zestawienia w celach
-                niekomercyjnych na podstawie uzyskanych zgód ośrodków badawczych (m.in. CBOS, Instytut
-                Badań Pollster, OGB dla Stan360 oraz Opinia24). Każde badanie wskazuje pełną nazwę
-                ośrodka, zleceniodawcę, próbę, metodę oraz link do oryginalnej publikacji.
+                <strong className="text-ink">sejmsim.pl</strong> publikuje poniższe zestawienia w
+                celach niekomercyjnych na podstawie uzyskanych zgód ośrodków badawczych (m.in. CBOS,
+                Instytut Badań Pollster, OGB dla Stan360, Opinia24 oraz Research Partner). Każde
+                badanie wskazuje pełną nazwę ośrodka, zleceniodawcę, próbę, metodę oraz link do
+                oryginalnej publikacji.
               </p>
             </div>
             <Button variant="outline" size="sm" asChild className="text-xs shrink-0">
@@ -544,25 +589,50 @@ function PollsArchivePage() {
                 id="period-calc-heading"
                 className="font-display text-xl font-bold text-ink flex items-center gap-2 mt-1"
               >
-                <CalendarRange className="h-5 w-5 text-primary" /> Przelicz średnią dla wybranego okresu (Start – End)
+                <CalendarRange className="h-5 w-5 text-primary" /> Przelicz średnią dla wybranego
+                okresu (Start – End)
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Przesuń oba suwaki lub wybierz daty graniczne, aby zobaczyć ważoną lub prostą średnią oraz
-                symulację 460 mandatów dokładnie dla wybranego przedziału czasu.
+                Przesuń oba suwaki lub wybierz daty graniczne, aby zobaczyć ważoną lub prostą
+                średnią oraz symulację 460 mandatów dokładnie dla wybranego przedziału czasu.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={() => applyDaysPreset(14)}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs"
+                onClick={() => applyDaysPreset(14)}
+              >
                 14 dni
               </Button>
-              <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={() => applyDaysPreset(30)}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs"
+                onClick={() => applyDaysPreset(30)}
+              >
                 30 dni
               </Button>
-              <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={() => applyDaysPreset(60)}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs"
+                onClick={() => applyDaysPreset(60)}
+              >
                 60 dni
               </Button>
-              <Button type="button" variant="outline" size="sm" className="h-7 text-xs" onClick={() => applyDaysPreset(null)}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs"
+                onClick={() => applyDaysPreset(null)}
+              >
                 Cały okres
               </Button>
             </div>
@@ -572,7 +642,10 @@ function PollsArchivePage() {
           <div className="rounded-xl border border-border/80 bg-surface/60 p-4 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <label htmlFor="period-start-date" className="text-xs font-semibold text-muted-foreground">
+                <label
+                  htmlFor="period-start-date"
+                  className="text-xs font-semibold text-muted-foreground"
+                >
                   Start:
                 </label>
                 <Input
@@ -600,7 +673,10 @@ function PollsArchivePage() {
               </div>
 
               <div className="flex items-center gap-2">
-                <label htmlFor="period-end-date" className="text-xs font-semibold text-muted-foreground">
+                <label
+                  htmlFor="period-end-date"
+                  className="text-xs font-semibold text-muted-foreground"
+                >
                   End:
                 </label>
                 <Input
@@ -642,8 +718,12 @@ function PollsArchivePage() {
               />
               <div className="mt-1.5 flex justify-between text-[10px] text-muted-foreground">
                 <span>{formatPolishDate(calendarDays[0] ?? minPublishedDay)}</span>
-                <span>{formatPolishDate(calendarDays[Math.floor(calendarDays.length / 2)] ?? startDay)}</span>
-                <span>{formatPolishDate(calendarDays[calendarDays.length - 1] ?? maxPublishedDay)}</span>
+                <span>
+                  {formatPolishDate(calendarDays[Math.floor(calendarDays.length / 2)] ?? startDay)}
+                </span>
+                <span>
+                  {formatPolishDate(calendarDays[calendarDays.length - 1] ?? maxPublishedDay)}
+                </span>
               </div>
             </div>
 
@@ -670,6 +750,30 @@ function PollsArchivePage() {
                   onClick={() => setWeightedMode(false)}
                 >
                   Prosta (równe wagi)
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-muted-foreground mr-1">
+                  Podstawa:
+                </span>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={normalizationMode === "normalized" ? "default" : "outline"}
+                  className="h-7 text-xs"
+                  onClick={() => setNormalizationMode("normalized")}
+                >
+                  Przeliczone na 100% (bez niezdecydowanych)
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={normalizationMode === "raw" ? "default" : "outline"}
+                  className="h-7 text-xs"
+                  onClick={() => setNormalizationMode("raw")}
+                >
+                  Surowe wyniki (z niezdecydowanymi)
                 </Button>
               </div>
 
@@ -738,13 +842,14 @@ function PollsArchivePage() {
           </div>
 
           {periodAverage && periodSim ? (
-            <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="grid min-w-0 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
               {/* Słupki średniej dla wybranego okresu */}
-              <div className="space-y-3">
+              <div className="min-w-0 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                   <span>
-                    Średnia z <strong className="text-ink">{periodAverage.polls.length}</strong> badań ·
-                    data średniej: <strong className="text-ink">{formatPolishDate(periodAverage.asOfDate)}</strong>
+                    Średnia z <strong className="text-ink">{periodAverage.polls.length}</strong>{" "}
+                    badań · data średniej:{" "}
+                    <strong className="text-ink">{formatPolishDate(periodAverage.asOfDate)}</strong>
                   </span>
                   <Button
                     type="button"
@@ -777,8 +882,8 @@ function PollsArchivePage() {
                       const seats = periodSim.seatsByParty[id] ?? 0;
                       return (
                         <div key={id} className="py-2.5">
-                          <div className="flex items-center justify-between gap-2 text-sm">
-                            <div className="flex items-center gap-2 min-w-0">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                            <div className="flex min-w-0 items-center gap-2">
                               <PartyLogo id={id} size={18} />
                               <span className="font-semibold text-ink truncate">
                                 {party?.name ?? id}
@@ -789,7 +894,7 @@ function PollsArchivePage() {
                                 </span>
                               ) : null}
                             </div>
-                            <div className="flex items-center gap-3 shrink-0">
+                            <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
                               {delta != null && delta !== 0 ? (
                                 <span
                                   className={`num text-[11px] font-medium ${
@@ -831,13 +936,15 @@ function PollsArchivePage() {
               </div>
 
               {/* Podgląd Sejmu 460 mandatów dla wybranego okresu */}
-              <div className="rounded-xl border border-border/80 bg-surface/70 p-4 flex flex-col justify-between gap-4">
+              <div className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-border/80 bg-surface/70 p-4">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-display text-base font-bold text-ink flex items-center gap-1.5">
                       <Scale className="h-4 w-4 text-primary" /> Podział 460 mandatów (D&apos;Hondt)
                     </h3>
-                    <span className="text-[11px] text-muted-foreground">Próg większości: {MAJORITY}</span>
+                    <span className="text-[11px] text-muted-foreground">
+                      Próg większości: {MAJORITY}
+                    </span>
                   </div>
                   <div className="mt-2">
                     <Hemicycle seatsByParty={periodSim.seatsByParty} />
@@ -846,8 +953,10 @@ function PollsArchivePage() {
 
                 <div className="space-y-2.5 text-xs">
                   <div className="rounded-lg border border-border/70 bg-background/60 p-3 space-y-1.5">
-                    <div className="flex justify-between">
-                      <span className="font-semibold text-ink">Koalicja 15 X (KO+NL+PSL+PL2050+Razem)</span>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                      <span className="font-semibold text-ink">
+                        Koalicja 15 X (KO+NL+PSL+PL2050+Razem)
+                      </span>
                       <span
                         className={`num font-bold ${
                           periodCoalition15xSeats >= MAJORITY
@@ -867,7 +976,7 @@ function PollsArchivePage() {
                   </div>
 
                   <div className="rounded-lg border border-border/70 bg-background/60 p-3 space-y-1.5">
-                    <div className="flex justify-between">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                       <span className="font-semibold text-ink">Prawica (PiS+Konf+KKP+R+)</span>
                       <span
                         className={`num font-bold ${
@@ -891,10 +1000,31 @@ function PollsArchivePage() {
             </div>
           ) : (
             <p className="py-8 text-center text-sm text-muted-foreground">
-              Brak sondaży pasujących do wybranego przedziału dat i filtrów. Rozszerz zakres suwaka lub
-              zresetuj filtry.
+              Brak sondaży pasujących do wybranego przedziału dat i filtrów. Rozszerz zakres suwaka
+              lub zresetuj filtry.
             </p>
           )}
+        </section>
+
+        <section className="panel p-5 sm:p-6 space-y-4" aria-labelledby="average-tools-heading">
+          <div>
+            <p className="eyebrow">Średnia i dobór badań</p>
+            <h2 id="average-tools-heading" className="font-display text-xl font-bold text-ink mt-1">
+              Średnia SejmSim, niezdecydowani i trend
+            </h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Przełącz podstawę średniej, wybierz konkretne badania albo ośrodki i zobacz, jak
+              średnia zmienia się w czasie. Przy każdym sondażu poniżej widać niezdecydowanych i,
+              jeśli ośrodek je podał, deklarowaną frekwencję.
+            </p>
+          </div>
+          <PollAverageWorkbench
+            polls={visiblePolls}
+            now={now}
+            en={en}
+            mode={normalizationMode}
+            onModeChange={setNormalizationMode}
+          />
         </section>
 
         {/* Sekcja wykresów w czasie */}
@@ -957,10 +1087,7 @@ function PollsArchivePage() {
                         className="h-7 gap-1.5 px-2.5 text-xs"
                         onClick={() => toggleChartParty(pid)}
                       >
-                        <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ background: p.color }}
-                        />
+                        <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
                         {p.short}
                       </Button>
                     );
@@ -980,16 +1107,32 @@ function PollsArchivePage() {
               <div className="h-[360px] w-full">
                 {mounted ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={chartSeries} margin={{ top: 12, right: 16, left: -12, bottom: 8 }}>
+                    <LineChart
+                      data={chartSeries}
+                      margin={{ top: 12, right: 16, left: -12, bottom: 8 }}
+                    >
                       <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
                       <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={28} />
                       <YAxis domain={[0, 42]} unit="%" tick={{ fontSize: 11 }} />
-                      <ReferenceLine y={5} stroke="#94a3b8" strokeDasharray="4 4" label={{ value: "5%", position: "right", fontSize: 10 }} />
-                      <ReferenceLine y={8} stroke="#f97316" strokeDasharray="4 4" label={{ value: "8%", position: "right", fontSize: 10 }} />
-                      {chartSeries.some((d) => String(d.date) >= startDay && String(d.date) <= endDay) ? (
+                      <ReferenceLine
+                        y={5}
+                        stroke="#94a3b8"
+                        strokeDasharray="4 4"
+                        label={{ value: "5%", position: "right", fontSize: 10 }}
+                      />
+                      <ReferenceLine
+                        y={8}
+                        stroke="#f97316"
+                        strokeDasharray="4 4"
+                        label={{ value: "8%", position: "right", fontSize: 10 }}
+                      />
+                      {chartSeries.some(
+                        (d) => String(d.date) >= startDay && String(d.date) <= endDay,
+                      ) ? (
                         <ReferenceArea
                           x1={
-                            chartSeries.find((d) => String(d.date) >= startDay)?.date as string | undefined
+                            chartSeries.find((d) => String(d.date) >= startDay)?.date as
+                              string | undefined
                           }
                           x2={
                             [...chartSeries].reverse().find((d) => String(d.date) <= endDay)
@@ -1056,7 +1199,8 @@ function PollsArchivePage() {
               </div>
               <p className="text-[11px] text-muted-foreground">
                 Wyróżnione pomarańczowe tło na wykresie odpowiada wybranemu przedziałowi Start–End.
-                Przerywane linie pokazują ważoną 21-dniową średnią kroczącą na datę publikacji każdego badania.
+                Przerywane linie pokazują ważoną 21-dniową średnią kroczącą na datę publikacji
+                każdego badania.
               </p>
             </div>
           ) : null}
@@ -1066,7 +1210,10 @@ function PollsArchivePage() {
               <div className="h-[340px] w-full">
                 {mounted ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={chartSeries} margin={{ top: 12, right: 16, left: -12, bottom: 8 }}>
+                    <AreaChart
+                      data={chartSeries}
+                      margin={{ top: 12, right: 16, left: -12, bottom: 8 }}
+                    >
                       <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
                       <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={28} />
                       <YAxis domain={[0, 60]} unit="%" tick={{ fontSize: 11 }} />
@@ -1102,7 +1249,8 @@ function PollsArchivePage() {
                 ) : null}
               </div>
               <p className="text-[11px] text-muted-foreground">
-                Suma poparcia ugrupowań przypisanych do bloków w kolejnych sondażach (bez korekty o progi wyborcze).
+                Suma poparcia ugrupowań przypisanych do bloków w kolejnych sondażach (bez korekty o
+                progi wyborcze).
               </p>
             </div>
           ) : null}
@@ -1129,7 +1277,10 @@ function PollsArchivePage() {
               <div className="h-[300px] w-full">
                 {mounted ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={houseEffectData} margin={{ top: 12, right: 20, left: -8, bottom: 8 }}>
+                    <BarChart
+                      data={houseEffectData}
+                      margin={{ top: 12, right: 20, left: -8, bottom: 8 }}
+                    >
                       <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
                       <XAxis dataKey="institute" tick={{ fontSize: 11 }} />
                       <YAxis unit=" pkt" tick={{ fontSize: 11 }} />
@@ -1172,11 +1323,13 @@ function PollsArchivePage() {
                 id="all-polls-heading"
                 className="font-display text-xl font-bold text-ink flex items-center gap-2 mt-1"
               >
-                <BarChart3 className="h-5 w-5 text-primary" /> Wszystkie sondaże ({filteredListPolls.length} / {visiblePolls.length})
+                <BarChart3 className="h-5 w-5 text-primary" /> Wszystkie sondaże (
+                {filteredListPolls.length} / {visiblePolls.length})
               </h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Kompletne dane z każdego badania: termin realizacji, próba, metoda, błąd statystyczny ±95%,
-                waga w oknie, niezdecydowani, delty i podział 460 mandatów dla pojedynczego sondażu.
+                Kompletne dane z każdego badania: termin realizacji, próba, metoda, błąd
+                statystyczny ±95%, waga w oknie, niezdecydowani, delty i podział 460 mandatów dla
+                pojedynczego sondażu.
               </p>
             </div>
 
@@ -1297,10 +1450,12 @@ function PollsArchivePage() {
                 const fwDays = diffDays(poll.fieldworkFrom, poll.fieldworkTo);
                 const pubLag = diffDays(poll.fieldworkTo, poll.publishedAt);
                 const sumResults = Object.values(poll.results ?? {}).reduce((a, b) => a + b, 0);
-                const unlistedShare = Math.max(0, Math.round((100 - sumResults) * 10) / 10);
+                const undecided = undecidedDisplay(poll);
                 const prevSame = prevPollBySameInstitute.get(poll.id);
                 const singleSim = isOpen
-                  ? simulate(scenarioFromNationalShares(poll.institute ?? poll.id, poll.results ?? {}))
+                  ? simulate(
+                      scenarioFromNationalShares(poll.institute ?? poll.id, poll.results ?? {}),
+                    )
                   : null;
 
                 return (
@@ -1332,7 +1487,10 @@ function PollsArchivePage() {
 
                         <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground pt-0.5">
                           <span>
-                            Publikacja: <strong className="text-ink">{formatPolishDate(poll.publishedAt)}</strong>
+                            Publikacja:{" "}
+                            <strong className="text-ink">
+                              {formatPolishDate(poll.publishedAt)}
+                            </strong>
                             {pubLag != null ? ` (+${pubLag} d. po badaniu)` : ""}
                           </span>
                           <span>
@@ -1349,10 +1507,12 @@ function PollsArchivePage() {
                             {fwDays != null ? ` (${fwDays + 1} d.)` : ""}
                           </span>
                           <span>
-                            Próba: <strong className="text-ink">N = {poll.sampleSize ?? "n/a"}</strong>
+                            Próba:{" "}
+                            <strong className="text-ink">N = {poll.sampleSize ?? "n/a"}</strong>
                           </span>
                           <span>
-                            Metoda: <strong className="text-ink">{poll.method ?? "niepodana"}</strong>
+                            Metoda:{" "}
+                            <strong className="text-ink">{poll.method ?? "niepodana"}</strong>
                           </span>
                         </div>
                       </div>
@@ -1365,7 +1525,10 @@ function PollsArchivePage() {
                               target="_blank"
                               rel="noreferrer"
                               onClick={() =>
-                                track({ event: "poll_source_click", meta: poll.institute ?? "nieznany" })
+                                track({
+                                  event: "poll_source_click",
+                                  meta: poll.institute ?? "nieznany",
+                                })
                               }
                             >
                               Źródło <ExternalLink className="ml-1 h-3 w-3" />
@@ -1408,6 +1571,10 @@ function PollsArchivePage() {
                       </div>
                     </div>
 
+                    <div className="mt-2">
+                      <PollMetaNotes poll={poll} en={en} />
+                    </div>
+
                     {/* Krótki pasek top wyników zawsze widoczny */}
                     <div className="mt-3 flex flex-wrap gap-2">
                       {Object.entries(poll.results ?? {})
@@ -1421,7 +1588,9 @@ function PollsArchivePage() {
                               className="h-2 w-2 rounded-full"
                               style={{ background: PARTY_MAP[pid]?.color ?? "#94a3b8" }}
                             />
-                            <span className="text-muted-foreground">{PARTY_MAP[pid]?.short ?? pid}</span>
+                            <span className="text-muted-foreground">
+                              {PARTY_MAP[pid]?.short ?? pid}
+                            </span>
                             <strong className="num text-ink">{val.toFixed(1)}%</strong>
                           </span>
                         ))}
@@ -1441,24 +1610,42 @@ function PollsArchivePage() {
                             </p>
                           </div>
                           <div className="rounded-lg bg-background/60 border border-border/60 p-2.5">
-                            <p className="text-[11px] text-muted-foreground">Suma zadeklarowanych partii</p>
+                            <p className="text-[11px] text-muted-foreground">
+                              Suma zadeklarowanych partii
+                            </p>
                             <p className="num font-semibold text-ink mt-0.5">
                               {sumResults.toFixed(2)}%
-                              {unlistedShare > 0.05 ? (
+                              {undecided ? (
                                 <span className="text-muted-foreground font-normal">
                                   {" "}
-                                  (pozostałe / niezdecyd.: {unlistedShare.toFixed(1)}%)
+                                  (
+                                  {undecided.explicit ? "niezdecydowani" : "pozostałe / niezdecyd."}
+                                  : {undecided.percent.toFixed(1)}%)
+                                </span>
+                              ) : null}
+                              {typeof poll.turnout === "number" ? (
+                                <span className="text-muted-foreground font-normal">
+                                  {" "}
+                                  · deklarowana frekwencja: {poll.turnout.toFixed(1)}%
                                 </span>
                               ) : null}
                             </p>
                           </div>
                           <div className="rounded-lg bg-background/60 border border-border/60 p-2.5">
-                            <p className="text-[11px] text-muted-foreground">Symulacja D&apos;Hondta (460 m.)</p>
+                            <p className="text-[11px] text-muted-foreground">
+                              Symulacja D&apos;Hondta (460 m.)
+                            </p>
                             <p className="num font-semibold text-primary mt-0.5">
                               Koalicja 15 X:{" "}
-                              {COALITION_15X.reduce((s, id) => s + (singleSim.seatsByParty[id] ?? 0), 0)} ·
-                              Prawica:{" "}
-                              {RIGHT_BLOC.reduce((s, id) => s + (singleSim.seatsByParty[id] ?? 0), 0)}
+                              {COALITION_15X.reduce(
+                                (s, id) => s + (singleSim.seatsByParty[id] ?? 0),
+                                0,
+                              )}{" "}
+                              · Prawica:{" "}
+                              {RIGHT_BLOC.reduce(
+                                (s, id) => s + (singleSim.seatsByParty[id] ?? 0),
+                                0,
+                              )}
                             </p>
                           </div>
                         </div>
@@ -1514,7 +1701,9 @@ function PollsArchivePage() {
                                                   : "text-muted-foreground"
                                             }
                                           >
-                                            {diffAvg > 0 ? `+${diffAvg.toFixed(1)}` : diffAvg.toFixed(1)}
+                                            {diffAvg > 0
+                                              ? `+${diffAvg.toFixed(1)}`
+                                              : diffAvg.toFixed(1)}
                                           </span>
                                         ) : (
                                           "—"
@@ -1531,7 +1720,9 @@ function PollsArchivePage() {
                                                   : "text-muted-foreground"
                                             }
                                           >
-                                            {diffPrev > 0 ? `+${diffPrev.toFixed(1)}` : diffPrev.toFixed(1)}
+                                            {diffPrev > 0
+                                              ? `+${diffPrev.toFixed(1)}`
+                                              : diffPrev.toFixed(1)}
                                           </span>
                                         ) : (
                                           "—"
@@ -1561,6 +1752,8 @@ function PollsArchivePage() {
                     <th className="py-2 px-3">Ośrodek</th>
                     <th className="py-2 px-2 text-right">N</th>
                     <th className="py-2 px-2">Metoda</th>
+                    <th className="py-2 px-2 text-right">Niezdecyd.</th>
+                    <th className="py-2 px-2 text-right">Frekwencja</th>
                     {KNOWN_RESULT_KEYS.map((pid) => (
                       <th key={pid} className="py-2 px-2 text-right">
                         {PARTY_MAP[pid]?.short ?? pid}
@@ -1583,6 +1776,14 @@ function PollsArchivePage() {
                       </td>
                       <td className="py-2 px-2 num text-right">{poll.sampleSize ?? "—"}</td>
                       <td className="py-2 px-2">{poll.method ?? "—"}</td>
+                      <td className="py-2 px-2 num text-right">
+                        {undecidedDisplay(poll)
+                          ? `${undecidedDisplay(poll)!.percent.toFixed(1)}%`
+                          : "—"}
+                      </td>
+                      <td className="py-2 px-2 num text-right">
+                        {typeof poll.turnout === "number" ? `${poll.turnout.toFixed(1)}%` : "—"}
+                      </td>
                       {KNOWN_RESULT_KEYS.map((pid) => (
                         <td key={pid} className="py-2 px-2 num text-right">
                           {poll.results?.[pid] != null ? `${poll.results[pid]!.toFixed(1)}%` : "—"}

@@ -1,6 +1,6 @@
 # Zasady publikowania sondaży na sejmsim.pl według ośrodków
 
-Zestawienie przygotowane na podstawie odpowiedzi mailowych na zapytania wysłane 19.10.2026 z iwo@laskowski.edu.pl. Stan na 19.11.2026. Godziny podane są w czasie polskim.
+Zestawienie przygotowane na podstawie odpowiedzi mailowych na zapytania wysłane 19.10.2026 z iwo@laskowski.edu.pl. Stan na 19.12.2026. Godziny podane są w czasie polskim.
 
 ## Zasady wspólne dla wszystkich ośrodków
 
@@ -49,7 +49,7 @@ Zestawienie przygotowane na podstawie odpowiedzi mailowych na zapytania wysłane
 - Linkujemy do **oryginalnego źródła**, czyli publikacji zamawiającego, np. artykułu na se.pl lub zero.pl.
 - Obecna forma prezentacji na stronie „Badania i źródła” jest w porządku.
 
-**Dane:** Pollster nie udostępnia listy wyników w formacie do automatycznego pobierania. Przygotowuje nową podstronę z wynikami i da znać, kiedy ruszy. Wtedy warto zaktualizować źródła.
+**Dane:** Nowa podstrona z wynikami i pobieraniem CSV jest już dostępna: https://pollster.pl/sondaze. Nadal linkujemy każdy sondaż do oryginalnej publikacji zamawiającego, a nie do agregatora.
 
 **Wzór podpisu:**
 > Instytut Badań Pollster dla Super Expressu, badanie 26–27.10.2026, CAWI, N=1029, błąd ok. 3%, [link do artykułu w Super Expressie].
@@ -105,5 +105,39 @@ Zestawienie przygotowane na podstawie odpowiedzi mailowych na zapytania wysłane
 
 **Otwarte:** Alicja Wysokińska napisała, że omówi sprawę z zespołem i wróci z potwierdzeniem. Na pytanie o ewentualne dodatkowe uzgodnienia ze zleceniodawcą lub wydawcą nie odpowiedziała wprost. Nie traktować tej wiadomości jako ostatecznej zgody IBRiS.
 
+**Dalszy kontakt:** przypomnienie do Alicji Wysokińskiej 19.11.2026. 18.12.2026 wysłano follow-up do Michała Kowalczyka (`michal.kowalczyk@ibris.pl`). Ostatecznej zgody nadal brak.
+
 **Przykładowy podpis:**
 > United Surveys by IBRiS dla Wirtualnej Polski, badanie 2.11.2026, N=1000, metoda CATI, [link do oryginalnej publikacji].
+
+---
+
+## Research Partner
+
+**Status:** zgoda, odpowiedź z 18.12.2026, 10:54 (Europe/Warsaw)
+**Kontakt:** Tomasz Sieniutycz (`tomasz.sieniutycz@researchpartner.pl`)
+
+**Warunki obowiązkowe:**
+- Przy każdym sondażu Research Partner trzeba podać, że badanie przeprowadzono na **Panelu Badawczym ARIADNA**.
+- Źródłem publikacji jest konto `https://x.com/sieniutycz`. Tomasz Sieniutycz zaproponował też listę mailingową z wynikami.
+
+**Uwaga metodologiczna:** ośrodek pytał, czy sejmsim.pl pokazuje deklarowaną frekwencję i odsetek niezdecydowanych wprost, zamiast proporcjonalnie rozdzielać niezdecydowanych na zdecydowanych wyborców. Na stronie pokazujemy oryginalny odsetek niezdecydowanych i, gdy jest podany, deklarowaną frekwencję. Do domyślnej średniej udziały zdecydowanych wyborców przeliczamy proporcjonalnie do 100%, a tryb surowych wyników zostawia opublikowane procenty.
+
+**Wzór podpisu:**
+> Research Partner, badanie na Panelu Badawczym ARIADNA, 18–21.09.2026, CAWI, N=1040, [link do wpisu na x.com/sieniutycz].
+
+---
+
+## Social Changes
+
+**Status:** oczekuje na odpowiedź
+**Kontakt:** Marek Grabowski (`marek.grabowski@socialchanges.pl`)
+**Kontakt mailowy:** pierwsze zapytanie 9.12.2026, przypomnienie 18.12.2026.
+
+---
+
+## Ipsos
+
+**Status:** oczekuje na odpowiedź
+**Kontakt:** Anna Karczmarczuk (`anna.karczmarczuk@ipsos.com`), `info.poland@ipsos.com`
+**Kontakt mailowy:** pierwsze zapytanie 18.12.2026.

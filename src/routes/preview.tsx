@@ -40,6 +40,7 @@ import {
   BASE_TURNOUT,
   MAJORITY,
   defaultScenario,
+  scenarioFromNationalShares,
   simulate,
   turnoutChangesSeats,
   type Coalition,
@@ -911,7 +912,18 @@ function PreviewIndex() {
 
             {/* TAB 3: SONDAŻE I ŹRÓDŁA */}
             <TabsContent value="polls" className="space-y-4 pt-2">
-              <PollSourcesPanel />
+              <PollSourcesPanel
+                onApplyAverage={(results, label) => {
+                  loadScenario(
+                    scenarioFromNationalShares(
+                      label,
+                      results,
+                      "Średnia policzona w panelu sondaży SejmSim.",
+                    ),
+                  );
+                  toast.success("Wczytano średnią do symulatora");
+                }}
+              />
             </TabsContent>
 
             {/* TAB 4: ZAAWANSOWANE (FREKWENCJA, PKW, WŁASNE LISTY, HISTORIA) */}
