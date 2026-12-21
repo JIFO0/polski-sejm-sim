@@ -333,4 +333,5 @@ export const UI_TRANSLATIONS: Record<string, string> = {
   Dodano: "Added",
   "Własne partie i listy zapisują się w bibliotece, w pobieranym pliku i w linkach. Wgrane obrazki zostają tylko w tej przeglądarce (logotypy sugerowanych partii są wbudowane).":
     "Custom parties and joint lists are saved in the library, downloaded files and shared links. Uploaded images stay in this browser only (suggested party logos are built in).",
+  "Senat (100 JOW) i pakty": "Senate (100 SMD) & pacts",
 };

@@ -21,7 +21,7 @@ dist-ssr
 .dev.vars
 
 # Local databases
-data/
+/data/
 *.db
 *.db-*
 *.sqlite

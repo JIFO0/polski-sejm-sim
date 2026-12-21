@@ -64,6 +64,11 @@ export function SiteFooter({ className = "" }: { className?: string }) {
                   {tr("Korekta okręgów (wniosek PKW)")}
                 </Link>
               </li>
+              <li>
+                <Link to="/senat" className="text-primary hover:underline">
+                  {tr("Senat (100 JOW) i pakty")}
+                </Link>
+              </li>
             </ul>
           </div>
 

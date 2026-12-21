@@ -523,6 +523,14 @@ function PollsArchivePage() {
             >
               <Link to="/zrodla">{en ? "Methodology" : "Źródła i metodologia"}</Link>
             </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="h-9 px-2.5 text-xs text-muted-foreground"
+            >
+              <Link to="/senat">{en ? "Senate" : "Senat"}</Link>
+            </Button>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <LanguageToggle />

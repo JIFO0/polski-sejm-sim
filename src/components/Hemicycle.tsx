@@ -9,16 +9,24 @@ interface Seat {
   party: string;
 }
 
-/** Układ sali sejmowej: 460 miejsc rozłożonych po łukach, od lewej do prawej. */
+/** Układ sali sejmowej (460) lub senackiej (100): miejsca rozłożone po łukach, od lewej do prawej. */
 export function Hemicycle({
   seatsByParty,
   total = 460,
   highlight,
+  rows,
+  dotRadius,
+  colorMap,
 }: {
   seatsByParty: Record<string, number>;
   total?: number;
   highlight?: Set<string> | undefined;
+  rows?: number;
+  dotRadius?: number;
+  colorMap?: Record<string, string>;
 }) {
+  const effectiveRows = rows ?? (total <= 120 ? 5 : 11);
+  const effectiveRadius = dotRadius ?? (total <= 120 ? 2.65 : 1.22);
   const seats = useMemo<Seat[]>(() => {
     const order = [
       ...LEFT_TO_RIGHT.filter((p) => (seatsByParty[p] ?? 0) > 0),
@@ -32,18 +40,20 @@ export function Hemicycle({
     }
     while (queue.length < total) queue.push("_empty");
 
-    const rows = 11;
-    const radii = Array.from({ length: rows }, (_, index) => 20 + (28 * index) / (rows - 1));
+    const radii = Array.from(
+      { length: effectiveRows },
+      (_, index) => 20 + (28 * index) / Math.max(1, effectiveRows - 1),
+    );
     const radiusTotal = radii.reduce((sum, radius) => sum + radius, 0);
     const counts = radii.map((radius) => Math.floor((radius / radiusTotal) * queue.length));
     let remaining = queue.length - counts.reduce((sum, count) => sum + count, 0);
-    for (let row = rows - 1; remaining > 0; row = (row - 1 + rows) % rows) {
+    for (let row = effectiveRows - 1; remaining > 0; row = (row - 1 + effectiveRows) % effectiveRows) {
       counts[row] = (counts[row] ?? 0) + 1;
       remaining -= 1;
     }
 
     const positions: { x: number; y: number; angle: number; radius: number }[] = [];
-    for (let r = 0; r < rows; r++) {
+    for (let r = 0; r < effectiveRows; r++) {
       const radius = radii[r] ?? 20;
       const n = counts[r] ?? 0;
       for (let i = 0; i < n; i++) {
@@ -62,21 +72,25 @@ export function Hemicycle({
       y: position.y,
       party: queue[index] ?? "_empty",
     }));
-  }, [seatsByParty, total]);
+  }, [seatsByParty, total, effectiveRows]);
 
   return (
     <svg viewBox="0 0 100 56" className="h-auto w-full">
       <style>{`.hemi-seat{transition:fill 300ms ease,opacity 250ms ease;}`}</style>
       {seats.map((s, i) => {
         const dim = highlight && highlight.size > 0 && !highlight.has(s.party);
+        const color =
+          s.party === "_empty"
+            ? "var(--seat-empty)"
+            : (colorMap?.[s.party] ?? PARTY_MAP[s.party]?.color ?? "#94A3B8");
         return (
           <circle
             key={i}
             cx={s.x}
             cy={s.y}
-            r={1.22}
+            r={effectiveRadius}
             className="hemi-seat"
-            fill={s.party === "_empty" ? "var(--seat-empty)" : (PARTY_MAP[s.party]?.color ?? "#94A3B8")}
+            fill={color}
             opacity={s.party === "_empty" ? 0.6 : dim ? 0.16 : 1}
           />
         );
