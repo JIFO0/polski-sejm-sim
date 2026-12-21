@@ -10,9 +10,13 @@ import type { SenateDistrictResult, SenateSimulationResult } from "@/lib/senate-
 export type SenateMapMode = "winner" | "margin" | "party" | "diff";
 
 const POLAND_CENTER: [number, number] = [19.14, 51.92];
-const POLAND_BOUNDS: [[number, number], [number, number]] = [
-  [13.9, 48.9],
-  [24.35, 54.95],
+const POLAND_FIT_BOUNDS: [[number, number], [number, number]] = [
+  [14.07, 48.98],
+  [24.2, 54.86],
+];
+const POLAND_MAX_BOUNDS: [[number, number], [number, number]] = [
+  [11.5, 47.4],
+  [26.8, 56.3],
 ];
 
 const SPLIT_CITY_GROUPS = [
@@ -177,15 +181,26 @@ export function SenateMap({
         ],
       },
       center: POLAND_CENTER,
-      zoom: 5.15,
-      minZoom: 4.5,
+      zoom: 4.5,
+      minZoom: 3.5,
       maxZoom: 9.5,
-      maxBounds: POLAND_BOUNDS,
+      maxBounds: POLAND_MAX_BOUNDS,
       attributionControl: false,
     });
     mapRef.current = map;
 
+    const fitAll = (duration = 0) => {
+      map.fitBounds(POLAND_FIT_BOUNDS, { padding: 20, duration });
+    };
+
+    const ro = new ResizeObserver(() => {
+      map.resize();
+      fitAll(0);
+    });
+    ro.observe(containerRef.current);
+
     map.on("load", () => {
+      fitAll(0);
       map.addSource("senate-counties", {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -241,6 +256,7 @@ export function SenateMap({
     });
 
     return () => {
+      ro.disconnect();
       map.remove();
       mapRef.current = null;
     };
@@ -262,7 +278,7 @@ export function SenateMap({
 
   return (
     <div className="space-y-3">
-      <div className="relative h-[420px] w-full overflow-hidden rounded-xl border border-border bg-surface sm:h-[480px]">
+      <div className="relative h-[460px] w-full overflow-hidden rounded-xl border border-border bg-surface sm:h-[560px] lg:h-[620px]">
         <div ref={containerRef} className="h-full w-full" />
 
         {loadError ? (
@@ -296,7 +312,7 @@ export function SenateMap({
           <button
             type="button"
             onClick={() =>
-              mapRef.current?.flyTo({ center: POLAND_CENTER, zoom: 5.15, duration: 400 })
+              mapRef.current?.fitBounds(POLAND_FIT_BOUNDS, { padding: 20, duration: 350 })
             }
             className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface/90 text-ink shadow-sm backdrop-blur hover:bg-muted"
             aria-label="Resetuj widok mapy"

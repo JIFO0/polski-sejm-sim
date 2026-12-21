@@ -2,10 +2,11 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Clock, ExternalLink, Search } from "lucide-react";
 import {
+  Area,
   CartesianGrid,
+  ComposedChart,
   Legend,
   Line,
-  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -22,9 +23,9 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   activeSilence,
+  buildPollTrendSeries,
   chartPartyColor,
   formatPolishDate,
-  lastTrackedDateForParty,
   pollPartyMeta,
   pollsVisibleAt,
   usePollsState,
@@ -98,30 +99,13 @@ export function PollSourcesPanel({
     [polls],
   );
   const seriesNewestFirst = useMemo(() => [...series].reverse(), [series]);
-  const lastTdDate = useMemo(() => lastTrackedDateForParty(polls, "td"), [polls]);
   const toggle = (id: string) =>
     setSelected((current) =>
       current.includes(id) ? current.filter((value) => value !== id) : [...current, id],
     );
   const chartData = useMemo(
-    () =>
-      series.map((poll) => {
-        const pub = poll.publishedAt ?? "";
-        const row: Record<string, string | number | null> = {
-          date: pub,
-          institute: poll.institute ?? "",
-          sampleSize: poll.sampleSize ?? null,
-        };
-        for (const id of available) {
-          if (id === "td" && lastTdDate && pub > lastTdDate) {
-            row[id] = null;
-          } else {
-            row[id] = poll.results?.[id] ?? null;
-          }
-        }
-        return row;
-      }),
-    [series, available, lastTdDate],
+    () => buildPollTrendSeries(series, available, { windowDays: 28, mode: "normalized", now: moment }),
+    [series, available, moment],
   );
 
   return (
@@ -245,14 +229,17 @@ export function PollSourcesPanel({
                 </p>
               ) : (
                 <figure className="mt-4">
-                  <div className="h-[300px] w-full sm:h-[340px]">
+                  <div className="h-[320px] w-full sm:h-[360px]">
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={chartData} margin={{ top: 10, right: 16, left: -16, bottom: 4 }}>
+                      <ComposedChart
+                        data={chartData}
+                        margin={{ top: 10, right: 16, left: -16, bottom: 4 }}
+                      >
                         <CartesianGrid strokeDasharray="3 3" opacity={0.22} />
                         <XAxis
                           dataKey="date"
                           tick={{ fontSize: 11 }}
-                          minTickGap={34}
+                          minTickGap={36}
                           tickFormatter={(v) => String(v).slice(0, 7)}
                         />
                         <YAxis domain={[0, 44]} unit="%" tick={{ fontSize: 11 }} />
@@ -269,34 +256,70 @@ export function PollSourcesPanel({
                               | undefined;
                             return `${formatPolishDate(String(d))}${item?.institute ? ` · ${item.institute}` : ""}${item?.sampleSize ? ` (N=${item.sampleSize})` : ""}`;
                           }}
-                          formatter={(value: unknown, name: string) => [
-                            typeof value === "number" ? `${value.toFixed(1)}%` : "—",
-                            name,
-                          ]}
+                          formatter={(value: unknown, name: string) => {
+                            if (Array.isArray(value) && value.length === 2) {
+                              return [`${Number(value[0]).toFixed(1)}–${Number(value[1]).toFixed(1)}%`, name];
+                            }
+                            if (typeof value === "number") return [`${value.toFixed(1)}%`, name];
+                            return ["—", name];
+                          }}
                         />
                         <Legend wrapperStyle={{ fontSize: "11px" }} />
                         {selected.map((id) => (
-                          <Line
-                            key={id}
+                          <Area
+                            key={`range_${id}`}
                             type="monotone"
+                            dataKey={`range_${id}`}
+                            name={`${label(id)} (zakres)`}
+                            fill={color(id, dark)}
+                            fillOpacity={0.13}
+                            stroke="none"
+                            connectNulls={false}
+                            isAnimationActive={false}
+                            legendType="none"
+                          />
+                        ))}
+                        {selected.map((id) => (
+                          <Line
+                            key={`dots_${id}`}
+                            type="linear"
                             dataKey={id}
+                            name={`${label(id)} (badanie)`}
+                            stroke="none"
+                            strokeWidth={0}
+                            dot={{
+                              r: 2.1,
+                              fill: color(id, dark),
+                              fillOpacity: 0.45,
+                              strokeWidth: 0,
+                            }}
+                            activeDot={{ r: 4.5, fill: color(id, dark), strokeWidth: 0 }}
+                            connectNulls={false}
+                            isAnimationActive={false}
+                            legendType="none"
+                          />
+                        ))}
+                        {selected.map((id) => (
+                          <Line
+                            key={`avg_${id}`}
+                            type="monotone"
+                            dataKey={`avg_${id}`}
                             name={label(id)}
                             stroke={color(id, dark)}
-                            strokeWidth={1.65}
-                            strokeOpacity={0.9}
+                            strokeWidth={2.2}
                             dot={false}
-                            activeDot={{ r: 4 }}
+                            activeDot={{ r: 4.5 }}
                             connectNulls={false}
                             isAnimationActive={false}
                           />
                         ))}
-                      </LineChart>
+                      </ComposedChart>
                     </ResponsiveContainer>
                   </div>
                   <figcaption className="mt-1 text-xs text-muted-foreground">
                     {en
-                      ? "Individual polls ordered by publication date (discontinued committees like TD end at their last poll)"
-                      : "Pojedyncze badania według daty publikacji (historyczne koalicje, np. TD, kończą się na ostatnim badaniu, które je uwzględnia)"}
+                      ? "Dots show individual polls (normalised to 100%), the line is the 28-day weighted trend average, and the shaded band shows the min–max poll range in that window. Discontinued committees (e.g. TD) end at their last poll."
+                      : "Kropki to pojedyncze badania (przeliczone do 100%), linia to 28-dniowa ważona linia trendu, a półprzezroczysty pas pokazuje rozpiętość od najsłabszego do najsilniejszego sondażu w oknie. Historyczne koalicje (np. TD) kończą się na ostatnim badaniu."}
                   </figcaption>
                   <OwnWorkNotice className="mt-3" />
                   <div className="mt-3 overflow-x-auto">

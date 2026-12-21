@@ -175,6 +175,84 @@ export function lastTrackedDateForParty(polls: Poll[], partyId: string): string 
   return latest;
 }
 
+export type PollTrendChartRow = Record<string, string | number | [number, number] | null>;
+
+/**
+ * Buduje punkty do wykresu trendów:
+ * - kropka pojedynczego badania (`row[pid]`)
+ * - średnia ważona krocząca z okna `windowDays` dni (`row["avg_" + pid]`)
+ * - zakres [min, max] z sondaży w oknie (`row["range_" + pid]`)
+ * Historyczne komitety (np. `td`) są ucinane na ostatnim badaniu, które je zawiera.
+ */
+export function buildPollTrendSeries(
+  polls: Poll[],
+  partyIds: readonly string[],
+  options: { windowDays?: number; mode?: PollNormalizationMode; now?: Date } = {},
+): PollTrendChartRow[] {
+  const windowDays = options.windowDays ?? 28;
+  const mode = options.mode ?? "normalized";
+  const now = options.now ?? new Date();
+  const chrono = [...polls]
+    .filter((p) => p.publishedAt && p.results && Object.keys(p.results).length > 0)
+    .sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? ""));
+
+  const lastTracked: Record<string, string | null> = {};
+  for (const histId of Object.keys(HISTORICAL_PARTY_META)) {
+    lastTracked[histId] = lastTrackedDateForParty(chrono, histId);
+  }
+
+  return chrono.map((poll) => {
+    const pub = poll.publishedAt!;
+    const dt = parseDay(pub)!;
+    const fromIso = new Date(dt.getTime() - windowDays * MS_DAY).toISOString().slice(0, 10);
+    const inWindow = chrono.filter((p) => {
+      const pd = p.publishedAt ?? "";
+      return pd >= fromIso && pd <= pub;
+    });
+    const avgObj = computePollAverageForPeriod(
+      { fromDay: fromIso, toDay: pub, weighted: true, mode },
+      inWindow,
+      now,
+    );
+    const scaledPoll = resultsForAverage(poll, mode);
+
+    const row: PollTrendChartRow = {
+      id: poll.id,
+      date: pub,
+      institute: poll.institute ?? "",
+      sampleSize: poll.sampleSize ?? null,
+    };
+
+    for (const pid of partyIds) {
+      const cutoff = lastTracked[pid];
+      if (cutoff && pub > cutoff) {
+        row[pid] = null;
+        row[`avg_${pid}`] = null;
+        row[`range_${pid}`] = null;
+        continue;
+      }
+      const ownVal = scaledPoll[pid];
+      row[pid] = ownVal != null ? Math.round(ownVal * 10) / 10 : null;
+
+      const vals: number[] = [];
+      for (const wp of inWindow) {
+        const v = resultsForAverage(wp, mode)[pid];
+        if (typeof v === "number" && Number.isFinite(v)) vals.push(v);
+      }
+      if (vals.length > 0) {
+        const minV = Math.round(Math.min(...vals) * 10) / 10;
+        const maxV = Math.round(Math.max(...vals) * 10) / 10;
+        row[`range_${pid}`] = [minV, maxV];
+        row[`avg_${pid}`] = avgObj?.results[pid] ?? null;
+      } else {
+        row[`range_${pid}`] = null;
+        row[`avg_${pid}`] = null;
+      }
+    }
+    return row;
+  });
+}
+
 export const pollSchema = z.object({
   id: z.string().min(1),
   institute: z.string().min(1).nullable(),

@@ -28,9 +28,9 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  ComposedChart,
   Legend,
   Line,
-  LineChart,
   ReferenceArea,
   ReferenceLine,
   ResponsiveContainer,
@@ -351,21 +351,40 @@ function PollsArchivePage() {
       const totalListed = Object.values(poll.results ?? {}).reduce((a, b) => a + b, 0);
       row["undecidedOrOther"] = Math.max(0, Math.round((100 - totalListed) * 10) / 10);
 
-      // 21-dniowa średnia ważona krocząca na dzień publikacji sondażu (nie przedłuża historycznego TD poza jego ostatnie badanie)
+      // 28-dniowa średnia ważona krocząca + pas min–max (nie przedłuża historycznego TD poza jego ostatnie badanie)
       if (showMovingAvg) {
         const dt = parseDay(pub)!;
-        const from21 = new Date(dt.getTime() - 21 * MS_DAY).toISOString().slice(0, 10);
+        const from28 = new Date(dt.getTime() - 28 * MS_DAY).toISOString().slice(0, 10);
+        const inWindow = filteredChrono.filter((p) => {
+          const pd = p.publishedAt ?? "";
+          return pd >= from28 && pd <= pub;
+        });
         const ma = computePollAverageForPeriod(
-          { fromDay: from21, toDay: pub, weighted: true, mode: normalizationMode },
-          filteredChrono,
+          { fromDay: from28, toDay: pub, weighted: true, mode: normalizationMode },
+          inWindow,
           now,
         );
         const lastTd = lastTrackedDateForParty(filteredChrono, "td");
         for (const pid of TRACKED_PARTIES) {
           if (pid === "td" && lastTd && pub > lastTd) {
             row[`ma_${pid}`] = null;
-          } else {
+            row[`range_${pid}`] = null;
+            continue;
+          }
+          const vals: number[] = [];
+          for (const wp of inWindow) {
+            const v = resultsForAverage(wp, normalizationMode)[pid];
+            if (typeof v === "number" && Number.isFinite(v)) vals.push(v);
+          }
+          if (vals.length > 0) {
             row[`ma_${pid}`] = ma?.results[pid] ?? null;
+            (row as Record<string, unknown>)[`range_${pid}`] = [
+              Math.round(Math.min(...vals) * 10) / 10,
+              Math.round(Math.max(...vals) * 10) / 10,
+            ];
+          } else {
+            row[`ma_${pid}`] = null;
+            row[`range_${pid}`] = null;
           }
         }
       }
@@ -1171,7 +1190,7 @@ function PollsArchivePage() {
                         className="h-7 gap-1.5 px-2.5 text-xs"
                         onClick={() => toggleChartParty(pid)}
                       >
-                        <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
+                        <span className="h-2 w-2 rounded-full" style={{ background: chartPartyColor(pid, dark) }} />
                         {p.short}
                       </Button>
                     );
@@ -1184,20 +1203,20 @@ function PollsArchivePage() {
                   className="h-7 text-xs"
                   onClick={() => setShowMovingAvg((v) => !v)}
                 >
-                  {showMovingAvg ? "Ukryj średnią kroczącą" : "Pokaż średnią kroczącą (21d)"}
+                  {showMovingAvg ? "Ukryj średnią i zakres" : "Pokaż średnią i zakres (28d)"}
                 </Button>
               </div>
 
-              <div className="h-[360px] w-full">
+              <div className="h-[380px] w-full">
                 {mounted ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
+                    <ComposedChart
                       data={chartSeries}
                       margin={{ top: 12, right: 16, left: -12, bottom: 8 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-                      <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={28} />
-                      <YAxis domain={[0, 42]} unit="%" tick={{ fontSize: 11 }} />
+                      <CartesianGrid strokeDasharray="3 3" opacity={0.22} />
+                      <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={34} tickFormatter={(v) => String(v).slice(0, 7)} />
+                      <YAxis domain={[0, 44]} unit="%" tick={{ fontSize: 11 }} />
                       <ReferenceLine
                         y={5}
                         stroke="#94a3b8"
@@ -1239,24 +1258,56 @@ function PollsArchivePage() {
                             ? `${formatPolishDate(String(label))} · ${item.institute} (N=${item.sampleSize ?? "?"})`
                             : String(label);
                         }}
+                        formatter={(value: unknown, name: string) => {
+                          if (Array.isArray(value) && value.length === 2) {
+                            return [`${Number(value[0]).toFixed(1)}–${Number(value[1]).toFixed(1)}%`, name];
+                          }
+                          if (typeof value === "number") return [`${value.toFixed(1)}%`, name];
+                          return ["—", name];
+                        }}
                       />
                       <Legend wrapperStyle={{ fontSize: "12px" }} />
+                      {showMovingAvg
+                        ? chartParties.map((pid) => {
+                            const party = pollPartyMeta(pid);
+                            const stroke = chartPartyColor(pid, dark);
+                            return (
+                              <Area
+                                key={`range_${pid}`}
+                                type="monotone"
+                                dataKey={`range_${pid}`}
+                                name={`${party.short} (zakres)`}
+                                fill={stroke}
+                                fillOpacity={0.12}
+                                stroke="none"
+                                connectNulls={false}
+                                isAnimationActive={false}
+                                legendType="none"
+                              />
+                            );
+                          })
+                        : null}
                       {chartParties.map((pid) => {
                         const party = pollPartyMeta(pid);
                         const stroke = chartPartyColor(pid, dark);
                         return (
                           <Line
                             key={pid}
-                            type="monotone"
+                            type="linear"
                             dataKey={pid}
-                            name={party.short}
-                            stroke={stroke}
-                            strokeWidth={showMovingAvg ? 1 : 1.75}
-                            strokeOpacity={showMovingAvg ? 0.28 : 0.92}
-                            dot={false}
-                            activeDot={{ r: 4 }}
+                            name={showMovingAvg ? `${party.short} (badanie)` : party.short}
+                            stroke={showMovingAvg ? "none" : stroke}
+                            strokeWidth={showMovingAvg ? 0 : 1.7}
+                            dot={{
+                              r: showMovingAvg ? 2.1 : 2.3,
+                              fill: stroke,
+                              fillOpacity: showMovingAvg ? 0.45 : 0.85,
+                              strokeWidth: 0,
+                            }}
+                            activeDot={{ r: 4.5, fill: stroke, strokeWidth: 0 }}
                             connectNulls={false}
                             isAnimationActive={false}
+                            legendType={showMovingAvg ? "none" : "line"}
                           />
                         );
                       })}
@@ -1269,25 +1320,25 @@ function PollsArchivePage() {
                                 key={`ma_${pid}`}
                                 type="monotone"
                                 dataKey={`ma_${pid}`}
-                                name={`${party.short} (śr. 21d)`}
+                                name={party.short}
                                 stroke={stroke}
-                                strokeWidth={2.15}
+                                strokeWidth={2.25}
                                 dot={false}
+                                activeDot={{ r: 4.5 }}
                                 connectNulls={false}
                                 isAnimationActive={false}
-                                legendType="none"
                               />
                             );
                           })
                         : null}
-                    </LineChart>
+                    </ComposedChart>
                   </ResponsiveContainer>
                 ) : null}
               </div>
               <p className="text-[11px] text-muted-foreground">
-                Wyróżnione pomarańczowe tło na wykresie odpowiada wybranemu przedziałowi Start–End.
-                Przerywane linie pokazują ważoną 21-dniową średnią kroczącą na datę publikacji
-                każdego badania.
+                Kropki to wyniki pojedynczych badań, główna linia to 28-dniowa średnia ważona, a
+                półprzezroczysty pas pokazuje rozpiętość od najsłabszego do najsilniejszego sondażu
+                w tym oknie. Pomarańczowe tło odpowiada zakresowi Start–End.
               </p>
             </div>
           ) : null}
