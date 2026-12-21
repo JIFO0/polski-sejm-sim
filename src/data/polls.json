@@ -1,5 +1,102 @@
 [
   {
+    "id": "ibris-rp-2026-12-04",
+    "institute": "IBRiS",
+    "commissioner": "Rzeczpospolita",
+    "fieldworkFrom": "2026-12-04",
+    "fieldworkTo": "2026-12-05",
+    "publishedAt": "2026-12-15",
+    "sampleSize": 1067,
+    "method": "CATI",
+    "methodDetail": "badanie zrealizowane metodą CATI na ogólnopolskiej próbie 1067 dorosłych Polaków",
+    "publicationTitle": "Sondaż IBRiS dla Rzeczpospolitej, 4–5 grudnia 2026",
+    "results": {
+      "ko": 30.2,
+      "pis": 18.7,
+      "konf": 13.6,
+      "kkp": 8.9,
+      "nl": 6.8,
+      "rp": 6,
+      "razem": 4.6,
+      "psl": 4.6,
+      "pl2050": 0.2
+    },
+    "sourceUrl": "https://www.rp.pl/polityka/art45633861-nowy-sondaz-partyjny-ko-na-czele-pis-zyskuje-najwiecej-grzegorz-braun-traci"
+  },
+  {
+    "id": "pollster-se-2026-12-09",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-12-09",
+    "fieldworkTo": "2026-12-10",
+    "publishedAt": "2026-12-14",
+    "sampleSize": 1044,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1044 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytutu Badań Pollster dla Super Expressu, 9–10 grudnia 2026",
+    "results": {
+      "ko": 31.39,
+      "pis": 24.79,
+      "konf": 13.19,
+      "kkp": 7.84,
+      "nl": 6.63,
+      "psl": 5.13,
+      "razem": 5.02,
+      "rp": 4.59,
+      "pl2050": 1.29,
+      "inne": 0.13
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/nowy-sondaz-wyborczy-tusk-moze-stracic-wladze-prawica-przejmuje-sejm-aa-k3Bz-MwFi-WMp4.html"
+  },
+  {
+    "id": "ogb-stan360-2026-11-23",
+    "institute": "Ogólnopolska Grupa Badawcza (OGB)",
+    "commissioner": "Stan360",
+    "fieldworkFrom": "2026-11-23",
+    "fieldworkTo": "2026-12-04",
+    "publishedAt": "2026-12-11",
+    "sampleSize": 2000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Sondaż parlamentarny OGB dla Stan360, 23 listopada – 4 grudnia 2026",
+    "results": {
+      "ko": 39.5,
+      "pis": 23.7,
+      "konf": 14.5,
+      "kkp": 7,
+      "nl": 5.5,
+      "rp": 3.4,
+      "razem": 3,
+      "psl": 2.4,
+      "pl2050": 1
+    },
+    "sourceUrl": "https://stan360.pl/sondaz-parlamentarny-ogb-12-26/"
+  },
+  {
+    "id": "opinia24-2026-12-07",
+    "institute": "Opinia24",
+    "commissioner": null,
+    "fieldworkFrom": "2026-12-07",
+    "fieldworkTo": "2026-12-09",
+    "publishedAt": "2026-12-10",
+    "sampleSize": 1001,
+    "method": "mix",
+    "methodDetail": "technika mixed-mode: wywiady telefoniczne wspomagane komputerowo (CATI) oraz wywiady internetowe (CAWI)",
+    "publicationTitle": "Sondaż partyjny Opinia24, 7–9 grudnia 2026",
+    "results": {
+      "ko": 30.6,
+      "pis": 22.1,
+      "konf": 12,
+      "kkp": 8.7,
+      "razem": 4.6,
+      "nl": 4.3,
+      "rp": 4.3,
+      "psl": 2.2,
+      "pl2050": 1.7
+    },
+    "sourceUrl": "https://puls.opinia24.pl/"
+  },
+  {
     "id": "research-partner-2026-12-04",
     "institute": "Research Partner",
     "commissioner": null,
@@ -22,60 +119,56 @@
       "pl2050": 1.9,
       "inne": 2.6
     },
-    "undecided": 10.0,
+    "undecided": 10,
     "sourceUrl": "https://x.com/sieniutycz/status/2130657134832472160"
   },
   {
-    "id": "research-partner-2026-11-13",
-    "institute": "Research Partner",
-    "commissioner": null,
-    "fieldworkFrom": "2026-11-13",
-    "fieldworkTo": "2026-11-16",
-    "publishedAt": "2026-11-18",
-    "sampleSize": 1040,
-    "method": "CAWI",
-    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1040 (18+)",
-    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 13–16 listopada 2026",
+    "id": "united-surveys-wp-2026-12-04",
+    "institute": "United Surveys by IBRiS",
+    "commissioner": "Wirtualna Polska",
+    "fieldworkFrom": "2026-12-04",
+    "fieldworkTo": "2026-12-06",
+    "publishedAt": "2026-12-09",
+    "sampleSize": 1000,
+    "method": "mix",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI) oraz wywiady internetowe (CAWI)",
+    "publicationTitle": "Sondaż United Surveys by IBRiS dla Wirtualnej Polski, 4–6 grudnia 2026",
     "results": {
-      "ko": 28.0,
-      "pis": 23.1,
-      "konf": 12.1,
-      "kkp": 6.5,
-      "nl": 6.8,
-      "razem": 4.0,
-      "rp": 3.0,
-      "psl": 1.9,
-      "pl2050": 1.9,
-      "inne": 3.3
+      "ko": 28.9,
+      "pis": 18.2,
+      "konf": 14.7,
+      "kkp": 7.7,
+      "nl": 7,
+      "rp": 6.4,
+      "razem": 5.1,
+      "psl": 5,
+      "pl2050": 0.2
     },
-    "undecided": 9.5,
-    "sourceUrl": "https://x.com/sieniutycz/status/2123025901076258882"
+    "sourceUrl": "https://wiadomosci.wp.pl/pyrrusowe-zwyciestwo-ko-w-sondazu-jesli-prawica-sie-dogada-bierze-wladze-7359405706172864a"
   },
   {
-    "id": "research-partner-2026-09-18",
-    "institute": "Research Partner",
+    "id": "cbos-2026-11-30",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
     "commissioner": null,
-    "fieldworkFrom": "2026-09-18",
-    "fieldworkTo": "2026-09-21",
-    "publishedAt": "2026-09-23",
-    "sampleSize": 1040,
-    "method": "CAWI",
-    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1040 (18+)",
-    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 18–21 września 2026",
+    "fieldworkFrom": "2026-11-30",
+    "fieldworkTo": "2026-12-03",
+    "publishedAt": "2026-12-08",
+    "sampleSize": 1000,
+    "method": "mix",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI) oraz wywiady internetowe (CAWI)",
+    "publicationTitle": "Preferencje partyjne na przełomie listopada i grudnia (CATI). CBOS Flash nr 44/2026",
     "results": {
-      "ko": 28.8,
-      "pis": 19.2,
-      "konf": 11.2,
-      "kkp": 8.8,
-      "nl": 6.8,
-      "razem": 4.2,
-      "rp": 4.1,
-      "psl": 1.9,
-      "pl2050": 1.9,
-      "inne": 1.7
+      "ko": 26.9,
+      "pis": 18.1,
+      "konf": 14.2,
+      "kkp": 7.3,
+      "razem": 5.4,
+      "nl": 3.3,
+      "psl": 3,
+      "rp": 2.7,
+      "pl2050": 0.7
     },
-    "undecided": 11.5,
-    "sourceUrl": "https://x.com/sieniutycz/status/2102760257416011906"
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_044_2026.pdf"
   },
   {
     "id": "united-surveys-wp-2026-11-20",
@@ -92,7 +185,7 @@
       "ko": 30.9,
       "pis": 17.7,
       "konf": 13.9,
-      "kkp": 10.0,
+      "kkp": 10,
       "nl": 6.2,
       "rp": 5.9,
       "psl": 4.4,
@@ -125,6 +218,32 @@
       "inne": 0.51
     },
     "sourceUrl": "https://polityka.se.pl/wiadomosci/absolutna-sensacja-w-najnowszym-sondazu-powrot-do-sejmu-po-miesiacach-zapasci-to-moze-zmienic-wszystko-aa-ho7L-fN6e-FwxJ.html"
+  },
+  {
+    "id": "research-partner-2026-11-13",
+    "institute": "Research Partner",
+    "commissioner": null,
+    "fieldworkFrom": "2026-11-13",
+    "fieldworkTo": "2026-11-16",
+    "publishedAt": "2026-11-18",
+    "sampleSize": 1040,
+    "method": "CAWI",
+    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1040 (18+)",
+    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 13–16 listopada 2026",
+    "results": {
+      "ko": 28,
+      "pis": 23.1,
+      "konf": 12.1,
+      "kkp": 6.5,
+      "nl": 6.8,
+      "razem": 4,
+      "rp": 3,
+      "psl": 1.9,
+      "pl2050": 1.9,
+      "inne": 3.3
+    },
+    "undecided": 9.5,
+    "sourceUrl": "https://x.com/sieniutycz/status/2123025901076258882"
   },
   {
     "id": "pollster-se-2026-11-09",
@@ -163,9 +282,9 @@
     "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI) oraz wywiady internetowe (CAWI)",
     "publicationTitle": "Sondaż United Surveys by IBRiS dla Wirtualnej Polski, 6–9 listopada 2026",
     "results": {
-      "ko": 30.0,
+      "ko": 30,
       "pis": 15.5,
-      "konf": 14.0,
+      "konf": 14,
       "kkp": 9.1,
       "nl": 6.8,
       "rp": 6.1,
@@ -187,42 +306,18 @@
     "methodDetail": "badanie zrealizowane metodą CATI na ogólnopolskiej próbie 1069 dorosłych Polaków",
     "publicationTitle": "Sondaż IBRiS dla Rzeczpospolitej, 6–7 listopada 2026",
     "results": {
-      "ko": 29.0,
+      "ko": 29,
       "pis": 16.5,
       "konf": 13.2,
       "kkp": 10.5,
       "nl": 7.6,
-      "rp": 6.0,
+      "rp": 6,
       "psl": 4.2,
       "razem": 4.1,
       "pl2050": 0.4,
       "inne": 8.5
     },
     "sourceUrl": "https://www.rp.pl/polityka/art45473451-sondaz-ko-na-czele-ale-traci-najwiecej-zyskuje-partia-ktorej-nie-ma"
-  },
-  {
-    "id": "ogb-stan360-2026-10-26",
-    "institute": "Ogólnopolska Grupa Badawcza (OGB)",
-    "commissioner": "Stan360",
-    "fieldworkFrom": "2026-10-26",
-    "fieldworkTo": "2026-11-05",
-    "publishedAt": "2026-11-06",
-    "sampleSize": 2000,
-    "method": "CATI",
-    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
-    "publicationTitle": "Sondaż parlamentarny OGB dla Stan360, 26 października – 5 listopada 2026",
-    "results": {
-      "ko": 37.07,
-      "pis": 23.15,
-      "konf": 13.34,
-      "kkp": 8.7,
-      "rp": 4.93,
-      "nl": 4.84,
-      "psl": 3.25,
-      "razem": 3.06,
-      "pl2050": 1.66
-    },
-    "sourceUrl": "https://stan360.pl/sondaz-parlamentarny-ogb-11-26/"
   },
   {
     "id": "cbos-2026-11-02",
@@ -249,6 +344,30 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_039_2026.pdf"
   },
   {
+    "id": "ogb-stan360-2026-10-26",
+    "institute": "Ogólnopolska Grupa Badawcza (OGB)",
+    "commissioner": "Stan360",
+    "fieldworkFrom": "2026-10-26",
+    "fieldworkTo": "2026-11-05",
+    "publishedAt": "2026-11-06",
+    "sampleSize": 2000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Sondaż parlamentarny OGB dla Stan360, 26 października – 5 listopada 2026",
+    "results": {
+      "ko": 37.07,
+      "pis": 23.15,
+      "konf": 13.34,
+      "kkp": 8.7,
+      "rp": 4.93,
+      "nl": 4.84,
+      "psl": 3.25,
+      "razem": 3.06,
+      "pl2050": 1.66
+    },
+    "sourceUrl": "https://stan360.pl/sondaz-parlamentarny-ogb-11-26/"
+  },
+  {
     "id": "opinia24-2026-11-02",
     "institute": "Opinia24",
     "commissioner": null,
@@ -273,7 +392,7 @@
     },
     "sourceUrl": "https://puls.opinia24.pl/"
   },
-{
+  {
     "id": "pollster-se-2026-10-26",
     "institute": "Instytut Badań Pollster dla Super Expressu",
     "commissioner": "Super Express",
@@ -310,16 +429,16 @@
     "methodDetail": "badanie zrealizowane metodą mix (CATI i CAWI) na próbie 1000 dorosłych Polaków",
     "publicationTitle": "Sondaż Ipsos dla TVP Info i programu »19.30«, 21–22 października 2026",
     "results": {
-      "ko": 34.0,
-      "pis": 26.0,
-      "konf": 10.0,
-      "kkp": 8.0,
-      "nl": 6.0,
-      "psl": 5.0,
-      "razem": 4.0,
-      "rp": 4.0,
-      "pl2050": 1.0,
-      "inne": 2.0
+      "ko": 34,
+      "pis": 26,
+      "konf": 10,
+      "kkp": 8,
+      "nl": 6,
+      "psl": 5,
+      "razem": 4,
+      "rp": 4,
+      "pl2050": 1,
+      "inne": 2
     },
     "sourceUrl": "https://www.tvp.info/83134603/nowy-sondaz-partyjny-ko-na-czele-kto-mialby-wiekszosc-w-sejmie"
   },
@@ -436,7 +555,7 @@
       "kkp": 7.3,
       "razem": 4.9,
       "rp": 3.8,
-      "nl": 3.0,
+      "nl": 3,
       "psl": 2.8,
       "pl2050": 1.2
     },
@@ -485,7 +604,7 @@
       "rp": 5.3,
       "razem": 3.5,
       "pl2050": 2.2,
-      "psl": 2.0,
+      "psl": 2,
       "inne": 1.4
     },
     "sourceUrl": "https://puls.opinia24.pl/"
@@ -503,9 +622,9 @@
     "publicationTitle": "Sondaż United Surveys by IBRiS dla Wirtualnej Polski, 2–4 października 2026",
     "results": {
       "ko": 30.6,
-      "pis": 18.0,
+      "pis": 18,
       "konf": 14.1,
-      "kkp": 9.0,
+      "kkp": 9,
       "nl": 7.4,
       "rp": 5.7,
       "psl": 4.4,
@@ -513,6 +632,29 @@
       "pl2050": 0.5
     },
     "sourceUrl": "https://wiadomosci.wp.pl/nowy-sondaz-partyjny-czerwona-kartka-dla-koalicji-prawica-ma-240-mandatow-7337133949839776a"
+  },
+  {
+    "id": "ibris-rz-2026-09-18",
+    "institute": "IBRiS",
+    "commissioner": "Rzeczpospolita",
+    "fieldworkFrom": "2026-09-18",
+    "fieldworkTo": "2026-09-19",
+    "publishedAt": "2026-09-23",
+    "sampleSize": 1070,
+    "method": null,
+    "publicationTitle": "Sondaż IBRiS dla Rzeczpospolitej, 18–19 września 2026",
+    "results": {
+      "ko": 30.9,
+      "pis": 17.3,
+      "konf": 15.3,
+      "kkp": 10,
+      "nl": 7.7,
+      "rp": 6.4,
+      "psl": 4.4,
+      "razem": 3.1,
+      "pl2050": 0.2
+    },
+    "sourceUrl": "https://www.rp.pl/polityka/art45172361-sondaz-ko-na-czele-ale-blisko-utraty-wladzy-konfederacja-dogania-pis"
   },
   {
     "id": "pollster-se-2026-09-21",
@@ -539,27 +681,30 @@
     "sourceUrl": "https://se.pl/wiadomosci/polityka/sondaz-instytutu-badan-pollster-ko-daleko-przed-pis-mateusz-morawiecki-tuz-nad-progiem"
   },
   {
-    "id": "ibris-rz-2026-09-18",
-    "institute": "IBRiS",
-    "commissioner": "Rzeczpospolita",
+    "id": "research-partner-2026-09-18",
+    "institute": "Research Partner",
+    "commissioner": null,
     "fieldworkFrom": "2026-09-18",
-    "fieldworkTo": "2026-09-19",
+    "fieldworkTo": "2026-09-21",
     "publishedAt": "2026-09-23",
-    "sampleSize": 1070,
-    "method": null,
-    "publicationTitle": "Sondaż IBRiS dla Rzeczpospolitej, 18–19 września 2026",
+    "sampleSize": 1040,
+    "method": "CAWI",
+    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1040 (18+)",
+    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 18–21 września 2026",
     "results": {
-      "ko": 30.9,
-      "pis": 17.3,
-      "konf": 15.3,
-      "kkp": 10.0,
-      "nl": 7.7,
-      "rp": 6.4,
-      "psl": 4.4,
-      "razem": 3.1,
-      "pl2050": 0.2
+      "ko": 28.8,
+      "pis": 19.2,
+      "konf": 11.2,
+      "kkp": 8.8,
+      "nl": 6.8,
+      "razem": 4.2,
+      "rp": 4.1,
+      "psl": 1.9,
+      "pl2050": 1.9,
+      "inne": 1.7
     },
-    "sourceUrl": "https://www.rp.pl/polityka/art45172361-sondaz-ko-na-czele-ale-blisko-utraty-wladzy-konfederacja-dogania-pis"
+    "undecided": 11.5,
+    "sourceUrl": "https://x.com/sieniutycz/status/2102760257416011906"
   },
   {
     "id": "united-surveys-wp-2026-09-18",
@@ -598,7 +743,7 @@
     "publicationTitle": "Preferencje partyjne w pierwszej dekadzie września (CATI). CBOS Flash nr 33/2026",
     "results": {
       "ko": 26.1,
-      "pis": 15.0,
+      "pis": 15,
       "konf": 14.8,
       "kkp": 7.8,
       "razem": 6.1,
@@ -626,8 +771,8 @@
       "konf": 15.1,
       "kkp": 6.8,
       "nl": 6.6,
-      "rp": 6.0,
-      "razem": 4.0,
+      "rp": 6,
+      "razem": 4,
       "psl": 3.7,
       "pl2050": 0.5
     },
