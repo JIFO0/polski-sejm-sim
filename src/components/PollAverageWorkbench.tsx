@@ -11,8 +11,10 @@ import {
 } from "recharts";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
-import { PARTIES, PARTY_MAP } from "@/data/parties";
+import { useDarkTheme } from "@/components/ThemeToggle";
+import { PARTIES } from "@/data/parties";
 import {
+  chartPartyColor,
   computePollAverage,
   computePollAverageTrend,
   electoralThreshold,
@@ -52,6 +54,7 @@ export function PollAverageWorkbench({
   mode?: PollNormalizationMode;
   onModeChange?: (mode: PollNormalizationMode) => void;
 }) {
+  const dark = useDarkTheme();
   const complete = useMemo(
     () =>
       [...polls]
@@ -196,6 +199,18 @@ export function PollAverageWorkbench({
             <Button
               type="button"
               size="sm"
+              variant="outline"
+              className="h-7 text-xs"
+              onClick={() => {
+                setInstituteFilter([]);
+                startCustom([]);
+              }}
+            >
+              {en ? "Deselect all" : "Odznacz wszystkie"}
+            </Button>
+            <Button
+              type="button"
+              size="sm"
               variant="ghost"
               className="h-7 text-xs"
               onClick={() => {
@@ -223,18 +238,34 @@ export function PollAverageWorkbench({
                     ? instituteFilter.filter((item) => item !== inst)
                     : [...instituteFilter, inst];
                   setInstituteFilter(next);
-                  const ids = complete
-                    .filter(
-                      (poll) => next.length === 0 || next.includes(shortInstitute(poll.institute)),
-                    )
-                    .map((poll) => poll.id);
-                  if (next.length > 0) startCustom(ids);
+                  if (next.length === 0) {
+                    startCustom([]);
+                  } else {
+                    const ids = complete
+                      .filter((poll) => next.includes(shortInstitute(poll.institute)))
+                      .map((poll) => poll.id);
+                    startCustom(ids);
+                  }
                 }}
               >
                 {inst}
               </Button>
             );
           })}
+          {instituteFilter.length > 0 ? (
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="h-7 text-[11px] text-muted-foreground"
+              onClick={() => {
+                setInstituteFilter([]);
+                startCustom([]);
+              }}
+            >
+              {en ? "Clear institutes" : "Odznacz ośrodki"}
+            </Button>
+          ) : null}
         </div>
         <div className="max-h-48 overflow-y-auto rounded-lg border border-border/70 bg-background/50 p-2">
           <ul className="space-y-1">
@@ -368,7 +399,7 @@ export function PollAverageWorkbench({
                 >
                   <span
                     className="h-2 w-2 rounded-full"
-                    style={{ background: pollPartyMeta(id).color }}
+                    style={{ background: chartPartyColor(id, dark) }}
                   />
                   {pollPartyMeta(id).short}
                 </Button>
@@ -409,10 +440,12 @@ export function PollAverageWorkbench({
                     type="monotone"
                     dataKey={id}
                     name={pollPartyMeta(id).short}
-                    stroke={pollPartyMeta(id).color}
-                    strokeWidth={2.2}
-                    dot={chartData.length > 40 ? false : { r: 2.5 }}
-                    connectNulls
+                    stroke={chartPartyColor(id, dark)}
+                    strokeWidth={1.85}
+                    dot={false}
+                    activeDot={{ r: 4 }}
+                    connectNulls={false}
+                    isAnimationActive={false}
                   />
                 ))}
               </LineChart>

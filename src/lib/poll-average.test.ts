@@ -203,7 +203,9 @@ for (const p of pollsterPolls) {
     `Nazwa Pollstera bez zamawiającego: ${p.institute}`,
   );
   assert.ok(
-    p.sourceUrl?.includes("se.pl") || p.sourceUrl?.includes("zero.pl"),
+    p.sourceUrl?.includes("se.pl") ||
+      p.sourceUrl?.includes("zero.pl") ||
+      p.sourceUrl?.includes("nczas.info"),
     `Link Pollstera nie prowadzi do zamawiającego: ${p.sourceUrl}`,
   );
   assert.ok(

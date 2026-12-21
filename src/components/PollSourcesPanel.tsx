@@ -1,18 +1,31 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Clock, ExternalLink, Search } from "lucide-react";
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { track } from "@/lib/analytics";
-import { PARTIES } from "@/data/parties";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
 import { PollAverageWorkbench } from "@/components/PollAverageWorkbench";
 import { PollMetaNotes } from "@/components/PollMetaNotes";
+import { useDarkTheme } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   activeSilence,
+  chartPartyColor,
   formatPolishDate,
+  lastTrackedDateForParty,
+  pollPartyMeta,
   pollsVisibleAt,
   usePollsState,
   type Poll,
@@ -20,9 +33,10 @@ import {
 import { useLanguage } from "@/lib/i18n";
 import { playSfx } from "@/lib/sfx";
 
-const label = (id: string) => PARTIES.find((party) => party.id === id)?.short ?? id;
-const color = (id: string) => PARTIES.find((party) => party.id === id)?.color ?? "var(--primary)";
+const label = (id: string) => pollPartyMeta(id).short;
+const color = (id: string, dark = false) => chartPartyColor(id, dark);
 const pct = (value: number) => `${value.toFixed(1)}%`;
+const MAIN_CHART_PARTIES = ["ko", "pis", "konf", "kkp", "nl", "rp", "td"];
 
 function fieldwork(poll: Poll) {
   return [poll.fieldworkFrom, poll.fieldworkTo].filter(Boolean).map(formatPolishDate).join(" / ");
@@ -51,14 +65,15 @@ export function PollSourcesPanel({
 } = {}) {
   const lang = useLanguage();
   const en = lang === "en";
+  const dark = useDarkTheme();
   const { polls: activePolls, lastPollsUpdate } = usePollsState();
   const [search, setSearch] = useState("");
   const moment = useMemo(() => new Date(), []);
   const polls = useMemo(
     () =>
-      pollsVisibleAt(moment, activePolls).filter(
-        (poll) => poll.results && Object.keys(poll.results).length > 0,
-      ),
+      pollsVisibleAt(moment, activePolls)
+        .filter((poll) => poll.results && Object.keys(poll.results).length > 0)
+        .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")),
     [activePolls, moment],
   );
   const available = useMemo(
@@ -68,7 +83,9 @@ export function PollSourcesPanel({
       ),
     [polls],
   );
-  const [selected, setSelected] = useState<string[]>(available);
+  const [selected, setSelected] = useState<string[]>(() =>
+    MAIN_CHART_PARTIES.filter((id) => available.includes(id)),
+  );
   const [expanded, setExpanded] = useState<string | null>(null);
   const silence = activeSilence(moment);
   const filtered = polls.filter((poll) =>
@@ -80,16 +97,32 @@ export function PollSourcesPanel({
     () => [...polls].sort((a, b) => (a.publishedAt ?? "").localeCompare(b.publishedAt ?? "")),
     [polls],
   );
+  const seriesNewestFirst = useMemo(() => [...series].reverse(), [series]);
+  const lastTdDate = useMemo(() => lastTrackedDateForParty(polls, "td"), [polls]);
   const toggle = (id: string) =>
     setSelected((current) =>
       current.includes(id) ? current.filter((value) => value !== id) : [...current, id],
     );
-  const max = Math.max(
-    40,
-    ...series.flatMap((poll) => selected.map((id) => poll.results?.[id] ?? 0)),
+  const chartData = useMemo(
+    () =>
+      series.map((poll) => {
+        const pub = poll.publishedAt ?? "";
+        const row: Record<string, string | number | null> = {
+          date: pub,
+          institute: poll.institute ?? "",
+          sampleSize: poll.sampleSize ?? null,
+        };
+        for (const id of available) {
+          if (id === "td" && lastTdDate && pub > lastTdDate) {
+            row[id] = null;
+          } else {
+            row[id] = poll.results?.[id] ?? null;
+          }
+        }
+        return row;
+      }),
+    [series, available, lastTdDate],
   );
-  const x = (index: number) => 36 + (index * 588) / Math.max(1, series.length - 1);
-  const y = (value: number) => 16 + (1 - value / max) * 192;
 
   return (
     <div className="space-y-3">
@@ -164,20 +197,47 @@ export function PollSourcesPanel({
               </p>
             </TabsContent>
             <TabsContent value="trend" className="mt-5">
-              <div className="flex flex-wrap gap-2">
-                {available.map((id) => (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {available.map((id) => (
+                    <Button
+                      key={id}
+                      size="sm"
+                      variant={selected.includes(id) ? "secondary" : "outline"}
+                      aria-pressed={selected.includes(id)}
+                      onClick={() => toggle(id)}
+                      className="h-7 gap-1.5 px-2.5 text-xs"
+                    >
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ background: color(id, dark) }}
+                      />
+                      {label(id)}
+                    </Button>
+                  ))}
+                </div>
+                <div className="flex gap-1.5">
                   <Button
-                    key={id}
+                    type="button"
                     size="sm"
-                    variant={selected.includes(id) ? "secondary" : "outline"}
-                    aria-pressed={selected.includes(id)}
-                    onClick={() => toggle(id)}
-                    className="gap-2"
+                    variant="outline"
+                    className="h-7 text-[11px]"
+                    onClick={() =>
+                      setSelected(MAIN_CHART_PARTIES.filter((id) => available.includes(id)))
+                    }
                   >
-                    <span className="h-2 w-2 rounded-full" style={{ background: color(id) }} />
-                    {label(id)}
+                    {en ? "Main" : "Główne"}
                   </Button>
-                ))}
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 text-[11px]"
+                    onClick={() => setSelected([])}
+                  >
+                    {en ? "Clear" : "Odznacz"}
+                  </Button>
+                </div>
               </div>
               {selected.length === 0 ? (
                 <p className="py-12 text-center text-sm text-muted-foreground">
@@ -185,83 +245,58 @@ export function PollSourcesPanel({
                 </p>
               ) : (
                 <figure className="mt-4">
-                  <svg
-                    viewBox="0 0 640 246"
-                    className="h-auto max-h-80 w-full"
-                    role="img"
-                    aria-label={
-                      en ? "Support in successive polls" : "Poparcie w kolejnych sondażach"
-                    }
-                  >
-                    {[0, 10, 20, 30, 40].map((tick) => (
-                      <g key={tick}>
-                        <line
-                          x1="36"
-                          x2="624"
-                          y1={y(tick)}
-                          y2={y(tick)}
-                          stroke="currentColor"
-                          className="text-border"
+                  <div className="h-[300px] w-full sm:h-[340px]">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={chartData} margin={{ top: 10, right: 16, left: -16, bottom: 4 }}>
+                        <CartesianGrid strokeDasharray="3 3" opacity={0.22} />
+                        <XAxis
+                          dataKey="date"
+                          tick={{ fontSize: 11 }}
+                          minTickGap={34}
+                          tickFormatter={(v) => String(v).slice(0, 7)}
                         />
-                        <text x="0" y={y(tick) + 4} className="fill-muted-foreground text-[11px]">
-                          {tick}%
-                        </text>
-                      </g>
-                    ))}
-                    {selected.map((id) => {
-                      let started = false;
-                      const path = series
-                        .map((poll, index) => {
-                          const value = poll.results?.[id];
-                          if (value == null) {
-                            started = false;
-                            return "";
-                          }
-                          const command = started ? "L" : "M";
-                          started = true;
-                          return `${command}${x(index)},${y(value)}`;
-                        })
-                        .join(" ");
-                      return (
-                        <g key={id}>
-                          <path d={path} fill="none" stroke={color(id)} strokeWidth="2.5" />
-                          {series.map((poll, index) =>
-                            poll.results?.[id] != null ? (
-                              <circle
-                                key={poll.id}
-                                cx={x(index)}
-                                cy={y(poll.results[id])}
-                                r="4"
-                                fill={color(id)}
-                              >
-                                <title>
-                                  {label(id)} {pct(poll.results[id])}, {poll.institute},{" "}
-                                  {formatPolishDate(poll.publishedAt)}
-                                </title>
-                              </circle>
-                            ) : null,
-                          )}
-                        </g>
-                      );
-                    })}
-                    {series
-                      .filter((_, index) => index === 0 || index === series.length - 1)
-                      .map((poll) => (
-                        <text
-                          key={poll.id}
-                          x={x(series.indexOf(poll))}
-                          y="235"
-                          textAnchor={series.indexOf(poll) === 0 ? "start" : "end"}
-                          className="fill-muted-foreground text-[11px]"
-                        >
-                          {formatPolishDate(poll.publishedAt)}
-                        </text>
-                      ))}
-                  </svg>
-                  <figcaption className="text-xs text-muted-foreground">
+                        <YAxis domain={[0, 44]} unit="%" tick={{ fontSize: 11 }} />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: "var(--surface)",
+                            borderColor: "var(--border)",
+                            borderRadius: "10px",
+                            fontSize: "12px",
+                          }}
+                          labelFormatter={(d, payload) => {
+                            const item = payload?.[0]?.payload as
+                              | { institute?: string; sampleSize?: number | null }
+                              | undefined;
+                            return `${formatPolishDate(String(d))}${item?.institute ? ` · ${item.institute}` : ""}${item?.sampleSize ? ` (N=${item.sampleSize})` : ""}`;
+                          }}
+                          formatter={(value: unknown, name: string) => [
+                            typeof value === "number" ? `${value.toFixed(1)}%` : "—",
+                            name,
+                          ]}
+                        />
+                        <Legend wrapperStyle={{ fontSize: "11px" }} />
+                        {selected.map((id) => (
+                          <Line
+                            key={id}
+                            type="monotone"
+                            dataKey={id}
+                            name={label(id)}
+                            stroke={color(id, dark)}
+                            strokeWidth={1.65}
+                            strokeOpacity={0.9}
+                            dot={false}
+                            activeDot={{ r: 4 }}
+                            connectNulls={false}
+                            isAnimationActive={false}
+                          />
+                        ))}
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <figcaption className="mt-1 text-xs text-muted-foreground">
                     {en
-                      ? "Individual polls ordered by publication date"
-                      : "Pojedyncze badania według daty publikacji"}
+                      ? "Individual polls ordered by publication date (discontinued committees like TD end at their last poll)"
+                      : "Pojedyncze badania według daty publikacji (historyczne koalicje, np. TD, kończą się na ostatnim badaniu, które je uwzględnia)"}
                   </figcaption>
                   <OwnWorkNotice className="mt-3" />
                   <div className="mt-3 overflow-x-auto">
@@ -282,7 +317,7 @@ export function PollSourcesPanel({
                         </tr>
                       </thead>
                       <tbody>
-                        {series.map((poll) => (
+                        {seriesNewestFirst.map((poll) => (
                           <tr key={poll.id} className="border-b border-border/60">
                             <th scope="row" className="py-2 font-normal">
                               {poll.institute}{" "}
@@ -408,7 +443,7 @@ export function PollSourcesPanel({
                               <span key={id} className="inline-flex items-center gap-1.5 text-xs">
                                 <span
                                   className="h-2 w-2 rounded-full"
-                                  style={{ background: color(id) }}
+                                  style={{ background: color(id, dark) }}
                                 />
                                 {label(id)} <strong className="num">{pct(value)}</strong>
                               </span>

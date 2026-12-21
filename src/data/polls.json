@@ -472,30 +472,6 @@
     "sourceUrl": "https://zero.pl/news/nowy-sondaz-partyjny-ko-prowadzi-psl-i-polska-2050-pod-progiem"
   },
   {
-    "id": "opinia24-2025-05-19",
-    "institute": "Opinia24",
-    "commissioner": null,
-    "fieldworkFrom": "2025-05-19",
-    "fieldworkTo": "2025-05-21",
-    "publishedAt": "2026-10-21",
-    "sampleSize": 1004,
-    "method": "mix",
-    "methodDetail": "technika mixed-mode: wywiady telefoniczne wspomagane komputerowo (CATI) oraz wywiady internetowe (CAWI); podstawa pytania o wybór komitetu: N=678",
-    "publicationTitle": "Opinia24, Puls Opinii nr 98-preferencje-2025-05: Preferencje wyborcze: maj 2025",
-    "results": {
-      "ko": 33.9,
-      "pis": 28.7,
-      "konf": 13.1,
-      "nl": 6.7,
-      "razem": 6.4,
-      "td": 5.3,
-      "inne": 0.7
-    },
-    "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-98-preferencje-2025-05.pdf",
-    "undecided": 5.3,
-    "turnout": 68.0
-  },
-  {
     "id": "ibris-polsat-2026-10-14",
     "institute": "IBRiS",
     "commissioner": "Polsat News",
@@ -837,6 +813,31 @@
     "turnout": 53.0
   },
   {
+    "id": "pollster-2026-09-01",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-09-01",
+    "fieldworkTo": "2026-09-02",
+    "publishedAt": "2026-09-02",
+    "sampleSize": 1008,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1008 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-09-01",
+    "results": {
+      "ko": 33.34,
+      "pis": 22.23,
+      "konf": 13.54,
+      "kkp": 8.02,
+      "nl": 8.23,
+      "razem": 4.06,
+      "psl": 3.31,
+      "pl2050": 1.66,
+      "rp": 5.14,
+      "inne": 0.14
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/takie-poparcie-maja-teraz-partie-co-z-ko-i-pis-czwarte-miejsce-moze-zaskakiwac-aa-YYsE-H8f8-X6r5.html"
+  },
+  {
     "id": "cbos-2026-08-17",
     "institute": "Centrum Badania Opinii Społecznej (CBOS)",
     "commissioner": null,
@@ -915,6 +916,55 @@
     "turnout": 51.0
   },
   {
+    "id": "pollster-2026-07-24",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-07-24",
+    "fieldworkTo": "2026-07-25",
+    "publishedAt": "2026-07-25",
+    "sampleSize": 1013,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1013 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-07-24",
+    "results": {
+      "ko": 32.75,
+      "pis": 24.14,
+      "konf": 13.85,
+      "kkp": 8.62,
+      "nl": 8.1,
+      "razem": 4.99,
+      "psl": 3.94,
+      "pl2050": 2.09,
+      "inne": 0.61
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pierwszy-taki-sondaz-po-rozlamie-w-pis-morawiecki-zmieni-uklad-sil-na-prawicy-aa-7coY-dcdv-wAq2.html"
+  },
+  {
+    "id": "cbos-2026-07-06",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2026-07-06",
+    "fieldworkTo": "2026-07-08",
+    "publishedAt": "2026-07-10",
+    "sampleSize": 1001,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 25/2026",
+    "results": {
+      "pis": 19.1,
+      "ko": 25.1,
+      "pl2050": 1.1,
+      "psl": 3.6,
+      "nl": 5.3,
+      "razem": 4.1,
+      "konf": 15.2,
+      "kkp": 8.2,
+      "inne": 0.3
+    },
+    "undecided": 15.7,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_025_2026.pdf"
+  },
+  {
     "id": "opinia24-2026-07-06",
     "institute": "Opinia24",
     "commissioner": null,
@@ -939,6 +989,54 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-174.pdf",
     "undecided": 8.1,
     "turnout": 51.0
+  },
+  {
+    "id": "pollster-2026-06-30",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-06-30",
+    "fieldworkTo": "2026-07-01",
+    "publishedAt": "2026-07-01",
+    "sampleSize": 1042,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1042 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-06-30",
+    "results": {
+      "ko": 32.62,
+      "pis": 27.54,
+      "konf": 13.38,
+      "kkp": 7.99,
+      "nl": 7.29,
+      "razem": 4.29,
+      "psl": 3.78,
+      "pl2050": 2.16,
+      "inne": 0.95
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/nowy-sondaz-wyborczy-mentzen-i-braun-maja-powody-do-swietowania-aa-pmnY-ECvS-z9Xx.html"
+  },
+  {
+    "id": "pollster-2026-06-19",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-06-19",
+    "fieldworkTo": "2026-06-21",
+    "publishedAt": "2026-06-21",
+    "sampleSize": 1045,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1045 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-06-19",
+    "results": {
+      "ko": 34.01,
+      "pis": 26.17,
+      "konf": 13.93,
+      "kkp": 7.66,
+      "nl": 7.82,
+      "razem": 4.58,
+      "psl": 3.55,
+      "pl2050": 1.61,
+      "inne": 0.67
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/najnowszy-sondaz-wyborczy-zyskaly-dwie-partie-stracily-cztery-ugrupowania-aa-h6Fd-sqHq-xVpx.html"
   },
   {
     "id": "cbos-2026-06-08",
@@ -993,6 +1091,30 @@
     "turnout": 50.0
   },
   {
+    "id": "pollster-2026-05-28",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-05-28",
+    "fieldworkTo": "2026-05-29",
+    "publishedAt": "2026-05-29",
+    "sampleSize": 1057,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1057 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-05-28",
+    "results": {
+      "ko": 32.98,
+      "pis": 26.66,
+      "konf": 13.29,
+      "kkp": 7.03,
+      "nl": 7.76,
+      "razem": 4.78,
+      "psl": 4.25,
+      "pl2050": 2.71,
+      "inne": 0.54
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/spadlo-poparcie-dla-ko-i-pis-duzy-wzrost-odnotowaly-inne-ugrupowania-aa-Dbey-pg8P-p5J1.html"
+  },
+  {
     "id": "opinia24-2026-05-04",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1045,6 +1167,55 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_018_2026.pdf"
   },
   {
+    "id": "pollster-2026-04-21",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-04-21",
+    "fieldworkTo": "2026-04-22",
+    "publishedAt": "2026-04-22",
+    "sampleSize": 1005,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1005 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-04-21",
+    "results": {
+      "ko": 32.97,
+      "pis": 29.0,
+      "konf": 12.45,
+      "kkp": 6.29,
+      "nl": 6.65,
+      "razem": 5.81,
+      "psl": 3.7,
+      "pl2050": 2.67,
+      "inne": 0.46
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pis-zmniejsza-dystans-do-ko-ekspert-nie-kryje-zaskoczenia-efekt-czarnka-aa-wLds-qo9W-wR14.html"
+  },
+  {
+    "id": "cbos-2026-04-13",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2026-04-13",
+    "fieldworkTo": "2026-04-15",
+    "publishedAt": "2026-04-17",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 14/2026",
+    "results": {
+      "pis": 18.2,
+      "ko": 32.0,
+      "pl2050": 0.7,
+      "psl": 3.0,
+      "nl": 5.8,
+      "razem": 4.9,
+      "konf": 13.0,
+      "kkp": 8.7,
+      "inne": 0.2
+    },
+    "undecided": 10.8,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_014_2026.pdf"
+  },
+  {
     "id": "opinia24-2026-04-07",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1069,6 +1240,55 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-157.pdf",
     "undecided": 6.2,
     "turnout": 49.0
+  },
+  {
+    "id": "pollster-2026-04-02",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-04-02",
+    "fieldworkTo": "2026-04-03",
+    "publishedAt": "2026-04-03",
+    "sampleSize": 1011,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1011 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-04-02",
+    "results": {
+      "ko": 35.75,
+      "pis": 27.28,
+      "konf": 12.0,
+      "kkp": 7.04,
+      "nl": 5.97,
+      "razem": 4.72,
+      "psl": 3.86,
+      "pl2050": 1.75,
+      "inne": 1.63
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/koalicja-rzadzaca-w-cieniu-progu-wyborczego-sensacyjny-wzrost-korony-aa-3oTd-swM7-UoV5.html"
+  },
+  {
+    "id": "cbos-2026-03-09",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2026-03-09",
+    "fieldworkTo": "2026-03-11",
+    "publishedAt": "2026-03-12",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 9/2026",
+    "results": {
+      "pis": 21.1,
+      "ko": 29.2,
+      "pl2050": 0.7,
+      "psl": 3.2,
+      "nl": 3.5,
+      "razem": 3.8,
+      "konf": 11.1,
+      "kkp": 11.0,
+      "inne": 0.7
+    },
+    "undecided": 12.5,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_009_2026.pdf"
   },
   {
     "id": "opinia24-2026-03-02",
@@ -1123,6 +1343,55 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_006_2026.pdf"
   },
   {
+    "id": "pollster-2026-02-25",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2026-02-25",
+    "fieldworkTo": "2026-02-26",
+    "publishedAt": "2026-02-26",
+    "sampleSize": 988,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 988 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2026-02-25",
+    "results": {
+      "ko": 34.25,
+      "pis": 28.45,
+      "konf": 11.06,
+      "kkp": 7.32,
+      "nl": 7.69,
+      "razem": 5.01,
+      "psl": 3.22,
+      "pl2050": 2.61,
+      "inne": 0.39
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pis-wciaz-jest-liderem-prawicy-najwiekszy-wzrost-poparcia-odnotowala-lewica-aa-JGZJ-ytj8-y95n.html"
+  },
+  {
+    "id": "cbos-2026-01-26",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2026-01-26",
+    "fieldworkTo": "2026-01-28",
+    "publishedAt": "2026-02-06",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 2/2026",
+    "results": {
+      "pis": 20.4,
+      "ko": 29.3,
+      "pl2050": 1.3,
+      "psl": 1.4,
+      "nl": 5.8,
+      "razem": 4.9,
+      "konf": 11.2,
+      "kkp": 9.8,
+      "inne": 0.6
+    },
+    "undecided": 12.8,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2026/fl_002_2026.pdf"
+  },
+  {
     "id": "opinia24-2026-02-02",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1175,6 +1444,79 @@
     "turnout": 53.0
   },
   {
+    "id": "pollster-2025-12-31",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-12-31",
+    "fieldworkTo": "2026-01-01",
+    "publishedAt": "2026-01-01",
+    "sampleSize": 1002,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1002 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-12-31",
+    "results": {
+      "pis": 29.88,
+      "ko": 34.2,
+      "pl2050": 3.21,
+      "psl": 1.11,
+      "nl": 7.37,
+      "razem": 4.58,
+      "konf": 10.15,
+      "kkp": 7.22,
+      "inne": 2.18
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pierwszy-sondaz-partyjny-w-2026-takie-poparcie-naprawde-ma-ko-i-pis-aa-xUDM-iLm4-cbtr.html"
+  },
+  {
+    "id": "pollster-2025-12-06",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-12-06",
+    "fieldworkTo": "2025-12-07",
+    "publishedAt": "2025-12-07",
+    "sampleSize": 1008,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1008 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-12-06",
+    "results": {
+      "pis": 30.94,
+      "ko": 34.64,
+      "pl2050": 2.98,
+      "psl": 2.02,
+      "nl": 6.97,
+      "razem": 4.65,
+      "konf": 10.85,
+      "kkp": 6.67,
+      "inne": 0.28
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/sondaz-ujawnia-pis-przyspiesza-holownia-z-dramatycznym-spadkiem-aa-1PHs-2gBN-3VzU.html"
+  },
+  {
+    "id": "cbos-2025-12-01",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2025-12-01",
+    "fieldworkTo": "2025-12-03",
+    "publishedAt": "2025-12-05",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 52/2025",
+    "results": {
+      "pis": 20.7,
+      "ko": 30.3,
+      "pl2050": 2.0,
+      "psl": 1.4,
+      "nl": 5.2,
+      "razem": 3.8,
+      "konf": 12.5,
+      "kkp": 7.0,
+      "inne": 0.4
+    },
+    "undecided": 14.3,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_052_2025.pdf"
+  },
+  {
     "id": "opinia24-2025-12-01",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1199,6 +1541,55 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-137.pdf",
     "undecided": 6.2,
     "turnout": 51.0
+  },
+  {
+    "id": "pollster-2025-11-15",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-11-15",
+    "fieldworkTo": "2025-11-17",
+    "publishedAt": "2025-11-17",
+    "sampleSize": 1003,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1003 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-11-15",
+    "results": {
+      "pis": 28.86,
+      "ko": 33.55,
+      "pl2050": 4.55,
+      "psl": 2.48,
+      "nl": 6.91,
+      "razem": 4.84,
+      "konf": 11.45,
+      "kkp": 5.92,
+      "inne": 1.39
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/wspaniala-wiadomosc-dla-donalda-tuska-nasz-najnowszy-sondaz-wszystko-zdradza-aa-M1be-twRi-M77z.html"
+  },
+  {
+    "id": "cbos-2025-11-03",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2025-11-03",
+    "fieldworkTo": "2025-11-05",
+    "publishedAt": "2025-11-07",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 50/2025",
+    "results": {
+      "pis": 20.7,
+      "ko": 28.8,
+      "pl2050": 1.8,
+      "psl": 1.4,
+      "nl": 3.5,
+      "razem": 3.3,
+      "konf": 13.2,
+      "kkp": 8.5,
+      "inne": 0.1
+    },
+    "undecided": 16.1,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_050_2025.pdf"
   },
   {
     "id": "opinia24-2025-11-03",
@@ -1227,6 +1618,31 @@
     "turnout": 53.0
   },
   {
+    "id": "research-partner-2025-10-31",
+    "institute": "Research Partner",
+    "commissioner": null,
+    "fieldworkFrom": "2025-10-31",
+    "fieldworkTo": "2025-11-03",
+    "publishedAt": "2025-11-03",
+    "sampleSize": 1090,
+    "method": "CAWI",
+    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1090 (18+)",
+    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 2025-10-31",
+    "results": {
+      "pis": 27.6,
+      "ko": 29.0,
+      "pl2050": 3.0,
+      "psl": 1.1,
+      "nl": 7.1,
+      "razem": 2.9,
+      "konf": 11.6,
+      "kkp": 6.4,
+      "inne": 1.5
+    },
+    "sourceUrl": "https://x.com/sieniutycz/status/1986005818785902787",
+    "undecided": 9.8
+  },
+  {
     "id": "cbos-2025-10-15",
     "institute": "Centrum Badania Opinii Społecznej (CBOS)",
     "commissioner": null,
@@ -1253,6 +1669,29 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_049_2025.pdf"
   },
   {
+    "id": "pollster-2025-10-11",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-10-11",
+    "fieldworkTo": "2025-10-12",
+    "publishedAt": "2025-10-12",
+    "sampleSize": 1002,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1002 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-10-11",
+    "results": {
+      "pis": 29.91,
+      "ko": 32.53,
+      "pl2050": 3.61,
+      "psl": 1.37,
+      "nl": 7.34,
+      "razem": 5.46,
+      "konf": 13.23,
+      "kkp": 6.16
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/ko-prowadzi-choc-nie-ma-sukcesow-a-pis-traci-poparcie-ekspert-zna-wytlumaczenie-aa-6kag-ndSg-NoKs.html"
+  },
+  {
     "id": "opinia24-2025-10-06",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1277,6 +1716,54 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-128.pdf",
     "undecided": 6.1,
     "turnout": 50.0
+  },
+  {
+    "id": "pollster-2025-09-27",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-09-27",
+    "fieldworkTo": "2025-09-28",
+    "publishedAt": "2025-09-28",
+    "sampleSize": 1026,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1026 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-09-27",
+    "results": {
+      "pis": 32.87,
+      "ko": 31.12,
+      "pl2050": 4.14,
+      "psl": 1.6,
+      "nl": 6.68,
+      "razem": 4.52,
+      "konf": 11.81,
+      "kkp": 6.66,
+      "inne": 0.6
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/roszada-na-poczatku-jesieni-pis-pokonalo-w-sondazu-ko-ale-najwiecej-zyskalo-ugrupowanie-grzegorza-brauna-aa-TV7s-Kmdi-2Y6i.html"
+  },
+  {
+    "id": "pollster-2025-09-10",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-09-10",
+    "fieldworkTo": "2025-09-11",
+    "publishedAt": "2025-09-11",
+    "sampleSize": 1020,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1020 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-09-10",
+    "results": {
+      "pis": 33.53,
+      "ko": 31.94,
+      "pl2050": 5.31,
+      "psl": 1.35,
+      "nl": 6.71,
+      "razem": 4.2,
+      "konf": 12.46,
+      "kkp": 4.17,
+      "inne": 0.33
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/niespodziewany-zwrot-w-poparciu-dla-partii-pis-na-prowadzeniu-ko-w-odwrocie-eksperci-komentuja-aa-J7oy-jpDg-8Bh3.html"
   },
   {
     "id": "opinia24-2025-09-01",
@@ -1331,6 +1818,30 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_045_2025.pdf"
   },
   {
+    "id": "pollster-2025-08-30",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-08-30",
+    "fieldworkTo": "2025-09-01",
+    "publishedAt": "2025-09-01",
+    "sampleSize": 1000,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1000 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-08-30",
+    "results": {
+      "pis": 31.63,
+      "ko": 32.6,
+      "pl2050": 3.45,
+      "psl": 1.48,
+      "nl": 7.32,
+      "razem": 5.49,
+      "konf": 12.55,
+      "kkp": 5.11,
+      "inne": 0.37
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/fatalne-wiesci-dla-wladyslawa-kosiniaka-kamysza-i-szymona-holowni-zobacz-najnowszy-sondaz-partyjny-aa-F2n4-opTH-jLEc.html"
+  },
+  {
     "id": "cbos-2025-08-18",
     "institute": "Centrum Badania Opinii Społecznej (CBOS)",
     "commissioner": null,
@@ -1357,6 +1868,30 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_042_2025.pdf"
   },
   {
+    "id": "pollster-2025-08-08",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-08-08",
+    "fieldworkTo": "2025-08-09",
+    "publishedAt": "2025-08-09",
+    "sampleSize": 1006,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1006 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-08-08",
+    "results": {
+      "pis": 30.88,
+      "ko": 32.04,
+      "pl2050": 5.18,
+      "psl": 2.4,
+      "nl": 6.98,
+      "razem": 4.67,
+      "konf": 12.84,
+      "kkp": 4.91,
+      "inne": 0.2
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/koalicja-nie-traci-wiary-w-utrzymanie-wladzy-zyskaly-partie-tuska-i-holowni-aa-i3mK-dE2B-AV41.html"
+  },
+  {
     "id": "opinia24-2025-08-04",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1381,6 +1916,30 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-116.pdf",
     "undecided": 7.1,
     "turnout": 56.0
+  },
+  {
+    "id": "pollster-2025-07-25",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-07-25",
+    "fieldworkTo": "2025-07-28",
+    "publishedAt": "2025-07-28",
+    "sampleSize": 1047,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1047 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-07-25",
+    "results": {
+      "pis": 31.94,
+      "ko": 32.14,
+      "pl2050": 4.9,
+      "psl": 3.18,
+      "nl": 6.2,
+      "razem": 4.35,
+      "konf": 11.98,
+      "kkp": 4.79,
+      "inne": 0.52
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/kaczynski-i-tusk-w-klinczu-w-najnowszym-sondazu-parlamentarnym-ko-jest-o-wlos-przed-pis-em-aa-8kZb-U9Qh-5nBK.html"
   },
   {
     "id": "opinia24-2025-07-07",
@@ -1435,6 +1994,30 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_039_2025.pdf"
   },
   {
+    "id": "pollster-2025-07-08",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-07-08",
+    "fieldworkTo": "2025-07-09",
+    "publishedAt": "2025-07-09",
+    "sampleSize": 1085,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1085 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-07-08",
+    "results": {
+      "pis": 33.55,
+      "ko": 31.17,
+      "pl2050": 3.78,
+      "psl": 1.58,
+      "nl": 7.25,
+      "razem": 4.95,
+      "konf": 12.83,
+      "kkp": 4.79,
+      "inne": 0.1
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pis-i-konfederacja-biora-wladze-psl-i-polska-2050-poza-sejmem-aa-q14u-8AJJ-nTbm.html"
+  },
+  {
     "id": "opinia24-2025-06-09",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1458,6 +2041,77 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-102.pdf",
     "undecided": 5.0,
     "turnout": 60.0
+  },
+  {
+    "id": "cbos-2025-06-09",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2025-06-09",
+    "fieldworkTo": "2025-06-10",
+    "publishedAt": "2025-06-13",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 34/2025",
+    "results": {
+      "pis": 25.0,
+      "ko": 30.0,
+      "td": 4.0,
+      "nl": 8.0,
+      "razem": 6.0,
+      "konf": 14.0,
+      "kkp": 1.0,
+      "inne": 1.0
+    },
+    "undecided": 10.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_034_2025.pdf"
+  },
+  {
+    "id": "pollster-2025-06-05",
+    "institute": "Instytut Badań Pollster dla Najwyższego Czasu!",
+    "commissioner": "Najwyższy Czas!",
+    "fieldworkFrom": "2025-06-05",
+    "fieldworkTo": "2025-06-06",
+    "publishedAt": "2025-06-06",
+    "sampleSize": 1029,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1029 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Najwyższego Czasu!, 2025-06-05",
+    "results": {
+      "pis": 33.3,
+      "ko": 30.5,
+      "td": 5.1,
+      "nl": 5.1,
+      "razem": 5.5,
+      "konf": 13.5,
+      "kkp": 6.9,
+      "inne": 0.1
+    },
+    "sourceUrl": "https://nczas.info/2025/06/10/sensacyjny-sondaz-pollster-dla-nczas-rewolucja-w-sejmie-korona-brauna-zjada-trzecia-droge/"
+  },
+  {
+    "id": "opinia24-2025-05-19",
+    "institute": "Opinia24",
+    "commissioner": null,
+    "fieldworkFrom": "2025-05-19",
+    "fieldworkTo": "2025-05-21",
+    "publishedAt": "2025-05-22",
+    "sampleSize": 1004,
+    "method": "mix",
+    "methodDetail": "technika mixed-mode: wywiady telefoniczne wspomagane komputerowo (CATI) oraz wywiady internetowe (CAWI); podstawa pytania o wybór komitetu: N=678",
+    "publicationTitle": "Opinia24, Puls Opinii nr 98-preferencje-2025-05: Preferencje wyborcze: maj 2025",
+    "results": {
+      "ko": 33.9,
+      "pis": 28.7,
+      "konf": 13.1,
+      "nl": 6.7,
+      "razem": 6.4,
+      "td": 5.3,
+      "inne": 0.7
+    },
+    "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-98-preferencje-2025-05.pdf",
+    "undecided": 5.3,
+    "turnout": 68.0
   },
   {
     "id": "cbos-2025-05-12",
@@ -1484,6 +2138,51 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_029_2025.pdf"
   },
   {
+    "id": "pollster-2025-05-07",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-05-07",
+    "fieldworkTo": "2025-05-08",
+    "publishedAt": "2025-05-08",
+    "sampleSize": 1077,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1077 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-05-07",
+    "results": {
+      "pis": 32.26,
+      "ko": 31.11,
+      "td": 9.51,
+      "nl": 5.91,
+      "razem": 5.35,
+      "konf": 15.13,
+      "inne": 0.73
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/afera-wokol-karola-nawrockiego-zaszkodzila-pis-owi-najnowszy-sondaz-aa-Mfyk-A3dT-7fV2.html"
+  },
+  {
+    "id": "cbos-2025-04-22",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2025-04-22",
+    "fieldworkTo": "2025-04-24",
+    "publishedAt": "2025-04-29",
+    "sampleSize": 1001,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 27/2025",
+    "results": {
+      "pis": 32.0,
+      "ko": 32.0,
+      "td": 6.0,
+      "nl": 5.0,
+      "razem": 4.0,
+      "konf": 15.0,
+      "inne": 0.0
+    },
+    "undecided": 7.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_027_2025.pdf"
+  },
+  {
     "id": "opinia24-2025-04-14",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1506,6 +2205,73 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-94.pdf",
     "undecided": 5.8,
     "turnout": 63.0
+  },
+  {
+    "id": "pollster-2025-04-15",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-04-15",
+    "fieldworkTo": "2025-04-16",
+    "publishedAt": "2025-04-16",
+    "sampleSize": 1003,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1003 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-04-15",
+    "results": {
+      "pis": 31.36,
+      "ko": 32.92,
+      "td": 9.11,
+      "nl": 5.88,
+      "razem": 3.17,
+      "konf": 15.39,
+      "inne": 2.17
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/najnowszy-sondaz-partyjny-eksperci-wskazuja-na-wplyw-kampanii-prezydenckiej-aa-63SZ-NF7J-2Xnm.html"
+  },
+  {
+    "id": "cbos-2025-04-07",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2025-04-07",
+    "fieldworkTo": "2025-04-09",
+    "publishedAt": "2025-04-10",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 22/2025",
+    "results": {
+      "pis": 26.0,
+      "ko": 33.0,
+      "td": 5.0,
+      "nl": 6.0,
+      "razem": 4.0,
+      "konf": 16.0,
+      "inne": 2.0
+    },
+    "undecided": 9.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_022_2025.pdf"
+  },
+  {
+    "id": "pollster-2025-03-31",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-03-31",
+    "fieldworkTo": "2025-04-01",
+    "publishedAt": "2025-04-01",
+    "sampleSize": 1007,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1007 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-03-31",
+    "results": {
+      "pis": 31.76,
+      "ko": 32.35,
+      "td": 8.06,
+      "nl": 5.02,
+      "razem": 3.48,
+      "konf": 18.08,
+      "inne": 1.25
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/politycy-pis-i-konfederacji-deklaruja-bedziemy-rzadzic-w-koalicji-aa-irob-6xPf-YBUn.html"
   },
   {
     "id": "opinia24-2025-03-17",
@@ -1532,6 +2298,51 @@
     "turnout": 64.0
   },
   {
+    "id": "pollster-2025-03-07",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-03-07",
+    "fieldworkTo": "2025-03-09",
+    "publishedAt": "2025-03-09",
+    "sampleSize": 1015,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1015 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-03-07",
+    "results": {
+      "pis": 31.82,
+      "ko": 33.02,
+      "td": 9.25,
+      "nl": 5.72,
+      "razem": 1.65,
+      "konf": 17.17,
+      "inne": 1.37
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/najnowszy-sondaz-wyborczy-platforma-jeszcze-nie-zginela-aa-gmLx-VSgH-7YQa.html"
+  },
+  {
+    "id": "cbos-2025-03-03",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2025-03-03",
+    "fieldworkTo": "2025-03-06",
+    "publishedAt": "2025-03-06",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 12/2025",
+    "results": {
+      "pis": 26.0,
+      "ko": 34.0,
+      "td": 4.0,
+      "nl": 4.0,
+      "razem": 2.0,
+      "konf": 18.0,
+      "inne": 0.0
+    },
+    "undecided": 11.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_012_2025.pdf"
+  },
+  {
     "id": "opinia24-2025-02-17",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1554,6 +2365,73 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-86.pdf",
     "undecided": 3.8,
     "turnout": 58.0
+  },
+  {
+    "id": "research-partner-2025-02-21",
+    "institute": "Research Partner",
+    "commissioner": null,
+    "fieldworkFrom": "2025-02-21",
+    "fieldworkTo": "2025-02-24",
+    "publishedAt": "2025-02-24",
+    "sampleSize": 1050,
+    "method": "CAWI",
+    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1050 (18+)",
+    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 2025-02-21",
+    "results": {
+      "pis": 29.4,
+      "ko": 29.1,
+      "td": 8.8,
+      "nl": 8.3,
+      "konf": 14.2,
+      "inne": 2.0
+    },
+    "sourceUrl": "https://x.com/sieniutycz/status/1894811608402026807",
+    "undecided": 7.9
+  },
+  {
+    "id": "cbos-2025-02-17",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2025-02-17",
+    "fieldworkTo": "2025-02-20",
+    "publishedAt": "2025-02-24",
+    "sampleSize": 1002,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 8/2025",
+    "results": {
+      "pis": 29.0,
+      "ko": 34.0,
+      "td": 4.0,
+      "nl": 6.0,
+      "razem": 2.0,
+      "konf": 17.0,
+      "inne": 0.0
+    },
+    "undecided": 8.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2025/fl_008_2025.pdf"
+  },
+  {
+    "id": "pollster-2025-02-08",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-02-08",
+    "fieldworkTo": "2025-02-10",
+    "publishedAt": "2025-02-10",
+    "sampleSize": 1077,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1077 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-02-08",
+    "results": {
+      "pis": 33.21,
+      "ko": 31.37,
+      "td": 8.9,
+      "nl": 6.85,
+      "razem": 1.68,
+      "konf": 15.71,
+      "inne": 2.28
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/kaczynski-zaciera-rece-w-najnowszym-sondazu-pis-wygrywa-tusk-musi-to-przetrawic-aa-gF9W-ehTK-qHm8.html"
   },
   {
     "id": "cbos-2025-02-03",
@@ -1604,6 +2482,50 @@
     "turnout": 60.0
   },
   {
+    "id": "pollster-2025-01-17",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2025-01-17",
+    "fieldworkTo": "2025-01-18",
+    "publishedAt": "2025-01-18",
+    "sampleSize": 1004,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1004 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2025-01-17",
+    "results": {
+      "pis": 33.63,
+      "ko": 31.63,
+      "td": 8.65,
+      "nl": 6.05,
+      "razem": 1.59,
+      "konf": 14.24,
+      "inne": 4.21
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pis-i-konfederacja-przejmuja-wladze-mamy-nowy-sondaz-aa-3nGu-aAXz-Sg57.html"
+  },
+  {
+    "id": "pollster-2024-12-10",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-12-10",
+    "fieldworkTo": "2024-12-11",
+    "publishedAt": "2024-12-11",
+    "sampleSize": 1005,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1005 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-12-10",
+    "results": {
+      "pis": 32.38,
+      "ko": 33.19,
+      "td": 8.11,
+      "nl": 7.34,
+      "razem": 1.47,
+      "konf": 13.18,
+      "inne": 4.33
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/rok-po-wyborach-koalicja-obywatelska-prowadzi-w-sondazu-traci-pis-ale-najwiekszym-przegranym-jest-trzecia-droga-aa-teRZ-uH2P-WoqR.html"
+  },
+  {
     "id": "opinia24-2024-12-03",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1652,6 +2574,28 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_052_2024.pdf"
   },
   {
+    "id": "pollster-2024-11-25",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-11-25",
+    "fieldworkTo": "2024-11-26",
+    "publishedAt": "2024-11-26",
+    "sampleSize": 1015,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1015 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-11-25",
+    "results": {
+      "pis": 30.45,
+      "ko": 32.86,
+      "td": 9.11,
+      "nl": 8.21,
+      "razem": 1.12,
+      "konf": 13.06,
+      "inne": 1.2
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/zla-wiadomosc-dla-pis-donald-tusk-i-koalicjanci-zdobywaja-sejm-aa-oThx-fcnM-vEtN.html"
+  },
+  {
     "id": "opinia24-2024-11-12",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1673,6 +2617,51 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-70.pdf",
     "undecided": 5.6,
     "turnout": 63.0
+  },
+  {
+    "id": "pollster-2024-11-12",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-11-12",
+    "fieldworkTo": "2024-11-13",
+    "publishedAt": "2024-11-13",
+    "sampleSize": 1044,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1044 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-11-12",
+    "results": {
+      "pis": 34.3,
+      "ko": 32.32,
+      "td": 7.68,
+      "nl": 5.82,
+      "razem": 1.53,
+      "konf": 13.51,
+      "inne": 0.87
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pis-i-konfederacja-ida-po-wladze-z-sejmu-wypada-trzecia-droga-szokujacy-sondaz-partyjny-aa-Dmtd-G3Tr-YVKo.html"
+  },
+  {
+    "id": "cbos-2024-11-04",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-11-04",
+    "fieldworkTo": "2024-11-06",
+    "publishedAt": "2024-11-08",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 47/2024",
+    "results": {
+      "pis": 25.0,
+      "ko": 34.0,
+      "td": 5.0,
+      "nl": 7.0,
+      "razem": 3.0,
+      "konf": 12.0,
+      "inne": 1.0
+    },
+    "undecided": 14.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_047_2024.pdf"
   },
   {
     "id": "cbos-2024-10-21",
@@ -1721,6 +2710,71 @@
     "turnout": 57.0
   },
   {
+    "id": "cbos-2024-10-07",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-10-07",
+    "fieldworkTo": "2024-10-10",
+    "publishedAt": "2024-10-11",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 42/2024",
+    "results": {
+      "pis": 28.0,
+      "ko": 29.0,
+      "td": 8.0,
+      "nl": 8.0,
+      "konf": 13.0,
+      "inne": 1.0
+    },
+    "undecided": 14.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_042_2024.pdf"
+  },
+  {
+    "id": "pollster-2024-10-05",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-10-05",
+    "fieldworkTo": "2024-10-06",
+    "publishedAt": "2024-10-06",
+    "sampleSize": 1007,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1007 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-10-05",
+    "results": {
+      "pis": 31.4,
+      "ko": 31.94,
+      "td": 10.69,
+      "nl": 8.72,
+      "konf": 13.69,
+      "inne": 3.56
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/najnowszy-sondaz-partyjny-tusk-i-kaczynski-ida-leb-w-leb-aa-hZ8c-yE6x-PS36.html"
+  },
+  {
+    "id": "research-partner-2024-09-13",
+    "institute": "Research Partner",
+    "commissioner": null,
+    "fieldworkFrom": "2024-09-13",
+    "fieldworkTo": "2024-09-16",
+    "publishedAt": "2024-09-16",
+    "sampleSize": 1040,
+    "method": "CAWI",
+    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1040 (18+)",
+    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 2024-09-13",
+    "results": {
+      "pis": 30.0,
+      "ko": 30.0,
+      "td": 9.1,
+      "nl": 8.8,
+      "konf": 10.7,
+      "inne": 2.6
+    },
+    "sourceUrl": "https://x.com/sieniutycz/status/1836362842473152647",
+    "undecided": 8.8
+  },
+  {
     "id": "cbos-2024-09-09",
     "institute": "Centrum Badania Opinii Społecznej (CBOS)",
     "commissioner": null,
@@ -1742,6 +2796,27 @@
     "undecided": 10.0,
     "turnout": 77.0,
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_036_2024.pdf"
+  },
+  {
+    "id": "pollster-2024-09-07",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-09-07",
+    "fieldworkTo": "2024-09-08",
+    "publishedAt": "2024-09-08",
+    "sampleSize": 1061,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1061 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-09-07",
+    "results": {
+      "pis": 31.64,
+      "ko": 32.24,
+      "td": 8.82,
+      "nl": 10.21,
+      "konf": 12.61,
+      "inne": 4.48
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pis-i-platforma-ida-leb-w-leb-holownia-i-kosiniak-kamysz-spadaja-mamy-najnowszy-sondaz-aa-MWHf-5xar-SwMB.html"
   },
   {
     "id": "opinia24-2024-09-03",
@@ -1767,6 +2842,28 @@
     "turnout": 51.0
   },
   {
+    "id": "cbos-2024-08-26",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-08-26",
+    "fieldworkTo": "2024-08-29",
+    "publishedAt": "2024-08-30",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 33/2024",
+    "results": {
+      "pis": 28.0,
+      "ko": 32.0,
+      "td": 6.0,
+      "nl": 9.0,
+      "konf": 16.0,
+      "inne": 1.0
+    },
+    "undecided": 9.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_033_2024.pdf"
+  },
+  {
     "id": "opinia24-2024-08-05",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1788,6 +2885,27 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-54.pdf",
     "undecided": 4.9,
     "turnout": 56.0
+  },
+  {
+    "id": "pollster-2024-08-08",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-08-08",
+    "fieldworkTo": "2024-08-08",
+    "publishedAt": "2024-08-08",
+    "sampleSize": 1001,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1001 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-08-08",
+    "results": {
+      "pis": 31.62,
+      "ko": 31.48,
+      "td": 10.06,
+      "nl": 9.13,
+      "konf": 13.95,
+      "inne": 3.76
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/psl-tonie-bez-holowni-mamy-zaskakujacy-sondaz-aa-tEta-JAXm-KREK.html"
   },
   {
     "id": "opinia24-2024-07-08",
@@ -1836,6 +2954,27 @@
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_030_2024.pdf"
   },
   {
+    "id": "pollster-2024-07-08",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-07-08",
+    "fieldworkTo": "2024-07-09",
+    "publishedAt": "2024-07-09",
+    "sampleSize": 1028,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1028 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-07-08",
+    "results": {
+      "pis": 33.31,
+      "ko": 35.06,
+      "td": 9.21,
+      "nl": 9.0,
+      "konf": 13.3,
+      "inne": 0.21
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/trzecia-droga-juz-nie-jest-trzecia-sila-w-polsce-konfederacja-wkracza-na-podium-wyjasnienia-eksperta-aa-Z4Nv-cqNw-bYmL.html"
+  },
+  {
     "id": "cbos-2024-07-01",
     "institute": "Centrum Badania Opinii Społecznej (CBOS)",
     "commissioner": null,
@@ -1857,6 +2996,28 @@
     "undecided": 10.0,
     "turnout": 80.0,
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_001_2024.pdf"
+  },
+  {
+    "id": "cbos-2024-06-24",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-06-24",
+    "fieldworkTo": "2024-06-27",
+    "publishedAt": "2024-07-01",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 25/2024",
+    "results": {
+      "pis": 30.0,
+      "ko": 32.0,
+      "td": 11.0,
+      "nl": 9.0,
+      "konf": 11.0,
+      "inne": 1.0
+    },
+    "undecided": 6.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_025_2024.pdf"
   },
   {
     "id": "opinia24-2024-06-10",
@@ -1928,6 +3089,27 @@
     "turnout": 53.0
   },
   {
+    "id": "pollster-2024-05-19",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-05-19",
+    "fieldworkTo": "2024-05-19",
+    "publishedAt": "2024-05-19",
+    "sampleSize": 1031,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1031 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-05-19",
+    "results": {
+      "pis": 32.49,
+      "ko": 32.15,
+      "td": 10.87,
+      "nl": 9.33,
+      "konf": 9.46,
+      "inne": 2.54
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/kaczynski-na-prowadzeniu-ale-pis-i-po-ida-niemal-leb-w-leb-mamy-najnowsze-badania-aa-DpTT-DpC1-AQr6.html"
+  },
+  {
     "id": "cbos-2024-04-22",
     "institute": "Centrum Badania Opinii Społecznej (CBOS)",
     "commissioner": null,
@@ -1949,6 +3131,27 @@
     "undecided": 12.0,
     "turnout": 80.0,
     "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_019_2024.pdf"
+  },
+  {
+    "id": "pollster-2024-04-18",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-04-18",
+    "fieldworkTo": "2024-04-19",
+    "publishedAt": "2024-04-19",
+    "sampleSize": 1074,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1074 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-04-18",
+    "results": {
+      "pis": 32.77,
+      "ko": 32.31,
+      "td": 11.17,
+      "nl": 9.23,
+      "konf": 9.64,
+      "inne": 0.24
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/konfederacja-dogania-trzecia-droge-najnowszy-sondaz-aa-eZuc-USst-mprB.html"
   },
   {
     "id": "opinia24-2024-04-08",
@@ -1974,6 +3177,71 @@
     "turnout": 62.0
   },
   {
+    "id": "cbos-2024-04-08",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-04-08",
+    "fieldworkTo": "2024-04-11",
+    "publishedAt": "2024-04-12",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 15/2024",
+    "results": {
+      "pis": 23.0,
+      "ko": 35.0,
+      "td": 10.0,
+      "nl": 5.0,
+      "konf": 14.0,
+      "inne": 2.0
+    },
+    "undecided": 11.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_015_2024.pdf"
+  },
+  {
+    "id": "cbos-2024-03-18",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-03-18",
+    "fieldworkTo": "2024-03-22",
+    "publishedAt": "2024-03-22",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 12/2024",
+    "results": {
+      "pis": 24.0,
+      "ko": 29.0,
+      "td": 9.0,
+      "nl": 8.0,
+      "konf": 13.0,
+      "inne": 1.0
+    },
+    "undecided": 17.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_012_2024.pdf"
+  },
+  {
+    "id": "pollster-2024-03-16",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-03-16",
+    "fieldworkTo": "2024-03-17",
+    "publishedAt": "2024-03-17",
+    "sampleSize": 1072,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1072 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-03-16",
+    "results": {
+      "pis": 32.02,
+      "ko": 30.81,
+      "td": 13.57,
+      "nl": 9.19,
+      "konf": 9.88,
+      "inne": 0.4
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/pis-znowu-na-czele-w-najnowszym-sondazu-partia-jaroslawa-kaczynskiego-zdystansowala-calakonkurencje-aa-Dk8W-PSj8-bAF9.html"
+  },
+  {
     "id": "opinia24-2024-03-06",
     "institute": "Opinia24",
     "commissioner": null,
@@ -1995,6 +3263,93 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-29.pdf",
     "undecided": 4.7,
     "turnout": 60.0
+  },
+  {
+    "id": "cbos-2024-03-04",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-03-04",
+    "fieldworkTo": "2024-03-07",
+    "publishedAt": "2024-03-08",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 10/2024",
+    "results": {
+      "pis": 23.0,
+      "ko": 29.0,
+      "td": 12.0,
+      "nl": 9.0,
+      "konf": 11.0,
+      "inne": 2.0
+    },
+    "undecided": 13.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_010_2024.pdf"
+  },
+  {
+    "id": "cbos-2024-02-19",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-02-19",
+    "fieldworkTo": "2024-02-22",
+    "publishedAt": "2024-02-23",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 8/2024",
+    "results": {
+      "pis": 22.0,
+      "ko": 29.0,
+      "td": 15.0,
+      "nl": 7.0,
+      "konf": 11.0,
+      "inne": 2.0
+    },
+    "undecided": 14.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_008_2024.pdf"
+  },
+  {
+    "id": "cbos-2024-02-12",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-02-12",
+    "fieldworkTo": "2024-02-15",
+    "publishedAt": "2024-02-16",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 6/2024",
+    "results": {
+      "pis": 24.0,
+      "ko": 29.0,
+      "td": 11.0,
+      "nl": 8.0,
+      "konf": 11.0,
+      "inne": 2.0
+    },
+    "undecided": 15.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_006_2024.pdf"
+  },
+  {
+    "id": "pollster-2024-02-11",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-02-11",
+    "fieldworkTo": "2024-02-11",
+    "publishedAt": "2024-02-11",
+    "sampleSize": 1060,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1060 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-02-11",
+    "results": {
+      "pis": 30.31,
+      "ko": 32.32,
+      "td": 14.78,
+      "nl": 9.01,
+      "konf": 8.77,
+      "inne": 1.08
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/wielka-zmiana-na-pozycji-wyborczego-lidera-tusk-ucieka-kaczynskiemu-aa-ZiuF-rYLM-XdgE.html"
   },
   {
     "id": "opinia24-2024-02-06",
@@ -2020,6 +3375,93 @@
     "turnout": 58.0
   },
   {
+    "id": "cbos-2024-01-22",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-01-22",
+    "fieldworkTo": "2024-01-26",
+    "publishedAt": "2024-01-29",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 3/2024",
+    "results": {
+      "pis": 24.0,
+      "ko": 29.0,
+      "td": 14.0,
+      "nl": 9.0,
+      "konf": 11.0,
+      "inne": 5.0
+    },
+    "undecided": 9.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_003_2024.pdf"
+  },
+  {
+    "id": "research-partner-2024-01-19",
+    "institute": "Research Partner",
+    "commissioner": null,
+    "fieldworkFrom": "2024-01-19",
+    "fieldworkTo": "2024-01-22",
+    "publishedAt": "2024-01-22",
+    "sampleSize": 1119,
+    "method": "CAWI",
+    "methodDetail": "CAWI na Panelu Badawczym ARIADNA, ogólnopolska próba N=1119 (18+)",
+    "publicationTitle": "Sondaż Research Partner na Panelu Badawczym ARIADNA, 2024-01-19",
+    "results": {
+      "pis": 30.3,
+      "ko": 30.1,
+      "td": 13.5,
+      "nl": 10.1,
+      "konf": 6.7,
+      "inne": 1.1
+    },
+    "sourceUrl": "https://x.com/sieniutycz/status/1749703366429508015",
+    "undecided": 6.0
+  },
+  {
+    "id": "pollster-2024-01-13",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2024-01-13",
+    "fieldworkTo": "2024-01-14",
+    "publishedAt": "2024-01-14",
+    "sampleSize": 1048,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1048 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2024-01-13",
+    "results": {
+      "pis": 32.78,
+      "ko": 31.69,
+      "td": 16.79,
+      "nl": 7.85,
+      "konf": 7.89,
+      "inne": 0.22
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/najnowszy-sondaz-poparcia-dla-partii-tusk-dogonil-kaczynskiego-aa-njoy-eXLt-CbPi.html"
+  },
+  {
+    "id": "cbos-2024-01-08",
+    "institute": "Centrum Badania Opinii Społecznej (CBOS)",
+    "commissioner": null,
+    "fieldworkFrom": "2024-01-08",
+    "fieldworkTo": "2024-01-12",
+    "publishedAt": "2024-01-13",
+    "sampleSize": 1000,
+    "method": "CATI",
+    "methodDetail": "wywiady telefoniczne wspomagane komputerowo (CATI)",
+    "publicationTitle": "Preferencje partyjne. CBOS Flash nr 1/2024",
+    "results": {
+      "pis": 29.0,
+      "ko": 29.0,
+      "td": 10.0,
+      "nl": 7.0,
+      "konf": 10.0,
+      "inne": 4.0
+    },
+    "undecided": 12.0,
+    "sourceUrl": "https://www.cbos.pl/PL/publikacje/flashe/pliki/2024/fl_001_2024.pdf"
+  },
+  {
     "id": "opinia24-2024-01-08",
     "institute": "Opinia24",
     "commissioner": null,
@@ -2041,6 +3483,27 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-19.pdf",
     "undecided": 8.9,
     "turnout": 62.0
+  },
+  {
+    "id": "pollster-2023-12-17",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2023-12-17",
+    "fieldworkTo": "2023-12-17",
+    "publishedAt": "2023-12-17",
+    "sampleSize": 1033,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1033 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2023-12-17",
+    "results": {
+      "pis": 33.15,
+      "ko": 31.28,
+      "td": 16.95,
+      "nl": 8.37,
+      "konf": 6.73,
+      "inne": 0.32
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/takie-poparcie-naprawde-ma-teraz-koalicja-tuska-fatalne-wiesci-dla-pis-nowy-sondaz-aa-uMWo-2TVS-YWLy.html"
   },
   {
     "id": "cbos-2023-12-04",
@@ -2109,5 +3572,26 @@
     "sourceUrl": "https://puls.opinia24.pl/pdf/puls-opinii-8.pdf",
     "undecided": 7.9,
     "turnout": 67.0
+  },
+  {
+    "id": "pollster-2023-11-07",
+    "institute": "Instytut Badań Pollster dla Super Expressu",
+    "commissioner": "Super Express",
+    "fieldworkFrom": "2023-11-07",
+    "fieldworkTo": "2023-11-08",
+    "publishedAt": "2023-11-08",
+    "sampleSize": 1014,
+    "method": "CAWI",
+    "methodDetail": "badanie zrealizowane metodą CAWI na próbie 1014 dorosłych Polaków",
+    "publicationTitle": "Sondaż Instytut Badań Pollster dla Super Expressu, 2023-11-07",
+    "results": {
+      "pis": 35.34,
+      "ko": 30.77,
+      "td": 16.68,
+      "nl": 6.9,
+      "konf": 7.01,
+      "inne": 0.19
+    },
+    "sourceUrl": "https://polityka.se.pl/wiadomosci/kosiniak-kamysz-i-holownia-rosna-slabnie-czarzasty-mamy-najnowszy-sondaz-partyjny-aa-jAoM-49Fn-DEEQ.html"
   }
 ]

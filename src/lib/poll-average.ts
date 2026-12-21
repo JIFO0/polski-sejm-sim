@@ -154,6 +154,27 @@ export function pollPartyMeta(partyId: string): { name: string; short: string; c
   return { name: partyId, short: partyId, color: "#94A3B8" };
 }
 
+/** Kolor serii na wykresach — zwiększa kontrast ciemnych barw (Konf, PiS) w trybie ciemnym. */
+export function chartPartyColor(partyId: string, dark: boolean): string {
+  if (dark) {
+    if (partyId === "konf") return "#94A3B8";
+    if (partyId === "pis") return "#3B82F6";
+  } else {
+    if (partyId === "konf") return "#1E293B";
+  }
+  return pollPartyMeta(partyId).color;
+}
+
+/** Zwraca ostatnią datę publikacji sondażu zawierającego daną partię (do ucinania historycznych serii, np. TD). */
+export function lastTrackedDateForParty(polls: Poll[], partyId: string): string | null {
+  let latest: string | null = null;
+  for (const poll of polls) {
+    if (!poll.publishedAt || poll.results?.[partyId] == null) continue;
+    if (!latest || poll.publishedAt > latest) latest = poll.publishedAt;
+  }
+  return latest;
+}
+
 export const pollSchema = z.object({
   id: z.string().min(1),
   institute: z.string().min(1).nullable(),
@@ -673,15 +694,26 @@ export function computePollAverageTrend(
     ),
   ].sort();
 
+  const lastTracked: Record<string, string | null> = {};
+  for (const histId of Object.keys(HISTORICAL_PARTY_META)) {
+    lastTracked[histId] = lastTrackedDateForParty(polls, histId);
+  }
+
   const points: PollAverageTrendPoint[] = [];
   for (const date of dates) {
     const at = parseDay(date);
     if (!at) continue;
     const average = computePollAverage(at, polls, periods, options);
     if (!average) continue;
+    const cleanResults: Record<string, number> = { ...average.results };
+    for (const [histId, cutoff] of Object.entries(lastTracked)) {
+      if (cutoff && date > cutoff) {
+        delete cleanResults[histId];
+      }
+    }
     points.push({
       date,
-      results: average.results,
+      results: cleanResults,
       pollCount: average.polls.length,
     });
   }

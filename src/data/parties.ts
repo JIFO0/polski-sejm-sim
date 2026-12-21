@@ -154,7 +154,7 @@ export const SUGGESTED_CUSTOM_PARTIES: SuggestedPartyDef[] = [
     id: "cp-mn",
     name: "Mniejszość Niemiecka",
     short: "MN",
-    color: "#2451A4",
+    color: "#5F7487",
     logo: "/logos/mn.png",
     threshold: 0,
     defaultDistrictId: 21,

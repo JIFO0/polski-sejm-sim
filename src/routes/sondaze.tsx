@@ -48,7 +48,7 @@ import { PollMetaNotes } from "@/components/PollMetaNotes";
 import { ParticleField } from "@/components/ParticleField";
 import { PartyLogo } from "@/components/PartyLogo";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeToggle, useDarkTheme } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
@@ -58,10 +58,12 @@ import { useLanguage } from "@/lib/i18n";
 import {
   KNOWN_RESULT_KEYS,
   activeSilence,
+  chartPartyColor,
   computePollAverage,
   computePollAverageForPeriod,
   electoralThreshold,
   formatPolishDate,
+  lastTrackedDateForParty,
   parseDay,
   pollPartyMeta,
   pollsVisibleAt,
@@ -159,6 +161,7 @@ function openInSimulator(name: string, shares: Record<string, number>, descripti
 function PollsArchivePage() {
   const lang = useLanguage();
   const en = lang === "en";
+  const dark = useDarkTheme();
   const { polls: activePolls, lastPollsUpdate } = usePollsState();
   const [mounted, setMounted] = useState(false);
 
@@ -348,17 +351,22 @@ function PollsArchivePage() {
       const totalListed = Object.values(poll.results ?? {}).reduce((a, b) => a + b, 0);
       row["undecidedOrOther"] = Math.max(0, Math.round((100 - totalListed) * 10) / 10);
 
-      // 14-dniowa średnia ważona krocząca na dzień publikacji sondażu
+      // 21-dniowa średnia ważona krocząca na dzień publikacji sondażu (nie przedłuża historycznego TD poza jego ostatnie badanie)
       if (showMovingAvg) {
         const dt = parseDay(pub)!;
-        const from14 = new Date(dt.getTime() - 21 * MS_DAY).toISOString().slice(0, 10);
+        const from21 = new Date(dt.getTime() - 21 * MS_DAY).toISOString().slice(0, 10);
         const ma = computePollAverageForPeriod(
-          { fromDay: from14, toDay: pub, weighted: true, mode: normalizationMode },
+          { fromDay: from21, toDay: pub, weighted: true, mode: normalizationMode },
           filteredChrono,
           now,
         );
+        const lastTd = lastTrackedDateForParty(filteredChrono, "td");
         for (const pid of TRACKED_PARTIES) {
-          row[`ma_${pid}`] = ma?.results[pid] ?? null;
+          if (pid === "td" && lastTd && pub > lastTd) {
+            row[`ma_${pid}`] = null;
+          } else {
+            row[`ma_${pid}`] = ma?.results[pid] ?? null;
+          }
         }
       }
       return row;
@@ -891,6 +899,17 @@ function PollsArchivePage() {
                   </Button>
                 );
               })}
+              {selectedInstitutes.length > 0 ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-6 text-[11px] px-2 text-muted-foreground"
+                  onClick={() => setSelectedInstitutes([])}
+                >
+                  Odznacz ośrodki
+                </Button>
+              ) : null}
             </div>
           </div>
 
@@ -1224,35 +1243,38 @@ function PollsArchivePage() {
                       <Legend wrapperStyle={{ fontSize: "12px" }} />
                       {chartParties.map((pid) => {
                         const party = pollPartyMeta(pid);
+                        const stroke = chartPartyColor(pid, dark);
                         return (
                           <Line
                             key={pid}
                             type="monotone"
                             dataKey={pid}
                             name={party.short}
-                            stroke={party.color}
-                            strokeWidth={showMovingAvg ? 1.4 : 2.2}
-                            strokeOpacity={showMovingAvg ? 0.55 : 1}
-                            dot={chartSeries.length > 45 ? { r: 1.8 } : { r: 3 }}
-                            activeDot={{ r: 5 }}
-                            connectNulls
+                            stroke={stroke}
+                            strokeWidth={showMovingAvg ? 1 : 1.75}
+                            strokeOpacity={showMovingAvg ? 0.28 : 0.92}
+                            dot={false}
+                            activeDot={{ r: 4 }}
+                            connectNulls={false}
+                            isAnimationActive={false}
                           />
                         );
                       })}
                       {showMovingAvg
                         ? chartParties.map((pid) => {
                             const party = pollPartyMeta(pid);
+                            const stroke = chartPartyColor(pid, dark);
                             return (
                               <Line
                                 key={`ma_${pid}`}
                                 type="monotone"
                                 dataKey={`ma_${pid}`}
                                 name={`${party.short} (śr. 21d)`}
-                                stroke={party.color}
-                                strokeWidth={2.5}
-                                strokeDasharray="5 3"
+                                stroke={stroke}
+                                strokeWidth={2.15}
                                 dot={false}
-                                connectNulls
+                                connectNulls={false}
+                                isAnimationActive={false}
                                 legendType="none"
                               />
                             );
