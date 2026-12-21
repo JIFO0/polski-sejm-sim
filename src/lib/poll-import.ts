@@ -74,6 +74,8 @@ const CSV_HEADER_ALIASES: Record<string, string> = {
   psl: "psl",
   pl2050: "pl2050",
   polska2050: "pl2050",
+  td: "td",
+  trzecia_droga: "td",
   inne: "inne",
   undecided: "undecided",
   niezdecydowani: "undecided",

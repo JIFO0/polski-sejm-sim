@@ -313,4 +313,24 @@ export const UI_TRANSLATIONS: Record<string, string> = {
   Opinia24: "Opinia24",
   "sejmsim.pl korzysta z publikacji i danych sondażowych pracowni Opinia24 publikowanych w serwisie Puls Opinii (puls.opinia24.pl) za zgodą ośrodka.":
     "sejmsim.pl uses publications and polling data from Opinia24 published on Puls Opinii (puls.opinia24.pl) with the institute's consent.",
+  "krok opcjonalny": "optional step",
+  Opcjonalnie: "Optional",
+  Poparcie: "Support",
+  "Ustaw wyniki partii w skali kraju lub w poszczególnych okręgach.":
+    "Set party support nationwide or in individual districts.",
+  Frekwencja: "Turnout",
+  "Dostosuj frekwencję oraz wpływ profilu elektoratu na głosy.":
+    "Adjust turnout and voter sensitivity to turnout changes.",
+  Koalicje: "Coalitions",
+  "Połącz partie w bloki, aby sprawdzić większość 231 mandatów.":
+    "Combine parties into blocs to check the 231-seat majority.",
+  "Wynik i zapis": "Result and save",
+  "Odczytaj skład Sejmu, pobierz plik lub udostępnij link.":
+    "Inspect the Sejm makeup, download a file or share a link.",
+  "Sugerowane partie": "Suggested parties",
+  "Kliknij, aby dodać z gotowym logotypem.": "Click to add with its built-in logo.",
+  "0% progu · 1 mandat": "0% threshold · 1 seat",
+  Dodano: "Added",
+  "Własne partie i listy zapisują się w bibliotece, w pobieranym pliku i w linkach. Wgrane obrazki zostają tylko w tej przeglądarce (logotypy sugerowanych partii są wbudowane).":
+    "Custom parties and joint lists are saved in the library, downloaded files and shared links. Uploaded images stay in this browser only (suggested party logos are built in).",
 };

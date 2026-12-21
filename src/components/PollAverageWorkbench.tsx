@@ -17,11 +17,12 @@ import {
   computePollAverageTrend,
   electoralThreshold,
   formatPolishDate,
+  pollPartyMeta,
   type Poll,
   type PollNormalizationMode,
 } from "@/lib/poll-average";
 
-const TRACKED = PARTIES.filter((party) => party.id !== "inne").map((party) => party.id);
+const TRACKED = [...PARTIES.filter((party) => party.id !== "inne").map((party) => party.id), "td"];
 
 function shortInstitute(inst: string | null): string {
   if (!inst) return "Nieznany";
@@ -306,9 +307,9 @@ export function PollAverageWorkbench({
                     <span className="flex items-center gap-2 font-semibold text-ink">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
-                        style={{ background: PARTY_MAP[id]?.color ?? "var(--primary)" }}
+                        style={{ background: pollPartyMeta(id).color }}
                       />
-                      {PARTY_MAP[id]?.short ?? id}
+                      {pollPartyMeta(id).short}
                     </span>
                     <span className="num font-bold text-ink">
                       {value.toFixed(1)}%
@@ -324,7 +325,7 @@ export function PollAverageWorkbench({
                       className="h-full rounded-full"
                       style={{
                         width: `${Math.min(100, value)}%`,
-                        background: PARTY_MAP[id]?.color ?? "var(--primary)",
+                        background: pollPartyMeta(id).color,
                       }}
                     />
                   </div>
@@ -367,9 +368,9 @@ export function PollAverageWorkbench({
                 >
                   <span
                     className="h-2 w-2 rounded-full"
-                    style={{ background: PARTY_MAP[id]?.color }}
+                    style={{ background: pollPartyMeta(id).color }}
                   />
-                  {PARTY_MAP[id]?.short ?? id}
+                  {pollPartyMeta(id).short}
                 </Button>
               );
             })}
@@ -407,10 +408,10 @@ export function PollAverageWorkbench({
                     key={id}
                     type="monotone"
                     dataKey={id}
-                    name={PARTY_MAP[id]?.short ?? id}
-                    stroke={PARTY_MAP[id]?.color ?? "#64748b"}
+                    name={pollPartyMeta(id).short}
+                    stroke={pollPartyMeta(id).color}
                     strokeWidth={2.2}
-                    dot={{ r: 2.5 }}
+                    dot={chartData.length > 40 ? false : { r: 2.5 }}
                     connectNulls
                   />
                 ))}

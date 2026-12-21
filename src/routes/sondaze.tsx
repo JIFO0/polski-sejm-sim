@@ -63,6 +63,7 @@ import {
   electoralThreshold,
   formatPolishDate,
   parseDay,
+  pollPartyMeta,
   pollsVisibleAt,
   proportionMargin,
   resultsForAverage,
@@ -103,8 +104,9 @@ export const Route = createFileRoute("/sondaze")({
 });
 
 const MS_DAY = 86_400_000;
-const TRACKED_PARTIES = PARTIES.filter((p) => p.id !== "inne").map((p) => p.id);
+const TRACKED_PARTIES = [...PARTIES.filter((p) => p.id !== "inne").map((p) => p.id), "td"];
 const COALITION_15X = ["ko", "nl", "psl", "pl2050", "razem"];
+const COALITION_15X_POLLS = ["ko", "nl", "psl", "pl2050", "razem", "td"];
 const RIGHT_BLOC = ["pis", "konf", "kkp", "rp"];
 
 function shortInstitute(inst: string | null): string {
@@ -275,6 +277,20 @@ function PollsArchivePage() {
     setRangeIndices([idx >= 0 ? idx : 0, endIdx]);
   };
 
+  const applyYearPreset = (year: number) => {
+    const startIso = `${year}-01-01`;
+    const endIso = `${year}-12-31`;
+    const sIdx = calendarDays.findIndex((d) => d >= startIso);
+    let eIdx = -1;
+    for (let i = calendarDays.length - 1; i >= 0; i--) {
+      if (calendarDays[i]! <= endIso) {
+        eIdx = i;
+        break;
+      }
+    }
+    if (sIdx >= 0 && eIdx >= sIdx) setRangeIndices([sIdx, eIdx]);
+  };
+
   // Wykresy i filtry partii
   const [chartMode, setChartMode] = useState<"parties" | "blocs" | "house">("parties");
   const [chartParties, setChartParties] = useState<string[]>([
@@ -285,6 +301,7 @@ function PollsArchivePage() {
     "nl",
     "rp",
     "psl",
+    "td",
   ]);
   const [showMovingAvg, setShowMovingAvg] = useState(true);
   const [houseParty, setHouseParty] = useState("ko");
@@ -323,8 +340,9 @@ function PollsArchivePage() {
       }
       // Suma bloków
       row["bloc15x"] =
-        Math.round(COALITION_15X.reduce((sum, pid) => sum + (poll.results?.[pid] ?? 0), 0) * 10) /
-        10;
+        Math.round(
+          COALITION_15X_POLLS.reduce((sum, pid) => sum + (poll.results?.[pid] ?? 0), 0) * 10,
+        ) / 10;
       row["blocRight"] =
         Math.round(RIGHT_BLOC.reduce((sum, pid) => sum + (poll.results?.[pid] ?? 0), 0) * 10) / 10;
       const totalListed = Object.values(poll.results ?? {}).reduce((a, b) => a + b, 0);
@@ -631,9 +649,36 @@ function PollsArchivePage() {
                 variant="outline"
                 size="sm"
                 className="h-7 text-xs"
+                onClick={() => applyYearPreset(2026)}
+              >
+                2026
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs"
+                onClick={() => applyYearPreset(2025)}
+              >
+                2025
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs"
+                onClick={() => applyYearPreset(2024)}
+              >
+                2024
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 text-xs"
                 onClick={() => applyDaysPreset(null)}
               >
-                Cały okres
+                Cała kadencja
               </Button>
             </div>
           </div>
@@ -873,22 +918,34 @@ function PollsArchivePage() {
                     .filter(([id]) => id !== "inne")
                     .sort((a, b) => b[1] - a[1])
                     .map(([id, value]) => {
-                      const party = PARTY_MAP[id];
+                      const party = pollPartyMeta(id);
                       const margin = periodAverage.margins[id];
                       const thr = electoralThreshold(id);
                       const baseVal = currentBaseline?.results[id];
                       const delta =
                         baseVal != null ? Math.round((value - baseVal) * 10) / 10 : null;
                       const seats = periodSim.seatsByParty[id] ?? 0;
+                      const isHistorical = id === "td";
                       return (
                         <div key={id} className="py-2.5">
                           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                             <div className="flex min-w-0 items-center gap-2">
-                              <PartyLogo id={id} size={18} />
+                              {isHistorical ? (
+                                <span
+                                  className="h-3 w-3 shrink-0 rounded-full"
+                                  style={{ background: party.color }}
+                                />
+                              ) : (
+                                <PartyLogo id={id} size={18} />
+                              )}
                               <span className="font-semibold text-ink truncate">
-                                {party?.name ?? id}
+                                {party.name}
                               </span>
-                              {thr != null && value < thr ? (
+                              {isHistorical ? (
+                                <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                                  2023–2025
+                                </span>
+                              ) : thr != null && value < thr ? (
                                 <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
                                   &lt; {thr}%
                                 </span>
@@ -916,7 +973,7 @@ function PollsArchivePage() {
                                 ) : null}
                               </span>
                               <span className="num w-14 text-right text-xs font-semibold text-primary">
-                                {seats} m.
+                                {isHistorical ? "—" : `${seats} m.`}
                               </span>
                             </div>
                           </div>
@@ -925,7 +982,7 @@ function PollsArchivePage() {
                               className="h-full rounded-full transition-all duration-300"
                               style={{
                                 width: `${Math.min(100, value * 2.2)}%`,
-                                background: party?.color ?? "var(--primary)",
+                                background: party.color,
                               }}
                             />
                           </div>
@@ -1076,7 +1133,7 @@ function PollsArchivePage() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-1.5">
                   {TRACKED_PARTIES.map((pid) => {
-                    const p = PARTY_MAP[pid]!;
+                    const p = pollPartyMeta(pid);
                     const active = chartParties.includes(pid);
                     return (
                       <Button
@@ -1158,7 +1215,7 @@ function PollsArchivePage() {
                       />
                       <Legend wrapperStyle={{ fontSize: "12px" }} />
                       {chartParties.map((pid) => {
-                        const party = PARTY_MAP[pid]!;
+                        const party = pollPartyMeta(pid);
                         return (
                           <Line
                             key={pid}
@@ -1168,7 +1225,7 @@ function PollsArchivePage() {
                             stroke={party.color}
                             strokeWidth={showMovingAvg ? 1.4 : 2.2}
                             strokeOpacity={showMovingAvg ? 0.55 : 1}
-                            dot={{ r: 3 }}
+                            dot={chartSeries.length > 45 ? { r: 1.8 } : { r: 3 }}
                             activeDot={{ r: 5 }}
                             connectNulls
                           />
@@ -1176,7 +1233,7 @@ function PollsArchivePage() {
                       })}
                       {showMovingAvg
                         ? chartParties.map((pid) => {
-                            const party = PARTY_MAP[pid]!;
+                            const party = pollPartyMeta(pid);
                             return (
                               <Line
                                 key={`ma_${pid}`}
@@ -1270,7 +1327,7 @@ function PollsArchivePage() {
                     className="h-7 text-xs px-2.5"
                     onClick={() => setHouseParty(pid)}
                   >
-                    {PARTY_MAP[pid]?.short ?? pid}
+                    {PARTY_MAP[pid]?.short ?? pollPartyMeta(pid).short}
                   </Button>
                 ))}
               </div>
@@ -1299,7 +1356,7 @@ function PollsArchivePage() {
                       />
                       <Bar
                         dataKey="diff"
-                        fill={PARTY_MAP[houseParty]?.color ?? "#F26722"}
+                        fill={pollPartyMeta(houseParty).color}
                         radius={[6, 6, 0, 0]}
                       />
                     </BarChart>
@@ -1586,10 +1643,10 @@ function PollsArchivePage() {
                           >
                             <span
                               className="h-2 w-2 rounded-full"
-                              style={{ background: PARTY_MAP[pid]?.color ?? "#94a3b8" }}
+                              style={{ background: pollPartyMeta(pid).color }}
                             />
                             <span className="text-muted-foreground">
-                              {PARTY_MAP[pid]?.short ?? pid}
+                              {pollPartyMeta(pid).short}
                             </span>
                             <strong className="num text-ink">{val.toFixed(1)}%</strong>
                           </span>
@@ -1681,8 +1738,15 @@ function PollsArchivePage() {
                                   return (
                                     <tr key={pid} className="border-b border-border/50">
                                       <td className="py-1.5 pr-3 font-medium text-ink flex items-center gap-2">
-                                        <PartyLogo id={pid} size={15} />
-                                        <span>{party?.name ?? pid}</span>
+                                        {pid === "td" ? (
+                                          <span
+                                            className="h-3 w-3 shrink-0 rounded-full"
+                                            style={{ background: pollPartyMeta(pid).color }}
+                                          />
+                                        ) : (
+                                          <PartyLogo id={pid} size={15} />
+                                        )}
+                                        <span>{pollPartyMeta(pid).name}</span>
                                       </td>
                                       <td className="num py-1.5 px-2 text-right font-bold text-ink">
                                         {val.toFixed(2).replace(/\.00$/, ".0")}%
@@ -1729,7 +1793,7 @@ function PollsArchivePage() {
                                         )}
                                       </td>
                                       <td className="num py-1.5 pl-2 text-right font-semibold text-primary">
-                                        {pid === "inne" ? "—" : seats}
+                                        {pid === "inne" || pid === "td" ? "—" : seats}
                                       </td>
                                     </tr>
                                   );
@@ -1756,7 +1820,7 @@ function PollsArchivePage() {
                     <th className="py-2 px-2 text-right">Frekwencja</th>
                     {KNOWN_RESULT_KEYS.map((pid) => (
                       <th key={pid} className="py-2 px-2 text-right">
-                        {PARTY_MAP[pid]?.short ?? pid}
+                        {pollPartyMeta(pid).short}
                       </th>
                     ))}
                     <th className="py-2 px-3">Źródło</th>

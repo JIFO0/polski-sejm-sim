@@ -130,6 +130,107 @@ export interface CustomPartyDef {
   color: string;
 }
 
+export interface SuggestedPartyDef extends CustomPartyDef {
+  logo: string;
+  threshold: ThresholdKind;
+  /** Okręg startowy dla ugrupowań regionalnych (np. 21 = Opole). */
+  defaultDistrictId?: number;
+  /** Domyślna liczba mandatów do przydzielenia w momencie dodania. */
+  defaultSeats?: number;
+  /** Krótka etykieta wyświetlana przy sugerowanej partii. */
+  note?: string;
+}
+
+export const SUGGESTED_CUSTOM_PARTIES: SuggestedPartyDef[] = [
+  {
+    id: "cp-centrum",
+    name: "Unia Centrum",
+    short: "Centrum",
+    color: "#0052CC",
+    logo: "/logos/centrum.png",
+    threshold: 5,
+  },
+  {
+    id: "cp-mn",
+    name: "Mniejszość Niemiecka",
+    short: "MN",
+    color: "#2451A4",
+    logo: "/logos/mn.png",
+    threshold: 0,
+    defaultDistrictId: 21,
+    defaultSeats: 1,
+    note: "0% progu · 1 mandat",
+  },
+  {
+    id: "cp-nowa",
+    name: "Nowa Polska",
+    short: "NOWA",
+    color: "#003494",
+    logo: "/logos/nowa-polska.svg",
+    threshold: 5,
+  },
+  {
+    id: "cp-bs",
+    name: "Bezpartyjni Samorządowcy",
+    short: "BS",
+    color: "#D61F26",
+    logo: "/logos/bs.png",
+    threshold: 5,
+  },
+  {
+    id: "cp-pjj",
+    name: "Polska Jest Jedna",
+    short: "PJJ",
+    color: "#005EA8",
+    logo: "/logos/pjj.png",
+    threshold: 5,
+  },
+  {
+    id: "cp-zieloni",
+    name: "Zieloni",
+    short: "Zieloni",
+    color: "#006B54",
+    logo: "/logos/zieloni.svg",
+    threshold: 5,
+  },
+  {
+    id: "cp-kukiz",
+    name: "Kukiz'15",
+    short: "Kukiz'15",
+    color: "#E32627",
+    logo: "/logos/kukiz15.svg",
+    threshold: 5,
+  },
+  {
+    id: "cp-ras",
+    name: "Ruch Autonomii Śląska",
+    short: "RAŚ",
+    color: "#144172",
+    logo: "/logos/ras.svg",
+    threshold: 5,
+  },
+  {
+    id: "cp-knp",
+    name: "Kongres Nowej Prawicy",
+    short: "KNP",
+    color: "#38ABE2",
+    logo: "/logos/knp.svg",
+    threshold: 5,
+  },
+  {
+    id: "cp-upr",
+    name: "Unia Polityki Realnej",
+    short: "UPR",
+    color: "#0075BF",
+    logo: "/logos/upr.svg",
+    threshold: 5,
+  },
+];
+
+export const SUGGESTED_PARTY_MAP: Record<string, SuggestedPartyDef> = Object.fromEntries(
+  SUGGESTED_CUSTOM_PARTIES.map((p) => [p.id, p]),
+);
+
 export interface MergerDef extends CustomPartyDef {
   members: string[];
   /** Procent sumy poparcia członków zachowany przez wspólną listę (0–100). */
@@ -176,7 +277,14 @@ export function syncCustomEntities(custom: CustomPartyDef[] = [], mergers: Merge
   const inne = BUILTIN[BUILTIN.length - 1]!; // „Inne” zawsze na końcu
   PARTIES.splice(0, PARTIES.length, ...BUILTIN.slice(0, -1));
   for (const c of custom) {
-    PARTIES.push({ ...c, ...(logos[c.id] ? { logo: logos[c.id] } : {}), threshold: 5, turnoutSensitivity: 0 });
+    const preset = SUGGESTED_PARTY_MAP[c.id];
+    const logo = logos[c.id] ?? preset?.logo;
+    PARTIES.push({
+      ...c,
+      ...(logo ? { logo } : {}),
+      threshold: preset?.threshold ?? 5,
+      turnoutSensitivity: 0,
+    });
   }
   for (const m of mergers) {
     let mergerSens = 0;

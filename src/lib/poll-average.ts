@@ -45,7 +45,7 @@ export const POLL_MAX_COUNT = 12;
 export const POLL_HALF_LIFE_DAYS = 14;
 export const POLL_SAMPLE_REFERENCE = 1000;
 export const RECENT_POLLS_LIMIT = 5;
-export const LAST_POLLS_UPDATE = "2026-12-19";
+export const LAST_POLLS_UPDATE = "2026-12-21";
 
 export type PollMethod = "CATI" | "CAWI" | "mix";
 export type PollNormalizationMode = "normalized" | "raw";
@@ -132,8 +132,27 @@ export const KNOWN_RESULT_KEYS = [
   "rp",
   "psl",
   "pl2050",
+  "td",
   "inne",
 ] as const;
+
+/** Historyczne komitety obecne wyłącznie w starszych sondażach (poza aktywnym symulatorem). */
+export const HISTORICAL_PARTY_META: Record<string, { name: string; short: string; color: string }> =
+  {
+    td: {
+      name: "Trzecia Droga (PSL + Polska 2050)",
+      short: "TD",
+      color: "#65A30D",
+    },
+  };
+
+export function pollPartyMeta(partyId: string): { name: string; short: string; color: string } {
+  const active = PARTIES.find((party) => party.id === partyId);
+  if (active) return { name: active.name, short: active.short, color: active.color };
+  const hist = HISTORICAL_PARTY_META[partyId];
+  if (hist) return hist;
+  return { name: partyId, short: partyId, color: "#94A3B8" };
+}
 
 export const pollSchema = z.object({
   id: z.string().min(1),
@@ -584,6 +603,7 @@ export function scaleDistrictsToNational(
     const raw: Record<string, number> = {};
     const partyIds = new Set([...Object.keys(district.base), ...Object.keys(national)]);
     for (const partyId of partyIds) {
+      if (partyId in HISTORICAL_PARTY_META) continue;
       const target = national[partyId] ?? 0;
       const base = district.base[partyId] ?? 0;
       const country = current[partyId] ?? 0;

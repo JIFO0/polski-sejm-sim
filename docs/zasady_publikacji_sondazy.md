@@ -1,6 +1,6 @@
 # Zasady publikowania sondaży na sejmsim.pl według ośrodków
 
-Zestawienie przygotowane na podstawie odpowiedzi mailowych na zapytania wysłane 19.10.2026 z iwo@laskowski.edu.pl. Stan na 19.12.2026. Godziny podane są w czasie polskim.
+Zestawienie przygotowane na podstawie odpowiedzi mailowych na zapytania wysłane 19.10.2026 z iwo@laskowski.edu.pl. Stan na 21.12.2026. Godziny podane są w czasie polskim.
 
 ## Zasady wspólne dla wszystkich ośrodków
 
@@ -83,7 +83,7 @@ Zestawienie przygotowane na podstawie odpowiedzi mailowych na zapytania wysłane
 
 **Źródło Puls Opinii:** https://puls.opinia24.pl/ (mail Anny Trząsalskiej 5.11.2026, 10:47 Europe/Warsaw).
 
-**Do zrobienia:** podmienić `sourceUrl` sondażu `opinia24-2026-10-05` w `src/data/polls.json` z tvn24.pl na https://puls.opinia24.pl/ (i kolejne Opinia24 tak samo), potem krótko odpisać Annie.
+**Zrobione (21.12.2026):** wszystkie 38 miesięcznych badań Opinia24 od listopada 2023 do grudnia 2026 linkują bezpośrednio do komunikatów PDF na `https://puls.opinia24.pl/pdf/puls-opinii-*.pdf`.
 
 ---
 

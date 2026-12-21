@@ -58,6 +58,7 @@ import { HistoricalDistrictResults } from "@/components/HistoricalDistrictResult
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { OwnWorkNotice } from "@/components/OwnWorkNotice";
 import { PollSourcesPanel } from "@/components/PollSourcesPanel";
+import { ScenarioTutorial } from "@/components/ScenarioTutorial";
 import { SiteFooter } from "@/components/SiteFooter";
 import { usePollsState } from "@/lib/poll-average";
 import { PartyLogo } from "@/components/PartyLogo";
@@ -718,16 +719,7 @@ function Index() {
       </header>
 
       <main className="relative z-10 mx-auto max-w-[1400px] space-y-14 px-3 sm:px-5 py-8 sm:py-12">
-        <section
-          className="border-l-4 border-primary bg-surface/80 px-5 py-4 backdrop-blur-sm"
-          aria-labelledby="tutorial-title"
-        >
-          <p className="eyebrow">{tr("Jak stworzyć scenariusz")}</p>
-          <h2 id="tutorial-title" className="mt-1 font-display text-lg font-bold text-ink">
-            {tr("Samodzielne tworzenie scenariusza")}</h2>
-          <p className="mt-2 max-w-5xl text-sm leading-relaxed text-muted-foreground">
-            {tr("Aby stworzyć scenariusz składu Sejmu 2027 należy ustawić poparcie dla każdej partii, a opcjonalnie także frekwencję i jej wpływ na rozkład głosów. Następnie połącz partie w koalicje, aby sprawdzić, które bloki mogą utworzyć rząd i osiągnąć większość 231 mandatów.")}</p>
-        </section>
+        <ScenarioTutorial />
         <PollSourcesPanel
           onApplyAverage={(results, label) => {
             loadScenario(
